@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bé Tìm Hình</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><path d='M20 4 37 35H3Z' fill='%23ff9f43'/></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main id="menu">
+    <a class="catalog-link" href="../index.html">‹ Kho game</a>
+    <h1>🦉 Bé Tìm Hình</h1>
+    <p>Chọn hình con thích nhé!</p>
+    <p id="error" class="error" hidden>Không tải được phần 3D. Hãy kiểm tra mạng Internet và trình duyệt (cần WebGL), rồi tải lại trang.</p>
+    <div id="worlds"></div>
+  </main>
+
+  <div id="game" hidden>
+    <header>
+      <button id="home" class="round" aria-label="Về trang chính">🏠</button>
+      <h2 id="title"></h2>
+      <button id="restart" class="round" aria-label="Chơi lại">🔄</button>
+      <button id="hint" class="round" aria-label="Gợi ý">💡</button>
+    </header>
+    <div class="coach"><span aria-hidden="true">🦉</span><p id="bubble" aria-live="polite"></p></div>
+    <div class="stage"><canvas id="scene"></canvas></div>
+    <div id="quiz" hidden><div id="answers"></div></div>
+    <div id="tray"></div>
+  </div>
+
+  <button id="sound" class="round" aria-label="Âm thanh" aria-pressed="false">🔊</button>
+
+  <div id="win" role="dialog" aria-modal="true" hidden>
+    <div class="panel">
+      <div id="win-stars"></div>
+      <h2 id="win-text"></h2>
+      <div class="row">
+        <button id="again" class="big alt">🔄 Chơi lại</button>
+        <button id="next" class="big">Bài tiếp ▶</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/geometry.js"></script>
+  <script src="js/levels.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/scene.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
