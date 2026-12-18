@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#69d8ff" />
+    <link rel="icon" href="art/bunny.svg" />
+    <title>Vẽ đối xứng</title>
+    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="intro.css" />
+    <script src="game.js" defer></script>
+    <script src="intro.js" defer></script>
+  </head>
+  <body class="watching">
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="home" viewBox="0 0 48 48">
+          <path
+            fill="#2584ec"
+            d="M5 20L21 6Q24 3 27 6L44 21Q48 27 40 27V40Q40 44 35 44H29V31H19V44H12Q8 44 8 40V27Q-1 27 5 20"
+          />
+        </symbol>
+        <symbol id="gridIcon" viewBox="0 0 48 48" fill="#2584ec">
+          <rect x="4" y="4" width="17" height="17" rx="5" />
+          <rect x="27" y="4" width="17" height="17" rx="5" />
+          <rect x="4" y="27" width="17" height="17" rx="5" />
+          <rect x="27" y="27" width="17" height="17" rx="5" />
+        </symbol>
+        <symbol id="soundIcon" viewBox="0 0 48 48">
+          <path fill="#2584ec" d="M5 16H12L22 7Q26 4 26 10V38Q26 44 22 41L12 32H5Q2 32 2 29V19Q2 16 5 16" />
+          <path
+            d="M32 17Q38 24 32 31M38 10Q50 24 38 38"
+            stroke="#2584ec"
+            stroke-width="4.6"
+            stroke-linecap="round"
+            fill="none"
+          />
+        </symbol>
+        <symbol id="trophy" viewBox="0 0 48 48" stroke="#b95b09" stroke-width="2.4" stroke-linejoin="round">
+          <path d="M14 9H3Q2 25 18 25H30Q46 25 45 9H34" fill="none" stroke="#ffbc13" stroke-width="5" />
+          <path d="M20 26H28V36H34V42H14V36H20Z" fill="#ffb50e" />
+          <path d="M10 5H38Q38 31 24 31Q10 31 10 5" fill="#ffdf29" />
+          <path d="M24 9L26 14L32 15L28 19L29 25L24 22L19 25L20 19L16 15L22 14" fill="#fff" stroke="none" />
+          <rect x="11" y="39" width="26" height="6" rx="2" fill="#f68a26" />
+        </symbol>
+        <symbol id="palette" viewBox="0 0 48 48">
+          <path
+            d="M24 3C-5 3-4 46 23 45C35 45 24 32 33 31C51 30 49 3 24 3"
+            fill="#ffdc9a"
+            stroke="#af602e"
+            stroke-width="2.5"
+          />
+          <circle cx="13" cy="29" r="4.6" fill="#ff5971" />
+          <circle cx="14" cy="16" r="4.6" fill="#0ac186" />
+          <circle cx="26" cy="11" r="4.6" fill="#3685ff" />
+          <circle cx="36" cy="20" r="4.6" fill="#a856f8" />
+          <circle cx="24" cy="26" r="3.5" fill="white" />
+        </symbol>
+        <symbol id="undoIcon" viewBox="0 0 48 48" fill="#3188ee">
+          <path
+            d="M5 18L19 5Q23 2 23 8V15Q45 15 44 39Q44 43 40 39Q34 27 23 28V35Q23 40 19 37L5 24Q2 21 5 18"
+          />
+        </symbol>
+        <symbol
+          id="resetIcon"
+          viewBox="0 0 48 48"
+          stroke="#9870ea"
+          stroke-width="6"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        >
+          <path d="M10 18A16 16 0 1 1 10 32" fill="none" />
+          <path d="M6 8V20H18Z" fill="#9870ea" stroke-width="5" />
+        </symbol>
+        <symbol id="hintIcon" viewBox="0 0 48 48" stroke-linecap="round" stroke-width="3" stroke="#f6940e">
+          <path d="M18 34C18 29 11 28 11 18A13 13 0 0 1 37 18C37 28 30 29 30 34Z" fill="#ffe02e" />
+          <path d="M17 18Q17 12 22 11" fill="none" stroke="white" />
+          <path d="M3 16L6 17M5 4L9 8M39 8L43 4M42 17L45 16" />
+          <path d="M18 38H30M21 43H27" stroke="#4779ae" stroke-width="4" />
+        </symbol>
+        <symbol id="foldIcon" viewBox="0 0 48 48" fill="white">
+          <path d="M3 14L21 20V45L3 39ZM45 14L27 20V45L45 39Z" />
+          <path
+            d="M10 9Q24-2 38 9M38 3V10H31"
+            fill="none"
+            stroke="white"
+            stroke-width="3.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="nextIcon" viewBox="0 0 48 48">
+          <path
+            d="M6 24H40M26 10L40 24L26 38"
+            fill="none"
+            stroke="white"
+            stroke-width="7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol
+          id="saveIcon"
+          viewBox="0 0 48 48"
+          stroke="white"
+          stroke-width="5"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          fill="none"
+        >
+          <path d="M24 5V31M12 20L24 32L36 20M5 32V42H43V32" />
+        </symbol>
+        <symbol id="star" viewBox="0 0 48 48" stroke-linejoin="round">
+          <path
+            d="M24 3L31 16L46 19L35 30L37 45L24 38L11 45L13 30L2 19L17 16Z"
+            stroke="white"
+            stroke-width="7"
+            fill="#ffdd22"
+          />
+          <path
+            d="M24 3L31 16L46 19L35 30L37 45L24 38L11 45L13 30L2 19L17 16Z"
+            stroke="#ffa917"
+            stroke-width="3"
+            fill="#ffdd22"
+          />
+          <path d="M10 21L19 19L23 11" stroke="white" stroke-width="3" fill="none" stroke-linecap="round" />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="sky" aria-hidden="true"></div>
+    <main>
+      <header>
+        <div class="row">
+          <a class="round" href="../index.html" aria-label="Kho trò chơi" title="Kho trò chơi"
+            ><svg><use href="#home" /></svg
+          ></a>
+          <button id="levels" aria-haspopup="dialog">
+            <svg><use href="#gridIcon" /></svg><span>Màn 1/12</span>
+          </button>
+        </div>
+        <h1>
+          <svg><use href="#star" /></svg>Vẽ <span>đối xứng</span><svg><use href="#star" /></svg>
+        </h1>
+        <div class="row">
+          <button id="sound" class="round" aria-label="Âm thanh" aria-pressed="true">
+            <svg><use href="#soundIcon" /></svg>
+          </button>
+          <button id="help" class="round" aria-label="Cách chơi" aria-haspopup="dialog">?</button>
+        </div>
+      </header>
+      <section id="intro" aria-labelledby="storyTitle">
+        <div
+          class="theatre"
+          role="img"
+          aria-label="Tờ giấy có hình trái tim. Khi gấp theo đường hồng, hai ngôi sao và hai nửa trái tim chồng khít lên nhau."
+        >
+          <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+            <defs>
+              <linearGradient id="skyPaint" x2="0" y2="1">
+                <stop stop-color="#4dccff" />
+                <stop offset="1" stop-color="#1876f9" />
+              </linearGradient>
+              <linearGradient id="foldPaint" x2="0" y2="1">
+                <stop stop-color="#c679ff" />
+                <stop offset="1" stop-color="#8849ed" />
+              </linearGradient>
+              <linearGradient id="sunPaint" x2="0" y2="1">
+                <stop stop-color="#ffc441" />
+                <stop offset="1" stop-color="#ff7016" />
+              </linearGradient>
+              <path id="heartEdge" pathLength="1" d="M320 140 C271 33 99 50 99 187 C99 271 205 329 320 405" />
+              <g id="heartHalf">
+                <use href="#heartEdge" stroke="currentColor" stroke-width="8" stroke-linejoin="round" />
+                <path
+                  d="M125 174 Q133 117 190 102"
+                  fill="none"
+                  stroke="white"
+                  stroke-linecap="round"
+                  stroke-width="13"
+                  opacity=".6"
+                />
+                <circle cx="214" cy="100" r="6" fill="white" opacity=".65" />
+                <path
+                  d="M139 249 Q170 301 314 381"
+                  stroke="currentColor"
+                  stroke-width="8"
+                  opacity=".33"
+                  fill="none"
+                  stroke-linecap="round"
+                />
+              </g>
+              <g id="shine" fill="#ffdb24" stroke="#fff" stroke-width="4" stroke-linejoin="round">
+                <path d="M0-24Q3-3 19 0Q3 3 0 24Q-3 3-19 0Q-3-3 0-24" />
+              </g>
+              <path id="swoop" d="M478 94C451 -12 237 -17 177 81M172 33L176 86L228 73" />
+            </defs>
+          </svg>
+          <div class="sheet">
+            <div class="leaf fixedPage"></div>
+            <div class="leaf turningPage"></div>
+            <template id="illustration">
+              <svg viewBox="0 0 320 460">
+                <use href="#heartHalf" class="paint" />
+                <path
+                  class="ruler"
+                  d="M200 206H320"
+                  stroke="white"
+                  stroke-width="7"
+                  stroke-dasharray="8 12"
+                  stroke-linecap="round"
+                />
+                <g class="sticker">
+                  <use href="#star" x="157" y="163" width="86" height="86" />
+                </g>
+              </svg>
+            </template>
+            <div id="crease"></div>
+            <svg viewBox="0 0 640 460" class="effects">
+              <g id="foldArrow" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#swoop" stroke="#fff" stroke-width="25" />
+                <use href="#swoop" stroke="#2388ef" stroke-width="14" />
+              </g>
+              <use
+                id="traceEdge"
+                href="#heartEdge"
+                fill="none"
+                stroke="white"
+                stroke-linecap="round"
+                stroke-width="7"
+                stroke-dasharray="1"
+                stroke-dashoffset="1"
+                opacity="0"
+              />
+              <g id="burst">
+                <use href="#shine" x="132" y="158" />
+                <use href="#shine" x="251" y="269" />
+                <use href="#shine" transform="translate(256 138) scale(.7)" />
+                <use href="#shine" transform="translate(155 274) scale(.64)" />
+              </g>
+              <g id="axisName">
+                <rect
+                  x="196"
+                  y="-22"
+                  width="248"
+                  height="56"
+                  rx="28"
+                  fill="#ed3872"
+                  stroke="white"
+                  stroke-width="5"
+                />
+                <text x="320" y="16" text-anchor="middle" font-size="30" fill="white">Trục đối xứng</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <div class="story">
+          <img src="art/bunny.svg" alt="" class="storyBunny" />
+          <div class="card">
+            <div class="words">
+              <h2 id="storyTitle">Cùng gấp giấy!</h2>
+              <p id="subtitle" aria-live="polite">Hai ngôi sao sẽ đi đâu khi mình gấp đôi tờ giấy nhỉ?</p>
+            </div>
+            <div class="track" aria-hidden="true"><div id="elapsed"></div></div>
+            <button id="watch" class="primary">
+              <svg viewBox="0 0 36 36">
+                <path id="transport" fill="white" d="M7 5Q7 1 11 3L32 16Q35 18 32 20L11 33Q7 35 7 31Z" />
+              </svg>
+              <span>Xem hoạt hình</span>
+            </button>
+            <button id="skip">
+              Vào chơi <svg><use href="#nextIcon" /></svg>
+            </button>
+          </div>
+        </div>
+        <audio id="storyVoice" src="voice/intro.wav" preload="auto"></audio>
+      </section>
+      <nav aria-label="Chế độ chơi">
+        <button id="challenge" aria-pressed="true">
+          <svg><use href="#trophy" /></svg>Thử thách
+        </button>
+        <button id="create" aria-pressed="false">
+          <svg><use href="#palette" /></svg>Sáng tạo
+        </button>
+      </nav>
+      <section class="play">
+        <div class="paper">
+          <svg
+            id="board"
+            viewBox="-50 -50 1100 900"
+            role="application"
+            aria-label="Bảng nối chấm. Dùng các phím mũi tên để di chuyển, phím Enter để nối."
+            tabindex="0"
+          >
+            <defs>
+              <linearGradient id="ice" x2="0" y2="1">
+                <stop stop-color="#74cdfc" stop-opacity=".58" />
+                <stop offset="1" stop-color="#3d99ff" stop-opacity=".32" />
+              </linearGradient>
+            </defs>
+            <g id="grid"></g>
+            <g id="model"></g>
+            <g id="axis"></g>
+            <g id="drawing"></g>
+            <g id="guide"></g>
+            <g id="fold"></g>
+            <g id="cursor"></g>
+          </svg>
+        </div>
+        <aside>
+          <img class="bunny" src="art/bunny.svg" alt="" />
+          <div class="card">
+            <div class="message" aria-live="polite">
+              <h2 id="heading"></h2>
+              <p id="tip"></p>
+            </div>
+            <div id="paint" hidden>
+              <div id="colors" class="row"></div>
+              <div class="row">
+                <button id="vertical">Trục dọc</button><button id="horizontal">Trục ngang</button>
+              </div>
+            </div>
+            <div class="tools">
+              <button id="undo">
+                <svg><use href="#undoIcon" /></svg>Hoàn tác
+              </button>
+              <button id="reset">
+                <svg><use href="#resetIcon" /></svg>Vẽ lại
+              </button>
+              <button id="hint">
+                <svg><use href="#hintIcon" /></svg>Gợi ý
+              </button>
+            </div>
+            <button id="action" class="primary"></button>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <dialog id="modal" aria-labelledby="title">
+      <button id="close" aria-label="Đóng">×</button>
+      <h2 id="title"></h2>
+      <div id="menu"></div>
+      <div id="lesson">
+        <svg viewBox="0 0 360 148" aria-hidden="true">
+          <path
+            d="M45 12V136M90 12V136M135 12V136M225 12V136M270 12V136M315 12V136M20 74H340"
+            stroke="#b8dfff"
+            stroke-width="2"
+          />
+          <path d="M180 2V146" stroke="#ff5282" stroke-width="4" stroke-dasharray="8 7" />
+          <path d="M90 74H180" stroke="#2683f5" stroke-width="6" />
+          <path id="countLine" d="M180 74H270" stroke="#ff8218" stroke-width="6" />
+          <circle cx="90" cy="74" r="10" fill="#2683f5" />
+          <circle id="orangeDot" cx="270" cy="74" r="10" fill="#ff8218" />
+          <circle
+            class="flip"
+            id="demo"
+            cx="90"
+            cy="74"
+            r="12"
+            stroke="#2683f5"
+            fill="#9fe5ff"
+            stroke-width="4"
+          />
+          <g fill="currentColor" text-anchor="middle" font-size="24">
+            <text x="135" y="51">2 ô</text>
+            <text id="cellCount" x="225" y="51">2 ô</text>
+          </g>
+        </svg>
+        <p id="principle"></p>
+        <p id="how"></p>
+        <button id="rewatch">Xem lại hoạt hình gấp giấy</button>
+        <button class="primary" id="go">Thử nào!</button>
+      </div>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+ <g id="cloud">
+  <path d="M0 93Q-3 48 50 49C53-18 160-24 172 47Q216 31 225 73Q274 71 269 106Q260 122 64 119Q8 119 0 93" fill="#e4faff"/>
+  <path d="M0 93Q-3 48 50 49C53-18 160-24 172 47Q216 31 225 73Q274 71 269 106Q239 98 214 104Q179 81 149 102Q98 77 53 103Q19 109 0 93" fill="#fff"/>
+ </g>
+ <path id="s" d="M0-17Q2-2 13 0Q2 2 0 17Q-2 2-13 0Q-2-2 0-17" fill="#fff"/>
+</defs>
+<use href="#cloud" transform="translate(274 91) scale(.53)" opacity=".6"/>
+<use href="#cloud" transform="translate(1084 127) scale(.45)" opacity=".64"/>
+<use href="#cloud" transform="translate(1512 185) scale(-1.47 1.47)"/>
+<use href="#cloud" transform="translate(-103 172) scale(1.16)"/>
+<g fill="none" stroke-width="18" opacity=".76">
+ <circle cx="385" cy="584" r="367" stroke="#ff8da3"/><circle cx="385" cy="584" r="350" stroke="#ffb758"/><circle cx="385" cy="584" r="333" stroke="#fff47b"/><circle cx="385" cy="584" r="316" stroke="#74ec99"/><circle cx="385" cy="584" r="299" stroke="#67c1ff"/><circle cx="385" cy="584" r="282" stroke="#b998ff"/>
+</g>
+<use href="#cloud" transform="translate(-105 399) scale(1.26)"/>
+<use href="#cloud" transform="translate(1232 405) scale(1.2)"/>
+<use href="#s" x="216" y="175"/><use href="#s" x="1170" y="77"/><use href="#s" x="444" y="121"/><use href="#s" x="1356" y="396"/><use href="#s" x="75" y="147"/>
+<g fill="#fff" opacity=".78"><circle cx="137" cy="130" r="5"/><circle cx="1362" cy="149" r="7"/><circle cx="1385" cy="128" r="4"/><circle cx="399" cy="64" r="5"/><circle cx="1007" cy="111" r="6"/><circle cx="1253" cy="209" r="4"/><circle cx="247" cy="149" r="4"/></g>
+</svg>

@@ -1,0 +1,247 @@
+body:not(.watching) #intro,
+.watching :is(#levels, #help, nav, .play) {
+  display: none;
+}
+#intro {
+  --s: min(1vw, 1.54svh, 18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(5 * var(--s));
+  margin: calc(3.8 * var(--s)) auto calc(1 * var(--s));
+  font-size: calc(1.68 * var(--s));
+}
+.theatre {
+  width: calc(53 * var(--s));
+  perspective: calc(145 * var(--s));
+}
+.sheet {
+  position: relative;
+  aspect-ratio: 640/460;
+  transform-style: preserve-3d;
+}
+.leaf {
+  position: absolute;
+  inset: 0 50% 0 0;
+  border-radius: 2% 0 0 2%;
+  background: linear-gradient(90deg, #fffffb, #fffaea 85%, #f2e8ce);
+  box-shadow:
+    0 0.13em #eadab9,
+    0 0.22em #fff9ea,
+    0 0.7em 1.1em #1767a552;
+}
+.leaf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.leaf::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent 5%, #6b4c24);
+  opacity: var(--shade, 0);
+}
+.fixedPage .paint {
+  fill: url(#skyPaint) #3eaaff;
+  color: #1975e8;
+}
+.turningPage {
+  inset: 0 0 0 50%;
+  transform-origin: 0 50%;
+  border-radius: 0 2% 2% 0;
+  background: linear-gradient(270deg, #fffffb, #fffdf6 85%, #fff6dd);
+}
+.turningPage::after {
+  background: linear-gradient(270deg, transparent, #7c6b54);
+}
+.turningPage svg {
+  transform: scaleX(-1);
+}
+.turningPage.back .paint {
+  fill: url(#foldPaint) #945afa;
+  color: #8646dc;
+}
+.turningPage .paint {
+  fill: url(#sunPaint) #ffad25;
+  color: #ff831b;
+}
+.sticker {
+  transform-origin: 200px 206px;
+  filter: drop-shadow(0 4px 1px #a650253d);
+}
+#crease {
+  position: absolute;
+  inset: 0 auto 0 50%;
+  width: 1.2%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(#ff4779 0 3.7%, transparent 3.7% 6.25%);
+  filter: drop-shadow(0 0 2px white);
+}
+.effects {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+#foldArrow {
+  filter: drop-shadow(0 5px 2px #146bb93b);
+}
+#burst,
+#axisName,
+.ruler {
+  opacity: 0;
+}
+#burst {
+  transform-origin: 200px 206px;
+}
+.story {
+  width: calc(29 * var(--s));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+}
+.storyBunny {
+  width: 81%;
+  margin-bottom: -9%;
+  z-index: 1;
+  filter: drop-shadow(0 4px 1px #6a433221);
+}
+.story .card {
+  display: block;
+  padding: 1.65em 1.15em 0.7em;
+}
+.words {
+  display: grid;
+  align-content: start;
+  min-height: 6.45em;
+}
+#storyTitle {
+  font-size: 1.51em;
+}
+#subtitle {
+  text-wrap: balance;
+}
+.track {
+  height: 0.4em;
+  margin: 0.46em 0.2em 0.9em;
+  border-radius: 1em;
+  background: #d6eeff;
+  overflow: hidden;
+}
+#intro:not(.started) .track {
+  display: none;
+}
+#intro:not(.started) .words {
+  min-height: 0;
+  margin-bottom: 1.35em;
+}
+#elapsed {
+  height: 100%;
+  background: #278afa;
+  transform-origin: left;
+}
+#watch {
+  font-size: 1.22em;
+}
+#skip {
+  margin: 0.85em auto 0;
+  min-height: 2.2em;
+  color: #1764bc;
+}
+#skip svg {
+  width: 1.08em;
+  height: 1.08em;
+  filter: brightness(0) saturate(100%) invert(33%) sepia(94%) saturate(1927%) hue-rotate(193deg);
+}
+#rewatch {
+  margin: 0.8em auto 0;
+  padding: 0.38em 0.8em;
+  background: #e6f6ff;
+}
+@media (max-aspect-ratio: 9/10) {
+  .watching h1 {
+    left: 50%;
+    font-size: min(9vw, 6svh);
+  }
+  #intro {
+    --s: min(1vw, 0.72svh);
+    flex-direction: column;
+    font-size: min(4.6vw, 2.52svh);
+    margin: 6svh auto 1svh;
+    gap: 4svh;
+  }
+  .theatre {
+    width: calc(90 * var(--s));
+    perspective: calc(250 * var(--s));
+  }
+  .story {
+    position: relative;
+    width: min(93vw, 65svh);
+  }
+  .storyBunny {
+    position: absolute;
+    width: 30%;
+    left: 0;
+    top: -0.65em;
+  }
+  .story .card {
+    padding: 0.85em 0.8em 0.75em;
+  }
+  #intro:not(.started) .words {
+    min-height: 4.5em;
+    margin-bottom: 1em;
+  }
+  .words {
+    padding-left: 28%;
+    min-height: 6em;
+  }
+  #storyTitle {
+    font-size: 1.25em;
+  }
+  #subtitle {
+    font-size: 0.95em;
+    margin-top: 0.18em;
+  }
+  #watch,
+  #skip {
+    display: inline-flex;
+    vertical-align: middle;
+  }
+  #watch {
+    width: 60%;
+    font-size: 1.05em;
+    min-height: 2.5em;
+  }
+  #skip {
+    width: 36%;
+    font-size: 0.95em;
+    margin: 0;
+  }
+}
+@media (max-height: 490px) and (min-aspect-ratio: 11/10) {
+  .watching h1 {
+    top: auto;
+    font-size: 3em;
+  }
+  .watching header {
+    height: 5em;
+  }
+  #intro {
+    font-size: calc(1.95 * var(--s));
+    margin: 0 auto;
+    gap: calc(4 * var(--s));
+  }
+  .story {
+    width: calc(34 * var(--s));
+  }
+  .storyBunny {
+    width: 64%;
+  }
+  .theatre {
+    width: calc(56 * var(--s));
+  }
+}
