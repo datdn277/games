@@ -196,6 +196,20 @@
       z-index: -1;
     }
 
+    .game-card.drop-block::before {
+      background: radial-gradient(circle, #7bffd399, transparent);
+    }
+
+    .drop-block .icon-wrap,
+    .drop-block .badge {
+      color: #007565;
+      background: #d7fff3;
+    }
+
+    .drop-block .cta {
+      background: linear-gradient(#0cac91, #057867);
+    }
+
     .game-card.assembly-block::before {
       background: radial-gradient(circle, #ffce7a99, transparent);
     }
@@ -950,6 +964,29 @@
       </section>
 
       <section class="grid" aria-label="Danh sách trò chơi">
+        <a class="game-card drop-block" href="./drop-block/index.html" aria-label="Mở game Thả khối vui nhộn">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true">
+              <svg width="64" height="64" viewBox="0 0 320 320">
+                <image href="./drop-block/art/box.svg" width="320" height="320"/>
+                <path fill="#7d235b" d="M80 49H200V76H160V104H240V159H200V132H120V76H80Z"/>
+                <g fill="#43264c"><circle cx="121" cy="243" r="12"/><circle cx="199" cy="243" r="12"/></g>
+                <path d="M145 252q15 20 30 0" fill="none" stroke="#43264c" stroke-width="7" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="badge">Nhận biết hình dạng</div>
+            <h2>Thả khối vui nhộn</h2>
+            <p>Ghép hình trong 6 màn đầu. Từ màn 7, bé cần xoay khối đúng chiều trước khi thả vào hộp.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="pill-row" aria-hidden="true">
+              <span class="mini-pill">12 màn</span>
+              <span class="mini-pill">Kéo thả</span>
+            </div>
+            <span class="cta">Vào game <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
         <a class="game-card assembly-block" href="./assembly-block/index.html" aria-label="Mở game Ghép mảnh kính">
           <div class="card-top">
             <div class="icon-wrap" aria-hidden="true"><img src="./assembly-block/art/window.svg" alt="" width="54" height="64"></div>

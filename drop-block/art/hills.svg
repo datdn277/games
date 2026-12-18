@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 270" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="hill" x2=".05" y2="1">
+      <stop stop-color="#9af0ac"/><stop offset="1" stop-color="#52dabc"/>
+    </linearGradient>
+    <linearGradient id="tree" x2=".1" y2="1">
+      <stop stop-color="#c8f561"/><stop offset=".48" stop-color="#79dd62"/><stop offset="1" stop-color="#24b988"/>
+    </linearGradient>
+    <linearGradient id="bush" x2="0" y2="1">
+      <stop stop-color="#b0ec56"/><stop offset=".7" stop-color="#5dcd58"/><stop offset="1" stop-color="#30b469"/>
+    </linearGradient>
+    <g id="plant">
+      <path d="M0 0C-111 0 -50 -164 0 -164S112 0 0 0" fill="url(#tree)"/>
+      <path d="M-41-80q6-44 32-64-33 67-32 64" fill="#f8ffab" opacity=".6"/>
+      <path d="M4 50 0-102M1-51l-26-25M2-25l29-33" fill="none" stroke="#4dc07a" stroke-width="8" stroke-linecap="round"/>
+    </g>
+    <g id="petals" fill="currentColor">
+      <ellipse cy="-12" rx="8" ry="11"/>
+      <ellipse transform="rotate(72)" cy="-12" rx="8" ry="11"/>
+      <ellipse transform="rotate(144)" cy="-12" rx="8" ry="11"/>
+      <ellipse transform="rotate(216)" cy="-12" rx="8" ry="11"/>
+      <ellipse transform="rotate(288)" cy="-12" rx="8" ry="11"/>
+      <circle r="8.5" fill="#ffbc18"/><circle cy="-3" cx="-2" r="3.2" fill="#fff589"/>
+    </g>
+    <g id="garden">
+      <use href="#plant" transform="translate(175 205) scale(.65)"/>
+      <use href="#plant" transform="translate(80 208) scale(1.03)"/>
+      <path d="M0 157Q38 124 68 171Q109 140 136 198Q160 148 220 179Q258 115 310 186Q367 162 396 220Q456 182 486 237L490 270H0Z" fill="url(#tree)"/>
+      <path d="M0 191Q42 161 80 219Q130 166 187 232Q244 207 263 250Q287 204 347 241L394 270H0Z" fill="url(#bush)"/>
+      <g fill="#e5ff84"><ellipse cx="22" cy="201" rx="12" ry="6"/><circle cx="46" cy="210" r="5"/><circle cx="90" cy="184" r="6"/><circle cx="178" cy="223" r="5"/><circle cx="207" cy="198" r="8"/><circle cx="278" cy="177" r="7"/></g>
+      <g fill="#24b968"><path d="M55 271q-37-32-22-32 16-2 22 15 7-33 23-23 10 10-23 40M138 271q-48-53-16-40l16 24q2-27 21-20 7 12-21 36"/></g>
+      <use href="#petals" color="#fff" transform="translate(61 228) rotate(-17) scale(1.17)"/>
+      <use href="#petals" color="#ff89a1" transform="translate(129 224) scale(.84)"/>
+      <use href="#petals" color="#fff" transform="translate(194 256) scale(.65)"/>
+      <use href="#petals" color="#fff" transform="translate(412 228) scale(.64)"/>
+    </g>
+  </defs>
+  <path d="M951 189Q975 83 1055 127Q1081 62 1160 95Q1174 65 1216 67Q1266 -32 1352 10Q1396 24 1398 76L1440 54V218Z" fill="#fff" opacity=".86"/>
+  <path d="M0 123Q125 43 325 138T668 149Q861 79 1021 147T1440 60V270H0Z" fill="#8be6dc"/>
+  <path d="M0 180Q217 44 517 176T1103 154Q1285 78 1440 182V270H0Z" fill="url(#hill)"/>
+  <path d="M0 212Q210 164 391 216Q712 86 1004 218Q1262 112 1440 210V270H0Z" fill="#bbed74"/>
+  <path d="M0 197Q350 166 579 236Q881 159 1172 229L1440 173V270H0Z" fill="#7adb62"/>
+  <use href="#garden"/>
+  <use href="#garden" transform="translate(1440 0) scale(-1 1)"/>
+  <use href="#petals" color="#fff" transform="translate(526 221) scale(.63)"/>
+  <use href="#petals" color="#ff88ae" transform="translate(949 235) scale(.66)"/>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 510" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="base" x2="0" y2="1">
+      <stop stop-color="#ffdb92"/><stop offset=".22" stop-color="#ffda93"/>
+      <stop offset="1" stop-color="#fcb365"/>
+    </linearGradient>
+    <pattern id="grain" width="750" height="131" patternUnits="userSpaceOnUse">
+      <g fill="#df8437" opacity=".18">
+        <path d="M0 26Q62 19 170 25T382 21Q303 37 174 29T0 30M457 61Q545 56 656 62L709 66Q632 62 590 64T457 61M512 107Q548 94 633 102T750 100V105Q703 112 633 105T512 107"/>
+        <path d="M0 100Q71 89 159 98T335 104Q317 110 256 110T132 99Q66 93 0 105M185 60q131-7 163 1-57-4-163-1M424 15q121 11 183 0-55 16-183 0"/>
+        <ellipse cx="93" cy="58" rx="25" ry="3"/><ellipse cx="417" cy="98" rx="38" ry="3"/>
+      </g>
+      <g stroke="#ffefae" stroke-width="4" fill="none" opacity=".43" stroke-linecap="round">
+        <path d="M46 41q193-8 240 5M123 77q120-9 254 1t230-2M345 117q76-7 182 0M464 46q117-18 242-1M40 116q74-6 120 0"/>
+        <ellipse cx="93" cy="58" rx="54" ry="9"/>
+      </g>
+    </pattern>
+    <path id="seams" d="M0 79H1440M0 187H1440M0 322H1440M0 488H1440M125 0 46 79M1120 79l83 108M449 187l-59 135M1337 322l103 135M739 488l1 22"/>
+  </defs>
+  <path fill="url(#base)" d="M0 0h1440v510H0z"/>
+  <path fill="#fff1b3" d="M0 80h1440v107H0ZM0 322h1440v166H0Z" opacity=".24"/>
+  <path fill="url(#grain)" d="M0 0h1440v510H0z"/>
+  <use href="#seams" fill="none" stroke="#ffe6a0" stroke-width="6" transform="translate(0 4)"/>
+  <use href="#seams" fill="none" stroke="#e3954a" stroke-width="3" opacity=".7"/>
+  <path stroke="#e89a46" stroke-width="14" d="M0 0H1440"/><path stroke="#fff0b2" stroke-width="7" d="M0 9H1440"/>
+</svg>

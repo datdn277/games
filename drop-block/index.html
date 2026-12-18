@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#83deff" />
+    <title>Thả khối vui nhộn</title>
+    <link rel="stylesheet" href="game.css" />
+    <script defer src="toys.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gold" x2="0" y2="1">
+          <stop stop-color="#fff992" />
+          <stop offset=".48" stop-color="#ffdb26" />
+          <stop offset="1" stop-color="#ff9d03" />
+        </linearGradient>
+        <symbol id="star" viewBox="-3 -3 56 56">
+          <path
+            d="M20 6 Q25 -3 30 6 L35 15 45 17 Q54 19 47 26 L40 33 41 43 Q42 52 34 48 L25 43 16 48 Q8 52 9 43 L10 33 3 26 Q-4 19 5 17 L15 15Z"
+            stroke-width="2.6"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M8 22L18 20 24 9"
+            stroke-width="3.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke="white"
+            fill="none"
+            opacity=".75"
+          />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 40 48">
+          <path
+            d="M20 2Q22 20 38 24Q22 28 20 46Q18 28 2 24Q18 20 20 2Z"
+            fill="url(#gold)"
+            stroke="white"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="turn" viewBox="0 0 36 36">
+          <path
+            d="M30 15A13 13 0 1 0 29 25M31 5v11H20"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="again" viewBox="0 0 36 36">
+          <path
+            d="M6 15A13 13 0 1 1 7 25M5 5v11h11"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <div class="sky" aria-hidden="true">
+        <img class="rainbow" src="art/rainbow.svg" alt="" />
+        <div class="hills"></div>
+        <img class="bee" src="art/bee.svg" alt="" />
+      </div>
+      <div class="table" aria-hidden="true"></div>
+      <nav aria-label="Điều khiển trò chơi">
+        <a href="../index.html" class="round" aria-label="Kho trò chơi" title="Kho trò chơi">
+          <svg viewBox="0 0 36 36">
+            <path
+              d="M2 16 15 4Q18 1 21 4L34 16Q37 20 31 20V30Q31 33 28 33H22V24Q22 22 20 22H16Q14 22 14 24V33H8Q5 33 5 30V20Q-1 20 2 16"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
+        <button class="round" id="sound" aria-label="Âm thanh" aria-pressed="true" title="Âm thanh">
+          <svg viewBox="0 0 36 36">
+            <path fill="currentColor" d="M4 11H9L16 5Q19 3 19 7V29Q19 33 16 31L9 25H4Q1 25 1 22V14Q1 11 4 11" />
+            <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
+              <path class="on" d="M24 12Q30 18 24 24M29 6Q40 18 29 30" />
+              <path class="off" d="M24 14l9 9m0-9-9 9" />
+            </g>
+          </svg>
+        </button>
+        <button class="round" id="reset" aria-label="Chơi lại màn này" title="Chơi lại màn này">
+          <svg viewBox="0 0 36 36"><use href="#again" /></svg>
+        </button>
+        <button class="round" id="hint" aria-label="Gợi ý" title="Gợi ý">
+          <svg viewBox="0 0 44 44" stroke-linecap="round">
+            <path d="M22 2v3M7 8l2.5 2.5M2 22h4M37 8l-2.5 2.5M42 22h-4" stroke="#ffa414" stroke-width="3.4" />
+            <path
+              d="M17 34C17 28 10 28 10 20a12 12 0 1 1 24 0c0 8-7 8-7 14Z"
+              fill="url(#gold)"
+              stroke="#ff9316"
+              stroke-width="2.3"
+            />
+            <path d="M15 19q.5-4 5-6" stroke="white" stroke-width="3" fill="none" />
+            <path d="M17 34h10m-9 4h8m-5 3h2" stroke="#3388be" stroke-width="3.4" />
+          </svg>
+        </button>
+      </nav>
+      <header>
+        <h1>
+          <svg><use href="#spark" /></svg>Thả khối <span>vui nhộn</span><svg><use href="#spark" /></svg>
+        </h1>
+        <p id="instruction">Kéo khối hình vào đúng chiếc hộp nhé!</p>
+        <div class="status">
+          <button id="choose" aria-haspopup="dialog" title="Chọn màn">
+            <span id="level"></span>
+            <svg viewBox="0 0 20 12">
+              <path
+                d="m3 3 7 6 7-6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <div id="stars" role="img"></div>
+        </div>
+      </header>
+      <div id="boxes" class="row" role="group" aria-label="Các hộp đựng hình"></div>
+      <div id="pieces" class="row" role="group" aria-label="Các khối hình"></div>
+      <div class="sr" role="status" id="message"></div>
+      <div id="effects" aria-hidden="true"></div>
+    </main>
+    <dialog id="menu" aria-labelledby="menu-title">
+      <button class="close round" aria-label="Đóng">×</button>
+      <h2 id="menu-title">Chọn màn</h2>
+      <div id="levels"></div>
+    </dialog>
+    <dialog id="victory" aria-labelledby="praise">
+      <div id="prize"></div>
+      <h2 id="praise"></h2>
+      <p id="summary"></p>
+      <div class="actions">
+        <button id="replay" class="round" aria-label="Chơi lại màn này">
+          <svg viewBox="0 0 36 36"><use href="#again" /></svg>
+        </button>
+        <button id="next"></button>
+      </div>
+      <button id="selectLevel">Chọn màn</button>
+    </dialog>
+  </body>
+</html>

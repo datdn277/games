@@ -1,0 +1,35 @@
+<svg viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="base">
+      <stop stop-color="#0eb39c"/><stop offset=".12" stop-color="#46e6b9"/><stop offset=".26" stop-color="#86ffcf"/>
+      <stop offset=".64" stop-color="#55efbd"/><stop offset=".89" stop-color="#17ccae"/><stop offset="1" stop-color="#079989"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0" y2="1">
+      <stop offset=".25" stop-color="#007896" stop-opacity=".75"/><stop offset=".69" stop-color="#0096a5" stop-opacity="0"/>
+      <stop offset=".88" stop-color="#00ab82" stop-opacity=".12"/><stop offset="1" stop-color="#038480" stop-opacity=".54"/>
+    </linearGradient>
+    <linearGradient id="side">
+      <stop stop-color="#ed3189"/><stop offset=".17" stop-color="#ff65aa"/><stop offset=".4" stop-color="#ff449b"/>
+      <stop offset=".84" stop-color="#ee237a"/><stop offset="1" stop-color="#c91f76"/>
+    </linearGradient>
+    <linearGradient id="lid" x2=".16" y2="1">
+      <stop stop-color="#ffc8e4"/><stop offset=".29" stop-color="#ff9bcf"/><stop offset=".8" stop-color="#ff73b3"/><stop offset="1" stop-color="#ff91c9"/>
+    </linearGradient>
+    <linearGradient id="edge" x2=".25" y2="1">
+      <stop stop-color="#fff0fb"/><stop offset=".42" stop-color="#ffc2e4"/><stop offset="1" stop-color="#ffadd9"/>
+    </linearGradient>
+    <path id="body" d="M18 116L35 231C48 326 270 326 285 231L302 116Z"/>
+  </defs>
+  <use href="#body" fill="url(#base)" stroke="#0a988e" stroke-width="3"/>
+  <use href="#body" fill="url(#shade)"/>
+  <path d="M24 143C48 251 271 251 296 143L292 163C261 258 59 258 28 163" fill="#0f8491" opacity=".26"/>
+  <path d="M43 188l6 39q2 11 9 16" stroke="white" stroke-width="10" stroke-linecap="round" fill="none" opacity=".52"/>
+  <path d="M62 257Q144 312 241 267" fill="none" stroke="#93ffcf" stroke-linecap="round" stroke-width="5" opacity=".57"/>
+  <ellipse cx="258" cy="217" rx="5" ry="10" transform="rotate(14 258 217)" fill="#9dffe2" opacity=".6"/>
+  <path d="M12 104V124A148 94 0 0 0 308 124V104Z" fill="url(#side)" stroke="#d82577" stroke-width="3" stroke-linejoin="round"/>
+  <ellipse cx="160" cy="104" rx="148" ry="94" fill="url(#edge)" stroke="#ee4394" stroke-width="3"/>
+  <ellipse cx="160" cy="105" rx="143" ry="89" fill="url(#lid)"/>
+  <path d="M26 91C35 58 81 27 139 24M154 23h12" fill="none" stroke="white" stroke-width="6.5" stroke-linecap="round" opacity=".8"/>
+  <path d="M41 146C76 185 171 204 248 168" fill="none" stroke="#ffd3ed" stroke-width="4" opacity=".7" stroke-linecap="round"/>
+  <g fill="white" opacity=".6"><ellipse cx="41" cy="112" rx="4.8" ry="8" transform="rotate(-15 41 112)"/><ellipse cx="47" cy="126" rx="3" ry="3.6"/><ellipse cx="280" cy="83" rx="4.2" ry="7.7" transform="rotate(-26 280 83)"/></g>
+</svg>
