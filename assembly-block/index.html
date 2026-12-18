@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#85dcff" />
+    <title>Ghép mảnh kính</title>
+    <link rel="stylesheet" href="game.css" />
+    <script defer src="levels.js"></script>
+    <script defer src="intro.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gold" x2="0" y2="1">
+          <stop stop-color="#fff779" />
+          <stop offset=".5" stop-color="#ffdc26" />
+          <stop offset="1" stop-color="#ffac04" />
+        </linearGradient>
+        <symbol id="star" viewBox="0 0 50 50">
+          <path
+            d="M21 6Q25-1 29 6L34 16 45 18Q52 19 47 25L39 33 40 44Q40 50 34 47L25 42 15 47Q9 50 10 43L11 33 3 25Q-2 19 5 18L16 16Z"
+            fill="url(#gold)"
+            stroke="#e78b0c"
+            stroke-width="2.4"
+          />
+          <path d="M9 22 19 20 24 10" stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" />
+        </symbol>
+        <symbol id="again" viewBox="0 0 32 32">
+          <path
+            d="M6 13a11 11 0 1 1 .8 9M5 5v9h9"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4.2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="shine" viewBox="0 0 40 48">
+          <path
+            d="M20 1Q22 21 39 24Q22 27 20 47Q17 27 1 24Q17 21 20 1Z"
+            stroke="white"
+            stroke-width="2"
+            stroke-linejoin="round"
+            fill="currentColor"
+          />
+        </symbol>
+        <linearGradient id="crystal" x1=".25" y1="0" x2=".6" y2="1">
+          <stop stop-color="#c2fdff" />
+          <stop offset=".44" stop-color="#70edff" />
+          <stop offset="1" stop-color="#42b9ff" />
+        </linearGradient>
+        <pattern id="reflection" width="190" height="120" patternUnits="userSpaceOnUse">
+          <path d="M68 0h26L12 120h-26Zm36 0h9L31 120h-9Zm68 0h18L108 120H90Z" fill="white" opacity=".48" />
+        </pattern>
+      </defs>
+    </svg>
+    <audio id="cheer" preload="auto" src="art/thanks.wav"></audio>
+    <main>
+      <div class="scenery" aria-hidden="true"></div>
+      <nav aria-label="Điều khiển">
+        <a href="../index.html" class="round" aria-label="Kho trò chơi" title="Kho trò chơi">
+          <svg viewBox="0 0 32 32">
+            <path
+              d="M2 14 14 3q2-2 4 0l12 11q2 3-2 4h-2v9q0 3-3 3h-4v-9q0-2-2-2h-2q-2 0-2 2v9H9q-3 0-3-3v-9H4q-4-1-2-4"
+              fill="currentColor"
+            />
+          </svg>
+        </a>
+        <button class="round" id="sound" aria-label="Âm thanh" aria-pressed="true">
+          <svg viewBox="0 0 32 32">
+            <path
+              fill="currentColor"
+              d="M4 10H8L14 4Q17 2 17 6V26Q17 30 14 28L8 22H4Q1 22 1 19V13Q1 10 4 10"
+            />
+            <g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round">
+              <path class="on" d="M21.5 10Q27 16 21.5 22M26 5Q35 16 26 27" />
+              <path class="off" d="m22 12 8 8m0-8-8 8" />
+            </g>
+          </svg>
+        </button>
+        <button class="round" id="restart" aria-label="Chơi lại" title="Chơi lại">
+          <svg viewBox="0 0 32 32"><use href="#again" /></svg>
+        </button>
+      </nav>
+      <div class="stage">
+        <header>
+          <h1>
+            <svg aria-hidden="true"><use href="#shine" /></svg><span>Ghép mảnh kính</span
+            ><svg aria-hidden="true"><use href="#shine" /></svg>
+          </h1>
+          <p>Kéo mảnh kính vào đúng chỗ trên cửa sổ nhé!</p>
+        </header>
+        <div class="board">
+          <div class="window">
+            <img src="art/window.svg" alt="" draggable="false" />
+            <div class="panes" role="group" aria-label="Cửa sổ"></div>
+            <div class="friend" aria-hidden="true">
+              <svg
+                id="gnome"
+                viewBox="-17 0 282 370"
+                stroke="#683823"
+                stroke-width="4.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <defs>
+                  <radialGradient id="ball" cx=".36" cy=".28" r=".7">
+                    <stop stop-color="white" />
+                    <stop offset=".6" stop-color="#fff" />
+                    <stop offset="1" stop-color="#b7cee1" />
+                  </radialGradient>
+                </defs>
+                <ellipse
+                  id="ground"
+                  cx="142"
+                  cy="350"
+                  rx="106"
+                  ry="14"
+                  fill="#417a31"
+                  opacity=".32"
+                  stroke="none"
+                />
+
+                <g id="jumper">
+                  <g>
+                    <path d="M88 290 92 335H132L148 293Z" fill="#35446a" />
+                    <path
+                      fill="#98502e"
+                      d="M88 318Q106 326 132 320L131 346Q126 356 72 355Q53 354 61 336Q66 324 86 325Z"
+                    />
+                    <path d="M64 346Q82 351 127 346" stroke-width="5" fill="none" />
+                    <path d="M69 336Q73 330 84 330" stroke="#dd8e4d" stroke-width="5" fill="none" />
+                  </g>
+                  <g id="boot">
+                    <path d="M129 293 152 337H192L187 287Z" fill="#35446a" />
+                    <path
+                      fill="#98502e"
+                      d="M150 323Q170 329 193 318L195 325Q227 318 227 343Q227 353 214 354L158 354Q148 354 150 323Z"
+                    />
+                    <path d="M156 347Q201 351 221 345" stroke-width="5" fill="none" />
+                    <path d="M202 331Q213 329 216 335" stroke="#dd8e4d" stroke-width="5" fill="none" />
+                  </g>
+                  <image id="torso" href="art/gnome.svg" x="-17" width="282" height="370" />
+                  <path id="grip" d="M211 261Q235 252 240 268L230 296 200 292" fill="#ffcc97" />
+                  <g transform="rotate(-9 140 170)">
+                    <g id="talk">
+                      <path
+                        d="M137 188Q155 195 176 186C177 212 142 218 137 188Z"
+                        fill="#642130"
+                        stroke-width="3"
+                      />
+                      <path d="M144 201Q154 191 170 199Q157 212 144 201" fill="#fc757b" stroke="none" />
+                    </g>
+                  </g>
+                  <g class="applause">
+                    <g transform="translate(303 0) scale(-1 1)">
+                      <use class="clapping-arm" href="#palm" />
+                    </g>
+                    <g class="clapping-arm">
+                      <g id="palm">
+                        <path
+                          d="M73 237Q47 244 51 274Q56 301 111 288L119 251Q100 257 86 252Q83 241 73 237Z"
+                          fill="url(#sleeve)"
+                        />
+                        <path d="M64 266Q65 253 77 250" fill="none" stroke="#8cfcbb" stroke-width="6" />
+                        <path d="M100 252Q98 270 111 290L124 282Q111 268 115 245Z" fill="#ffcf3a" />
+                        <path
+                          d="M114 253Q115 246 110 235C106 223 116 219 124 232L132 213Q139 203 145 214Q154 211 153 224L153 254Q153 269 121 280Q114 271 114 253Z"
+                          fill="#ffca92"
+                        />
+                        <path
+                          d="M145 215L141 229M124 232Q135 234 134 245"
+                          stroke="#d77a40"
+                          stroke-width="3"
+                          fill="none"
+                        />
+                      </g>
+                    </g>
+                    <path
+                      id="clap-rays"
+                      d="M133 201l-12-15M152 198v-19M171 201l12-15"
+                      fill="none"
+                      stroke="#ffab00"
+                      stroke-width="7"
+                    />
+                  </g>
+                </g>
+                <g id="kick-trail" stroke="none" fill="#fff" opacity="0">
+                  <path d="M-54-21Q-110-26-149-9Q-96-16-54-10Z" />
+                  <path d="M-54 5Q-135 2-188 32Q-124 11-54 16Z" />
+                  <path d="M-49 26Q-92 28-128 52Q-82 34-49 33Z" />
+                </g>
+                <g id="football" transform="translate(185 270) rotate(9)" stroke="#293449" stroke-width="3">
+                  <circle r="49" fill="url(#ball)" stroke-width="5" />
+                  <path d="M-9-2-5-37M5-3 37-18M14 9 32 38M-4 14-26 41M-12 7-44-7" fill="none" />
+                  <path
+                    fill="#2a3852"
+                    d="M-19 1-2-12 15-1 9 19-12 19ZM-21-42-5-33 11-42 5-48-9-48ZM33-27 33-12 47-4 45-18 38-29ZM39 27 26 31 19 44 30 39ZM-14 45-20 34-36 29-27 40ZM-45-18-33-12-39 4-48 6-48-9Z"
+                  />
+                </g>
+
+                <g id="arm">
+                  <defs>
+                    <linearGradient id="sleeve" x2=".5" y2="1">
+                      <stop stop-color="#51eaa5" />
+                      <stop offset="1" stop-color="#06a580" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    fill="#ffcc97"
+                    d="M118 251Q130 239 142 239C151 238 154 246 145 253Q166 250 162 262Q169 270 160 276Q160 285 148 288Q121 294 112 278Z"
+                  />
+                  <path fill="url(#sleeve)" d="M70 251Q79 258 112 247Q108 275 126 287C98 300 69 296 55 281" />
+                  <path
+                    d="M102 249Q98 273 117 290L130 286Q112 266 119 244Z"
+                    fill="#ffd247"
+                    stroke-width="4"
+                  />
+                  <path d="M60 270q0-9 8-14" fill="none" stroke="#88f5b7" stroke-width="6" />
+                </g>
+              </svg>
+            </div>
+            <div id="thanks" role="status"></div>
+          </div>
+          <section class="tray" aria-label="Khay mảnh kính">
+            <div class="tray-head">
+              <h2>
+                <button id="choose" aria-haspopup="dialog" title="Chọn màn chơi">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                    <rect x="1" y="1" width="10" height="10" rx="3" />
+                    <rect x="13" y="1" width="10" height="10" rx="3" />
+                    <rect x="1" y="13" width="10" height="10" rx="3" />
+                    <rect x="13" y="13" width="10" height="10" rx="3" />
+                  </svg>
+                  <span id="level"></span>
+                </button>
+              </h2>
+              <div class="count">
+                <svg aria-hidden="true"><use href="#star" /></svg><span id="progress">0 / 6</span>
+              </div>
+            </div>
+            <div class="pieces"></div>
+            <button id="skip" class="yellow" hidden>
+              Bỏ qua
+              <svg viewBox="0 0 32 32" aria-hidden="true">
+                <path
+                  d="m5 6 13 10L5 26ZM16 6l13 10-13 10Z"
+                  fill="currentColor"
+                  stroke="currentColor"
+                  stroke-linejoin="round"
+                  stroke-width="3"
+                />
+              </svg>
+            </button>
+            <button id="hint" class="yellow">
+              <svg
+                viewBox="0 0 40 44"
+                aria-hidden="true"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.6"
+              >
+                <path
+                  d="M16 35v-3C15 27 9 27 9 19a11 11 0 1 1 22 0c0 7-6 8-7 13v3Z"
+                  fill="#fff887"
+                  stroke="#a95608"
+                />
+                <path d="M14 19q0-5 5-6" stroke="white" stroke-width="4" fill="none" />
+                <path d="M16 35h8v3q-4 7-8 0Z" fill="#87cbeb" stroke="#744326" />
+                <path d="M20 1v3M5 5l3 3M2 20h3M35 5l-3 3M38 20h-3" stroke="#ac5606" />
+              </svg>
+              Gợi ý
+            </button>
+          </section>
+        </div>
+      </div>
+      <div aria-live="polite" role="status" id="status"></div>
+      <div class="effects" aria-hidden="true"></div>
+    </main>
+    <dialog id="levels" aria-labelledby="levels-title">
+      <button class="round" id="close-levels" aria-label="Đóng">
+        <svg viewBox="0 0 24 24">
+          <path d="M5 5 19 19M5 19 19 5" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+        </svg>
+      </button>
+      <h2 id="levels-title">Chọn màn chơi</h2>
+      <div id="level-list"></div>
+    </dialog>
+    <dialog id="victory" aria-labelledby="message">
+      <div class="stars" aria-hidden="true">
+        <svg><use href="#star" /></svg><svg><use href="#star" /></svg><svg><use href="#star" /></svg>
+      </div>
+      <h2 id="message">Giỏi quá!</h2>
+      <p id="result"></p>
+      <button class="yellow" id="next">
+        <span></span>
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <path
+            d="M4 16H27M17 6L27 16 17 26"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+            stroke-width="4"
+          />
+        </svg>
+      </button>
+      <button id="replay">
+        <svg viewBox="0 0 32 32"><use href="#again" /></svg>Chơi lại
+      </button>
+    </dialog>
+  </body>
+</html>

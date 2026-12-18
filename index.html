@@ -196,6 +196,23 @@
       z-index: -1;
     }
 
+    .game-card.assembly-block::before {
+      background: radial-gradient(circle, #ffce7a99, transparent);
+    }
+
+    .assembly-block .icon-wrap {
+      background: #d6f6ff;
+    }
+
+    .assembly-block .badge {
+      color: #135582;
+      background: #d6f6ff;
+    }
+
+    .assembly-block .cta {
+      background: linear-gradient(#2d9ad7, #1269ab);
+    }
+
     .game-card.stairs::before {
       background: radial-gradient(circle, rgba(255, 138, 76, 0.55), rgba(255, 138, 76, 0));
     }
@@ -933,6 +950,22 @@
       </section>
 
       <section class="grid" aria-label="Danh sách trò chơi">
+        <a class="game-card assembly-block" href="./assembly-block/index.html" aria-label="Mở game Ghép mảnh kính">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true"><img src="./assembly-block/art/window.svg" alt="" width="54" height="64"></div>
+            <div class="badge">Nhận biết hình dạng</div>
+            <h2>Ghép mảnh kính</h2>
+            <p>Giúp chú lùn vá cửa sổ qua 12 màn với những vết vỡ hình ngôi sao, cánh bướm và bông tuyết.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="pill-row" aria-hidden="true">
+              <span class="mini-pill">5–6 tuổi</span>
+              <span class="mini-pill">Kéo thả</span>
+            </div>
+            <span class="cta">Vào game <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
         <a class="game-card triangle-count" href="./triangle-count/index.html" aria-label="Mở game Bé Tìm Hình">
           <div class="card-top">
             <div class="icon-wrap" aria-hidden="true"><svg width="64" height="40" viewBox="0 0 64 40" fill="#ffd08a" stroke="#2b3a67" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2 37 20 4H50L62 37Z"/><path d="M20 4V37M20 4 40 37 50 4" fill="none"/></svg></div>
