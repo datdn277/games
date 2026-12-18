@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#16c8e4" />
+    <title>Xoay hình kỳ diệu</title>
+    <link rel="stylesheet" href="game.css" />
+    <link rel="stylesheet" href="intro.css" />
+    <script src="levels.js" defer></script>
+    <script src="game.js" defer></script>
+    <script src="intro.js" defer></script>
+  </head>
+  <body>
+    <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="home" viewBox="0 0 40 40">
+          <path
+            fill="currentColor"
+            d="M3 17 17 4Q20 1 23 4L37 17Q41 22 34 22V33Q34 37 30 37H24V26H16V37H10Q6 37 6 33V22Q-1 22 3 17"
+          />
+        </symbol>
+        <symbol id="grid" viewBox="0 0 36 36" fill="currentColor">
+          <rect x="2" y="2" width="14" height="14" rx="4" />
+          <rect x="20" y="2" width="14" height="14" rx="4" />
+          <rect x="2" y="20" width="14" height="14" rx="4" />
+          <rect x="20" y="20" width="14" height="14" rx="4" />
+        </symbol>
+        <symbol id="sound" viewBox="0 0 40 40">
+          <path fill="currentColor" d="M5 13H10L18 6Q22 3 22 9V31Q22 37 18 34L10 27H5Q2 27 2 24V16Q2 13 5 13" />
+          <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round">
+            <path class="on" d="M27 13Q33 20 27 27M32 7Q43 20 32 33" />
+          </g>
+        </symbol>
+        <symbol id="turn" viewBox="0 0 40 40" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+          <path fill="none" stroke-width="5" d="M33 16A14 14 0 1 0 32 27" />
+          <path d="M24 17H35V6Z" stroke-width="4" fill="currentColor" />
+        </symbol>
+        <symbol id="bulb" viewBox="0 0 40 40" stroke-linecap="round">
+          <path
+            d="M15 29C15 25 9 23 9 16A11 11 0 0 1 31 16C31 23 25 25 25 29Z"
+            fill="#ffdb25"
+            stroke="#ff9615"
+            stroke-width="2.5"
+          />
+          <path d="M14 17Q14 11 19 11" fill="none" stroke="white" stroke-width="3" />
+          <path d="M16 33H24M18 37H22" stroke="currentColor" stroke-width="3" />
+          <path d="M5 5L7 7M2 18H4M35 5L33 7M36 18H38" stroke="#ff9b19" stroke-width="3" />
+        </symbol>
+        <linearGradient id="gold" x2="0" y2="1">
+          <stop stop-color="#fff97a" />
+          <stop offset=".56" stop-color="#ffda1a" />
+          <stop offset="1" stop-color="#ff9e08" />
+        </linearGradient>
+        <symbol id="star" viewBox="0 0 44 44">
+          <path
+            d="M18 5Q22-2 26 5L31 14 40 16Q45 17 41 22L34 29 35 38Q35 43 30 41L22 37 14 41Q8 44 9 38L10 29 3 22Q-1 17 4 16L13 14Z"
+            fill="url(#gold)"
+            stroke="#f88a08"
+            stroke-width="2.6"
+          />
+          <path d="M9 20L17 18L21 10" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 48 64">
+          <path
+            d="M23 3Q26 26 45 30Q26 35 24 61Q21 35 3 32Q20 27 23 3Z"
+            fill="#ffe338"
+            stroke="white"
+            stroke-width="4"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="icon-next" viewBox="0 0 40 40">
+          <path
+            d="M5 20H34M23 8L35 20 23 32"
+            stroke="currentColor"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            fill="none"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <div class="sea" aria-hidden="true">
+      <div class="reef"></div>
+      <div class="reef right"></div>
+      <div id="bubbles"></div>
+    </div>
+    <main class="teaching">
+      <header>
+        <div class="tools">
+          <a href="../index.html" class="chip circle" title="Kho trò chơi" aria-label="Kho trò chơi"
+            ><svg><use href="#home" /></svg
+          ></a>
+          <button id="levels" class="chip" aria-haspopup="dialog" title="Chọn màn">
+            <svg><use href="#grid" /></svg><span></span>
+          </button>
+        </div>
+        <h1>
+          <svg><use href="#spark" /></svg>Xoay hình <span>kỳ diệu</span><svg><use href="#spark" /></svg>
+        </h1>
+        <div class="tools">
+          <div class="chip" id="score" role="status">
+            <svg><use href="#star" /></svg><span>0</span>
+          </div>
+          <button id="how" class="chip circle" aria-label="Xem lại hướng dẫn" title="Xem lại hướng dẫn">?</button>
+          <button id="mute" class="chip circle" aria-label="Âm thanh" aria-pressed="true">
+            <svg><use href="#sound" /></svg>
+          </button>
+        </div>
+      </header>
+      <section id="tutorial" aria-label="Hướng dẫn chơi">
+        <audio id="narration" preload="auto" src="voice/intro.wav"></audio>
+        <div class="showcase">
+          <div class="guide">
+            <div id="caption" aria-live="polite" aria-atomic="true">
+              <strong>Cùng tập xoay!</strong>
+              <p>Con nhìn đầu cá nhé!</p>
+            </div>
+            <img src="art/buddy.svg" alt="Bạn bạch tuộc" draggable="false" />
+          </div>
+          <div class="clock-face" aria-hidden="true">
+            <svg viewBox="0 0 360 360">
+              <g id="slices"></g>
+              <circle
+                cx="180"
+                cy="180"
+                r="150"
+                fill="none"
+                stroke="#64cfe3"
+                stroke-width="4"
+                stroke-dasharray="3 12.708"
+                stroke-linecap="round"
+              />
+              <g id="hours"></g>
+              <g id="count"></g>
+              <g id="markers"></g>
+              <g id="sweep"></g>
+              <g id="nose">
+                <circle cx="180" cy="30" r="13" stroke="#ff8910" stroke-width="4" fill="#ffe938" />
+              </g>
+            </svg>
+            <img id="swimmer" src="art/fish.svg" alt="" />
+          </div>
+        </div>
+        <div class="timeline" aria-hidden="true"><div></div></div>
+        <div class="transport">
+          <button id="rewind" class="chip circle" aria-label="Xem từ đầu" title="Xem từ đầu">
+            <svg><use href="#turn" /></svg>
+          </button>
+          <button id="play" class="action yellow">
+            <svg viewBox="0 0 32 32" fill="currentColor">
+              <path d="M6 5Q6 1 10 3L29 14Q32 16 29 18L10 29Q6 31 6 27Z" />
+              <path d="M6 4H13V28H6ZM19 4H26V28H19Z" /></svg
+            ><span>Nghe hướng dẫn</span>
+          </button>
+          <button id="skip" class="action">
+            <span>Bỏ qua</span><svg><use href="#icon-next" /></svg>
+          </button>
+        </div>
+      </section>
+      <section class="activity" aria-label="Bàn xoay">
+        <div class="guide">
+          <button id="speech" title="Nghe hướng dẫn">
+            <span id="words" aria-live="polite"></span><svg><use href="#sound" /></svg>
+          </button>
+          <img src="art/buddy.svg" alt="Bạn bạch tuộc" draggable="false" />
+        </div>
+        <div id="dial" tabindex="0" role="group" aria-label="Kéo để xoay hình hoặc dùng phím mũi tên trái, phải">
+          <svg class="face" viewBox="0 0 360 360" aria-hidden="true">
+            <circle
+              cx="180"
+              cy="180"
+              r="151"
+              fill="none"
+              stroke="#86dce9"
+              stroke-width="3.5"
+              stroke-dasharray="5 12"
+              stroke-linecap="round"
+            />
+            <g id="points"></g>
+            <path id="trail" stroke="#ffbc12" stroke-width="6" stroke-linecap="round" fill="none" />
+          </svg>
+          <img id="piece" draggable="false" alt="" />
+          <svg class="arc" viewBox="0 0 360 360" aria-hidden="true">
+            <g id="arrow">
+              <path id="track" stroke="white" stroke-width="24" fill="none" stroke-linecap="round" />
+              <path id="line" stroke="#ff8619" stroke-width="15" fill="none" stroke-linecap="round" />
+              <g id="tip">
+                <path d="M-18-7H18L0 17Z" stroke="white" stroke-width="14" stroke-linejoin="round" fill="white" />
+                <path
+                  d="M-18-7H18L0 17Z"
+                  stroke="#ff8619"
+                  stroke-width="5"
+                  stroke-linejoin="round"
+                  fill="#ff8619"
+                />
+                <path d="M0-15V0" stroke="#ff8619" stroke-width="15" />
+              </g>
+            </g>
+            <g id="pin" visibility="hidden">
+              <circle cy="29" cx="180" r="12" fill="#ffe330" stroke="#ff9510" stroke-width="4" />
+            </g>
+          </svg>
+        </div>
+        <div class="actions">
+          <button class="action yellow" id="demo">
+            <svg><use href="#turn" /></svg><span>Xoay thử</span>
+          </button>
+          <button class="action" id="hint">
+            <svg><use href="#bulb" /></svg>Gợi ý
+          </button>
+          <button class="action yellow" id="next" hidden>
+            <span>Tiếp theo</span><svg><use href="#icon-next" /></svg>
+          </button>
+        </div>
+      </section>
+      <section class="quiz">
+        <h2 id="question" aria-live="polite">Hình nào đúng sau khi xoay?</h2>
+        <div id="answers"></div>
+      </section>
+    </main>
+    <dialog id="menu" aria-labelledby="heading">
+      <button id="close" class="circle chip" aria-label="Đóng">×</button>
+      <h2 id="heading"></h2>
+      <div id="choices"></div>
+      <form id="designer" hidden>
+        <div class="row" id="subjects" aria-label="Chọn hình"></div>
+        <div class="row">
+          <button type="button" id="left" aria-label="Xoay hình ban đầu sang trái">
+            <svg><use href="#turn" /></svg>
+          </button>
+          <img id="preview" alt="" />
+          <button type="button" id="right" aria-label="Xoay hình ban đầu sang phải">
+            <svg><use href="#turn" /></svg>
+          </button>
+        </div>
+        <div class="row" id="direction">
+          <button type="button" value="-1">
+            <svg><use href="#turn" /></svg> Trái
+          </button>
+          <button type="button" value="1">
+            <svg><use href="#turn" /></svg> Phải
+          </button>
+        </div>
+        <div class="row" id="amount">
+          <button type="button" value="1">¼</button>
+          <button type="button" value="2">½</button>
+          <button type="button" value="3">¾</button>
+          <button type="button" value="4">1</button>
+        </div>
+        <button class="again" id="create"></button>
+      </form>
+    </dialog>
+  </body>
+</html>

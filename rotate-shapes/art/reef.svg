@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 495">
+ <defs>
+  <linearGradient id="green" x2=".16" y2="1"><stop stop-color="#c7f846"/><stop offset=".52" stop-color="#14c785"/><stop offset="1" stop-color="#046093"/></linearGradient>
+  <linearGradient id="teal" x2=".4" y2="1"><stop stop-color="#23e2db"/><stop offset=".6" stop-color="#008aa9"/><stop offset="1" stop-color="#003776"/></linearGradient>
+  <linearGradient id="rock" x2=".1" y2="1"><stop stop-color="#4ec5de"/><stop offset=".24" stop-color="#1872b7"/><stop offset="1" stop-color="#092869"/></linearGradient>
+  <linearGradient id="pink" x2=".2" y2="1"><stop stop-color="#ff9085"/><stop offset=".42" stop-color="#ff5365"/><stop offset="1" stop-color="#bd2468"/></linearGradient>
+  <linearGradient id="tube" x2="1" y2="0"><stop stop-color="#6f3ad5"/><stop offset=".5" stop-color="#cb77ff"/><stop offset="1" stop-color="#7742d8"/></linearGradient>
+  <path id="leaf" d="M0 0C12-71-54-93-34-164C-31-184-12-188-13-164C-16-105 54-102 10 0Z"/>
+  <g id="plant"><use href="#leaf"/><use href="#leaf" transform="rotate(32) scale(.84)"/><use href="#leaf" transform="rotate(-25) scale(.72)"/><use href="#leaf" transform="rotate(64) scale(.58)"/></g>
+  <g id="sponge"><path fill="url(#tube)" d="M-16 0L-23-113H23L16 0Z"/><ellipse rx="24" ry="13" cy="-113" fill="#eea8ff"/><ellipse rx="18" ry="8" cy="-111" fill="#6c2bab"/><path fill="#9652d4" d="M-8-83q6-9 12 1q-9 11-12-1M5-70q6-8 9 1q-3 8-9-1"/></g>
+  <path id="branch" d="M0 0Q17-42-5-83Q-29-128-1-178M-1-71Q-44-69-54-107Q-60-133-76-133M-32-81Q-38-124-21-134M-8-100Q38-108 36-147L33-178M33-135Q68-146 58-163M1-41Q47-48 51-80"/>
+  <g id="coral" stroke-linecap="round" fill="none"><use href="#branch" stroke="url(#pink)" stroke-width="19"/><use href="#branch" stroke="#ffb78b" transform="translate(-4 -3)" stroke-width="4" opacity=".6"/></g>
+ </defs>
+ <ellipse cx="113" cy="451" rx="215" ry="20" fill="#cd7429" opacity=".43"/>
+ <use href="#plant" fill="url(#teal)" transform="translate(37 284) rotate(8) scale(1.46)"/>
+ <use href="#coral" transform="translate(79 355) rotate(15) scale(1.12)"/>
+ <path fill="url(#rock)" d="M0 273Q109 254 131 345Q180 321 202 402Q268 414 253 458Q142 443 0 479Z"/>
+ <use href="#plant" fill="url(#green)" transform="translate(125 408) rotate(40) scale(.85)"/>
+ <use href="#sponge" transform="translate(60 411) rotate(-20) scale(1.18)"/>
+ <use href="#sponge" transform="translate(85 409) rotate(12) scale(.89)"/>
+ <use href="#sponge" transform="translate(36 420) rotate(-38) scale(.8)"/>
+ <use href="#plant" fill="url(#teal)" transform="translate(16 488) rotate(43) scale(1.16)"/>
+ <path fill="url(#rock)" d="M65 455Q75 387 158 412Q201 425 201 457Q140 474 65 455ZM234 454Q246 417 279 427L301 452Q277 462 234 454Z"/>
+ <path fill="#78d6df" opacity=".6" d="M110 421Q142 402 159 423Q132 418 110 421M250 438Q268 420 282 438Q271 434 250 438"/>
+ <path fill="#ff7649" stroke="#d5493f" stroke-width="3" d="M195 423Q237 383 238 399Q239 408 226 435Q275 460 259 465L213 460Q174 504 176 480L182 454Q113 452 143 439L179 426Q149 376 195 423"/>
+ <path d="M197 430L228 407M212 446L244 459M197 451L187 470M179 440L151 444" stroke="#ffc466" stroke-width="6" stroke-dasharray="1 10" stroke-linecap="round"/>
+</svg>

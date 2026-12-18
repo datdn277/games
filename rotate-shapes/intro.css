@@ -1,0 +1,215 @@
+main:not(.teaching) #tutorial,
+.teaching :is(.activity, .quiz, #levels, #score, #how) {
+  display: none;
+}
+#how {
+  font-weight: 800;
+}
+#how:disabled {
+  opacity: 0.65;
+}
+#tutorial {
+  --size: min(34vw, 49svh, 540px);
+  --type: min(2.22vw, 3.45svh, 38px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0;
+  padding: 1svh 0 2svh;
+  gap: 3.6svh;
+  font-size: var(--type);
+}
+.showcase {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3.7em;
+  padding-bottom: 2svh;
+}
+#tutorial .guide {
+  font-size: inherit;
+  transform: none;
+  gap: 1.3em;
+}
+#tutorial .guide img {
+  width: 8.7em;
+}
+#caption {
+  text-align: center;
+  width: 12.5em;
+  min-height: 5.2em;
+  display: grid;
+  align-content: center;
+  position: relative;
+  gap: 0.2em;
+  background: white;
+  padding: 0.6em 0.5em;
+  border-radius: 1.2em;
+  box-shadow:
+    0 0.18em #78d9ef,
+    0 0.34em #0061a54d;
+  text-wrap: balance;
+}
+#caption::after {
+  content: "";
+  position: absolute;
+  bottom: -0.67em;
+  left: 41%;
+  width: 1.65em;
+  height: 0.85em;
+  background: white;
+  clip-path: polygon(0 0, 100% 0, 65% 100%);
+}
+#caption strong {
+  color: #cc5104;
+  font-size: 1.32em;
+  font-weight: 800;
+}
+#caption p {
+  font-size: 0.94em;
+}
+.clock-face {
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(white 40%, #e5fbff 59%, #adf1ff 67%, white 67.6%);
+  box-shadow:
+    0 0 0 0.32em #fff9,
+    0 0.42em 0 0.28em #60d4ee,
+    0 0.72em 0 0.25em #0364b84d,
+    0 1em 2em #00468c59;
+}
+.clock-face svg,
+#swimmer {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+#swimmer {
+  width: 55%;
+  height: 55%;
+  transform: rotate(-90deg);
+  filter: drop-shadow(0 5px 0 #1b81ae20);
+}
+#sweep {
+  filter: drop-shadow(0 3px 1px #00599740);
+}
+.clock-face text {
+  font-size: 26px;
+  text-anchor: middle;
+  fill: var(--ink);
+}
+.timeline {
+  width: 85%;
+  height: 0.48em;
+  background: #03599cb3;
+  border: 2px solid #aeefff;
+  border-radius: 2em;
+  overflow: hidden;
+}
+.timeline div {
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: #ffde32;
+}
+.transport {
+  display: flex;
+  align-items: center;
+  gap: 0.85em;
+  font-size: 0.92em;
+}
+.transport button {
+  width: auto;
+  padding: 0 0.94em;
+  font-size: inherit;
+  white-space: nowrap;
+}
+#rewind {
+  padding: 0;
+  width: 2.48em;
+}
+#rewind svg {
+  transform: scaleX(-1);
+}
+#play {
+  min-width: 8em;
+}
+#play:not(.playing) path:last-child,
+#play.playing path:first-child {
+  display: none;
+}
+@media (max-aspect-ratio: 4/5), (max-width: 680px) and (orientation: portrait) {
+  #tutorial {
+    --size: min(67vw, 35svh);
+    --type: min(4.9vw, 2.62svh, 32px);
+    gap: 3.25svh;
+  }
+  .showcase {
+    flex-direction: column;
+    gap: 3.4svh;
+    padding-bottom: 1.7svh;
+  }
+  #tutorial .guide {
+    flex-direction: row-reverse;
+    gap: 1em;
+  }
+  #tutorial .guide img {
+    width: 5.8em;
+  }
+  #caption {
+    width: 11.5em;
+    font-size: 0.94em;
+  }
+  #caption::after {
+    left: -0.67em;
+    bottom: 36%;
+    height: 1.4em;
+    width: 0.8em;
+    clip-path: polygon(100% 0, 100% 100%, 0 60%);
+  }
+  .transport {
+    gap: 0.58em;
+    font-size: 0.9em;
+  }
+  .transport button {
+    padding: 0 0.7em;
+  }
+  .transport #rewind {
+    padding: 0;
+  }
+  .transport svg {
+    width: 1em;
+  }
+  .timeline {
+    width: 90%;
+    height: 0.62em;
+  }
+}
+@media (max-height: 550px) and (orientation: landscape) {
+  #tutorial {
+    --type: 3.85svh;
+    --size: 46svh;
+    padding: 0 0 1svh;
+  }
+  #tutorial .guide img {
+    width: 6.65em;
+  }
+  #tutorial .guide {
+    gap: 1em;
+  }
+  .transport {
+    font-size: 1.1em;
+  }
+  .transport button {
+    border-width: 2px;
+  }
+  .timeline {
+    height: 0.72em;
+    border-width: 1px;
+  }
+}

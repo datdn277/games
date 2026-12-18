@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+ <defs>
+  <linearGradient id="pink" x2=".18" y2="1"><stop stop-color="#ffcdc2"/><stop offset=".48" stop-color="#ff81bc"/><stop offset="1" stop-color="#f53990"/></linearGradient>
+  <g id="eye" stroke="none"><ellipse rx="15" ry="19" stroke="white" stroke-width="4" fill="#412154"/><circle cx="-4" cy="-6" r="6" fill="white"/><circle cx="5" cy="5" r="3" fill="white"/></g>
+ </defs>
+ <g stroke="#6c2659" stroke-width="6" fill="url(#pink)" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M72 141Q77 175 45 178C11 182 49 229 90 183C78 236 116 235 120 192C124 235 162 236 150 183C191 229 229 182 195 178Q163 175 168 141Z"/>
+  <path d="M74 118Q23 131 36 95Q61 48 105 28H135Q179 48 204 95Q217 131 166 118Z"/>
+  <path d="M120 13C97 13 53 72 55 117C56 151 83 170 120 170C157 170 184 151 185 117C187 72 143 13 120 13Z"/>
+  <path d="M83 75Q90 56 108 41M79 87L78 90" stroke="#ffedee" stroke-width="8" fill="none"/>
+  <path d="M133 59L136 60M142 77H146M123 76H124" stroke="#ed5a9d" stroke-width="9"/>
+  <use href="#eye" x="91" y="114"/><use href="#eye" x="149" y="114"/>
+  <path d="M110 132Q120 136 130 132Q120 157 110 132" fill="#ac245f" stroke-width="4"/>
+  <path d="M74 137H83M157 137H166" stroke="#ff447c" stroke-width="10"/>
+ </g>
+</svg>
