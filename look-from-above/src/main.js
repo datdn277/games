@@ -1,7 +1,11 @@
+import '@fontsource-variable/baloo-2';
 import '@fontsource-variable/nunito';
 import './styles.css';
+import { createGuide } from './guide.js';
+import { playStory } from './story.js';
 import { createAudio } from './audio.js';
-import { COLORS, COLOR_LABELS, Game, LEVELS, PHASE, SUPPORT, VIEW } from './game.js';
+import { COLORS, Game, LEVELS, PHASE, VIEW } from './game.js';
+import { patterns, matchesPattern } from './patterns.js';
 import { icon } from './icons.js';
 import { createUI } from './ui.js';
 import { createWorld } from './world.js';
@@ -29,75 +33,77 @@ function save(key, value) {
 const game = new Game(load(progressKey), load(buildKey));
 const ui = createUI(nodes, game);
 let sound = load(soundKey) !== false;
-const audio = createAudio(sound);
+const audio = createAudio(sound, (active) => app.classList.toggle('speaking', active));
+const storyKey = 'look-from-above:story:v1';
+let story;
+let storyLevel;
+const guide = createGuide(nodes, game, () => world, state, audio);
 let world;
 let screen = '';
 let elevation = 0;
 let focus = null;
 let brush = COLORS.WHITE;
+let colorPicked = false;
 let buildMode = 'add';
 let notice = '';
+let pattern = null;
+let matched = false;
 let gesture = null;
 let flight = null;
-
-try {
-  world = createWorld(canvas, { reducedMotion });
-} catch {
-  nodes['webgl-note'].hidden = false;
-}
 
 for (const element of app.querySelectorAll('[data-icon]')) element.innerHTML = icon(element.dataset.icon);
 nodes.collection.hidden = !import.meta.env.PROD || !/\/look-from-above\/static(?:\/|$)/.test(location.pathname);
 
-function announce(text, aloud = false) {
+function announce(text) {
   if (!text) return;
   nodes.announcement.textContent = text;
-  if (aloud) audio.speak(text);
 }
 
 function pauseEffects() {
-  const paused = document.hidden || game.phase === PHASE.PAUSED;
-  world?.setPaused(paused || screen === 'levels');
+  const paused = document.hidden || game.phase === PHASE.PAUSED || story?.paused === true;
+  world?.setPaused(paused || !['game', 'story'].includes(screen));
   audio.setPaused(paused);
 }
 
 function openScreen(name) {
   if (screen === name) return;
   screen = name;
-  for (const section of ['menu', 'levels', 'game']) nodes[section].hidden = section !== name;
-  if (name !== 'levels') {
-    nodes[`${name}-stage`].prepend(nodes['stage-frame']);
-    world?.setMode(name);
+  nodes.watch.hidden = name !== 'menu';
+  for (const section of ['menu', 'levels', 'game', 'story']) nodes[section].hidden = section !== name;
+  if (name === 'story') nodes.theater.prepend(nodes['stage-frame']);
+  if (name === 'game') nodes['model-card'].prepend(nodes['stage-frame']);
+  if ((name === 'game' || name === 'story') && !world) {
+    try {
+      world = createWorld(canvas, { reducedMotion });
+    } catch {
+      nodes['webgl-note'].hidden = false;
+    }
   }
-  nodes['view-tag'].hidden = name !== 'game' || !world;
   window.scrollTo(0, 0);
   pauseEffects();
 }
 
 function state() {
-  return { elevation, focus, color: brush, buildMode, notice, hasWorld: Boolean(world) };
+  return { elevation, focus, pattern, matched, colorPicked, color: brush, buildMode, notice, hasWorld: Boolean(world) };
 }
 
 function sceneEffects() {
   if (!world || screen !== 'game') return;
-  const guided = game.support === SUPPORT.GUIDED;
   const discovering = game.view === VIEW.TOP && game.hasDiscovered;
-  const faceHint = game.question.type === 'faces' && game.faceStep < 2 && (guided || game.hint)
-    ? { id: game.cubes[0].id, face: game.faceStep === 0 ? 'top' : 'front' }
-    : null;
   const selected = game.inspection;
   world.setXRay(game.xray, game.xray && focus ? focus : null);
-  world.setGrid(guided || discovering || game.question.type === 'sandbox' || Boolean(game.hint));
+  world.setGrid(true);
+  const inspecting = (game.question.type !== 'faces' || game.hasDiscovered) && selected && focus && selected.cube.x === focus.x && selected.cube.z === focus.z;
   world.setHighlights({
-    id: faceHint?.id ?? selected?.cube.id,
-    face: faceHint?.face ?? selected?.face,
+    id: inspecting && !discovering ? selected.cube.id : undefined,
+    face: inspecting && !discovering ? selected.face : 'top',
     visibleTops: discovering && !game.xray && [PHASE.TOP_VIEW_EXPLORATION, PHASE.BUILDING_2D].includes(game.phase),
     hidden: game.xray,
-    cell: focus,
+    cell: game.question.type === 'faces' && !game.hasDiscovered ? null : focus,
   });
 }
 
-function render() {
+function render(options) {
   if (game.phase === PHASE.MAIN_MENU) openScreen('menu');
   else if (game.phase === PHASE.LEVEL_SELECT) {
     openScreen('levels');
@@ -106,6 +112,7 @@ function render() {
     openScreen('game');
     sceneEffects();
     ui.renderGame(state());
+    guide.update(options);
   }
   ui.renderHeader(sound, screen === 'game');
 }
@@ -120,10 +127,16 @@ function cancelFlight() {
 }
 
 function clearUI() {
+  story?.stop();
+  story = null;
+  guide.reset();
   cancelFlight();
+  pattern = null;
+  matched = false;
   elevation = 0;
   focus = null;
   brush = COLORS.WHITE;
+  colorPicked = false;
   buildMode = 'add';
   notice = '';
   gesture = null;
@@ -137,70 +150,68 @@ function loadRound() {
   render();
 }
 
+function resumeLevel() {
+  return LEVELS.find(({ id }) => !game.progress.levels[id].finished)?.id ?? 1;
+}
+
+function finishStory() {
+  save(storyKey, true);
+  startLevel(storyLevel);
+}
+
+function watch(id) {
+  clearUI();
+  storyLevel = id;
+  openScreen('story');
+  if (!world) return startLevel(id);
+  pauseEffects();
+  story = playStory(nodes, world, audio, reducedMotion, finishStory);
+  pauseEffects();
+  nodes.transport.focus({ preventScroll: true });
+}
+
 function startLevel(id) {
   if (!game.startLevel(id)) return;
   clearUI();
+  game.begin();
   loadRound();
-  world?.react('wave');
-  focusControl('begin');
-  announce(game.level.tutorial, true);
-}
-
-function begin() {
-  if (!game.begin()) return;
-  render();
-  world?.react('point');
-  announce(game.prompt, true);
+  announce(nodes.prompt.textContent);
   nodes.prompt.focus({ preventScroll: true });
 }
 
-function setView(view) {
-  if (view === VIEW.TOP) {
-    fly();
-    return;
-  }
-  if (!game.canInspect || !Object.hasOwn(VIEW, view)) return;
-  game.setView(view);
+function incline() {
+  if (!game.canInspect) return;
+  game.showIncline();
   elevation = 0;
-  world?.setView(view);
-  render();
+  world?.setView(VIEW.ISOMETRIC);
+  render({ clips: ['viewSide'] });
 }
 
-function fly(immediate = false) {
+function fly() {
   const token = game.startFlight();
   if (token === null) return;
+  const first = !game.hasDiscovered;
   flight = token;
+  focus = null;
   notice = '';
   audio.play('flying');
-  world?.react('flying');
-  announce('Bây giờ chúng mình cùng bay lên cao nào!', true);
   render();
   const onDone = () => {
     if (flight !== token || !game.finishFlight(token)) return;
     flight = null;
     elevation = 100;
+    if (first && game.question.type === 'grid') game.beginDrawing();
+    if (first && game.question.type !== 'grid' && game.canVerify) {
+      verify();
+      return;
+    }
     audio.play('reveal');
-    render();
-    const message = game.question.type === 'sandbox' ? 'Bé đang nhìn thẳng từ trên.' : game.feedback || 'Từ trên cao, bé thấy các mặt trên.';
-    announce(message, true);
-    if (!immediate) nodes.prompt.focus({ preventScroll: true });
+    render(game.question.type === 'sandbox' ? { clips: ['viewTop'] } : undefined);
+    announce(nodes.prompt.textContent);
+    nodes.prompt.focus({ preventScroll: true });
   };
-  if (world) world.setView(VIEW.TOP, { onDone, immediate });
+  if (world) world.setView(VIEW.TOP, { onDone });
   else onDone();
-}
-
-function changeElevation() {
-  if (!game.canInspect) return;
-  const next = Number(nodes.tilt.value);
-  if (next >= 100) {
-    if (game.view !== VIEW.TOP) fly(true);
-    return;
-  }
-  elevation = next;
-  game.setView(next === 0 ? VIEW.ISOMETRIC : VIEW.FREE_ORBIT);
-  world?.setElevation(next / 100);
-  sceneEffects();
-  ui.renderCamera(state());
 }
 
 function orbit(horizontal, vertical = 0) {
@@ -209,37 +220,62 @@ function orbit(horizontal, vertical = 0) {
     game.setView(VIEW.FREE_ORBIT);
     world.setView(VIEW.FREE_ORBIT, { immediate: true });
   }
-  const allowedVertical = game.canFly || game.hasDiscovered
-    ? vertical : Math.min(0, vertical);
+  const allowedVertical = game.canFly || game.hasDiscovered ? vertical : 0;
   if (!world.orbit(horizontal, allowedVertical)) return;
   game.setView(VIEW.FREE_ORBIT);
   elevation = Math.round(world.getPose().elevation * 100);
   sceneEffects();
   ui.renderCamera(state());
+  guide.reposition();
+}
+
+function changeElevation() {
+  if (!game.canInspect || (!game.hasDiscovered && game.question.type !== 'sandbox')) return;
+  elevation = Number(nodes.tilt.value);
+  if (elevation === 100) {
+    fly();
+    return;
+  }
+  game.setView(elevation ? VIEW.FREE_ORBIT : VIEW.ISOMETRIC);
+  world.setElevation(elevation / 100);
+  sceneEffects();
+  ui.renderCamera(state());
+  guide.reposition();
 }
 
 function toggleXRay() {
   if (!game.toggleXRay()) return;
+  game.cancelMove();
+  if (game.xray && game.view === VIEW.TOP) {
+    game.showIncline();
+    elevation = 0;
+    world?.setView(VIEW.ISOMETRIC);
+  }
   notice = '';
   focus = null;
   audio.play('reveal');
-  world?.react('point');
-  render();
-  announce(game.xray ? 'Chạm một chồng khối để tìm tầng đang bị che.' : 'Chỉ còn thấy các mặt trên cao nhất khi nhìn từ trên.', true);
+  render({ speak: true });
+  announce(game.xray ? 'Chạm một chồng khối để tìm tầng đang bị che.' : 'Chỉ còn thấy các mặt trên cao nhất khi nhìn từ trên.');
 }
 
 function inspect(id, face) {
   const step = game.faceStep;
   if (!game.inspect(id, face)) return;
-  const { cube, hidden } = game.inspection;
+  const { cube } = game.inspection;
   focus = { x: cube.x, z: cube.z };
   notice = game.feedback;
+  if (game.faceStep !== step) {
+    focus = null;
+    notice = '';
+  }
   audio.play('select');
-  if (game.xray && hidden.length) world?.react('point');
-  else if (step !== game.faceStep) world?.react('encourage');
   save(progressKey, game.progress);
-  render();
-  announce(game.feedback, game.support === SUPPORT.GUIDED || game.xray);
+  if (game.question.quiz && step === game.faceStep && step < 2) render({ help: true, speak: true });
+  else if (game.xray && game.question.type === 'sandbox') {
+    render({ clips: [game.inspection.column.length === 3 ? 'three' : game.inspection.column.length === 2 ? 'two' : 'single'] });
+  } else render({ speak: game.xray });
+  announce(notice || game.prompt);
+  if (step !== game.faceStep && game.faceStep === 2) focusControl('predict');
 }
 
 function inspectCell(x, z) {
@@ -249,15 +285,24 @@ function inspectCell(x, z) {
   else if (game.canInspect) {
     focus = { x, z };
     notice = 'Ô này trống vì không có khối nào ở đó.';
-    render();
+    render({ clips: ['empty'] });
     announce(notice);
   }
 }
 
-function commitBuild() {
+function commitBuild(clips) {
+  if (pattern) {
+    const complete = matchesPattern(game.projection, pattern);
+    if (complete && !matched) {
+      audio.play('correct');
+      world?.react('happy');
+      clips = ['matched'];
+    }
+    matched = complete;
+  }
   world?.setBoard(game.cubes, { bounds: game.bounds });
   save(buildKey, game.build);
-  render();
+  render({ clips });
 }
 
 function edit(x, z) {
@@ -270,7 +315,7 @@ function edit(x, z) {
   if (!game.edit(buildMode, x, z, brush)) {
     notice = buildMode === 'add' ? 'Cột này đã cao nhất rồi. Bé chọn ô khác nhé!' :
       buildMode === 'move' ? 'Chọn một cột có khối, rồi chọn ô đích còn chỗ.' : 'Bé chọn một ô có khối nhé!';
-    render();
+    render({ clips: [buildMode === 'add' ? 'full' : 'occupied'] });
     announce(notice);
     return;
   }
@@ -278,30 +323,31 @@ function edit(x, z) {
   if (buildMode === 'move' && game.moveSource && !source) {
     notice = 'Đã chọn khối. Bây giờ chạm vào ô đích.';
     audio.play('select');
-    render();
+    render({ clips: ['destination'] });
     announce(notice);
     return;
   }
-  notice = buildMode === 'move' ? 'Đã chuyển khối.' : '';
+  const stack = game.cubes.filter((cube) => cube.x === x && cube.z === z);
+  notice = !pattern && stack.length > 1 ? `${stack.length} tầng, vẫn chỉ một ô! Bé nhìn màu của khối trên cùng nhé.` : '';
   audio.play('place');
-  commitBuild();
+  commitBuild(notice ? [stack.length === 3 ? 'three' : 'two'] : undefined);
 }
 
 function verify() {
   const result = game.verify();
   if (result === null) return;
+  focus = null;
   notice = '';
   save(progressKey, game.progress);
   render();
   if (result) {
     world?.react('happy');
     audio.play('correct');
-    announce(`Giỏi lắm! ${game.feedback}`, true);
+    announce(`Giỏi lắm! ${game.feedback}`);
     focusControl('next');
   } else {
-    world?.react('think');
     audio.play('retry');
-    announce(game.feedback, true);
+    announce(game.feedback);
     focusControl('retry');
   }
 }
@@ -310,17 +356,13 @@ function next() {
   if (!game.next()) return;
   clearUI();
   if (game.phase === PHASE.LEVEL_COMPLETE) {
-    elevation = game.view === VIEW.TOP ? 100 : Math.round((world?.getPose().elevation ?? 0) * 100);
-    render();
     audio.play('level');
-    announce(`Bé đã hoàn thành ${game.level.title}!`, true);
-    nodes.prompt.focus({ preventScroll: true });
-  } else {
-    loadRound();
-    announce(game.phase === PHASE.TUTORIAL ? game.level.tutorial : game.prompt, true);
-    if (game.phase === PHASE.TUTORIAL) focusControl('begin');
-    else nodes.prompt.focus({ preventScroll: true });
+    game.next();
   }
+  if (game.phase === PHASE.TUTORIAL) game.begin();
+  loadRound();
+  announce(nodes.prompt.textContent);
+  nodes.prompt.focus({ preventScroll: true });
 }
 
 function reset() {
@@ -328,7 +370,7 @@ function reset() {
   clearUI();
   loadRound();
   pauseEffects();
-  announce(game.phase === PHASE.TUTORIAL ? game.level.tutorial : game.prompt);
+  announce(nodes.prompt.textContent);
   nodes.prompt.focus({ preventScroll: true });
 }
 
@@ -353,42 +395,46 @@ const actions = {
     clearUI();
     game.openMenu();
     render();
+    audio.speak('menu');
     nodes.title.focus({ preventScroll: true });
   },
   levels: () => {
     clearUI();
     game.openLevels();
     render();
+    audio.speak('levels');
     nodes['levels-title'].focus({ preventScroll: true });
   },
-  start: () => startLevel(LEVELS.find(({ id }) => !game.progress.levels[id].finished)?.id ?? 1),
+  start: () => load(storyKey) ? startLevel(resumeLevel()) : watch(resumeLevel()),
+  watch: () => watch(screen === 'story' ? storyLevel : 1),
+  transport: () => { story.toggle(); pauseEffects(); },
+  skip: finishStory,
   level: ({ level }) => startLevel(Number(level)),
-  begin,
+  incline,
+  predict: ({ index }) => {
+    if (game.predictFace(Number(index))) fly();
+  },
   fly: () => fly(),
   rotate: () => orbit(Math.PI / 4),
-  'zoom-in': () => { if (game.canInspect) world?.zoom(1.13); },
-  'zoom-out': () => { if (game.canInspect) world?.zoom(1 / 1.13); },
   'face-alt': ({ face }) => { if (game.cubes[0]) inspect(game.cubes[0].id, face); },
   xray: toggleXRay,
   choose: ({ index }) => {
     if (!game.choose(Number(index))) return;
     notice = '';
     audio.play('select');
-    render();
-    focusControl('choose', `[data-index="${index}"]`);
-    announce(game.view === VIEW.TOP ? 'Đã chọn hình. Bé bấm Kiểm tra nhé!' : 'Đã chọn hình. Bây giờ bay lên kiểm chứng nhé!');
-  },
-  draw: () => {
-    if (!game.beginDrawing()) return;
-    notice = '';
-    render();
-    focusControl('paint');
-    announce('Tô lại các mặt trên trên lưới nhé!', true);
+    if (game.hasDiscovered) verify();
+    else fly();
   },
   color: ({ color }) => {
     brush = color || null;
+    colorPicked = true;
+    if (game.question.type === 'sandbox' && !['add', 'color'].includes(buildMode)) {
+      game.cancelMove();
+      buildMode = 'add';
+    }
+    notice = '';
     audio.play('click');
-    render();
+    render(game.question.type === 'grid' ? { help: true } : undefined);
     focusControl('color', `[data-color="${color}"]`);
   },
   paint: (cell) => {
@@ -396,11 +442,12 @@ const actions = {
     focus = cellCoords(cell);
     notice = '';
     audio.play('place');
-    render();
+    render({ help: game.errors.length > 0 });
     focusControl('paint', attrCell(cell));
   },
   clear: () => {
     if (!game.clearDrawing()) return;
+    colorPicked = false;
     focus = null;
     notice = '';
     render();
@@ -420,47 +467,79 @@ const actions = {
     game.cancelMove();
     buildMode = mode;
     notice = '';
-    render();
+    render({ speak: true });
     focusControl('build-mode', `[data-mode="${mode}"]`);
+  },
+  'clear-build': () => {
+    if (!game.clearBuild()) return;
+    notice = 'Bàn đã trống. Bé có thể bấm Hoàn tác để lấy lại.';
+    focus = null;
+    commitBuild(['clear']);
   },
   undo: () => {
     if (!game.undo()) return;
+    focus = null;
     notice = 'Đã hoàn tác bước vừa rồi.';
-    commitBuild();
+    commitBuild(['undo']);
+  },
+  pattern: () => {
+    pattern = patterns[patterns.indexOf(pattern) + 1] ?? null;
+    matched = Boolean(pattern && matchesPattern(game.projection, pattern));
+    game.cancelMove();
+    buildMode = 'add';
+    focus = null;
+    notice = '';
+    render();
+    audio.play('click');
+    announce(nodes.prompt.textContent);
+    focusControl('pattern');
   },
   save: () => {
-    notice = save(buildKey, game.build) ? 'Đã lưu công trình trên thiết bị này.' : 'Thiết bị chưa lưu được công trình.';
+    const saved = save(buildKey, game.build);
+    notice = saved ? 'Đã lưu công trình trên thiết bị này.' : 'Thiết bị chưa lưu được công trình.';
     audio.play('click');
-    render();
-    announce(notice, true);
+    render({ clips: [saved ? 'saved' : 'unsaved'] });
+    announce(notice);
   },
   verify,
   retry: () => {
     if (!game.retry()) return;
     notice = '';
+    focus = null;
     save(progressKey, game.progress);
-    render();
-    focusControl(game.question.type === 'grid' ? 'paint' : 'choose');
+    render({ help: game.question.type === 'grid' });
+    if (game.question.type === 'faces') {
+      elevation = 0;
+      world?.setView(VIEW.ISOMETRIC);
+      focusControl('predict');
+    } else focusControl(game.question.type === 'grid' ? 'paint' : 'choose');
+    announce(nodes.prompt.textContent);
   },
   next,
   reset,
   pause,
-  listen: () => announce(notice || game.hint || game.prompt, true),
+  listen: () => {
+    if (!sound) actions.sound();
+    else guide.replay();
+  },
   hint: () => {
     if (!game.useHint()) return;
     notice = '';
     save(progressKey, game.progress);
-    world?.react('point');
     audio.play('click');
-    render();
-    announce(game.hint, true);
+    render({ help: true, speak: true });
+    announce(game.hint);
   },
   sound: () => {
     sound = !sound;
     save(soundKey, sound);
     audio.setEnabled(sound);
     ui.renderHeader(sound, screen === 'game');
-    if (sound) audio.play('click');
+    if (sound) {
+      if (story) story.unmute();
+      else if (screen === 'game') guide.replay();
+      else audio.speak(screen);
+    }
   },
 };
 
@@ -496,46 +575,52 @@ function pointUp(event) {
   audio.unlock();
   if (game.phase === PHASE.BUILDING_3D) edit(hit.x, hit.z);
   else if (hit.id) inspect(hit.id, hit.face);
+  else if (game.hasDiscovered) inspectCell(hit.x, hit.z);
 }
 
 function cancelPointer() { gesture = null; }
-function changeView() { setView(nodes.views.value); }
 
 function contextLost() {
   world?.dispose();
   world = null;
   nodes['webgl-note'].hidden = false;
+  if (story) {
+    finishStory();
+    return;
+  }
   if (game.phase === PHASE.PAUSED && game.phaseBeforePause === PHASE.CAMERA_TRANSITION) reset();
   else if (flight !== null && game.finishFlight(flight)) {
     flight = null;
     elevation = 100;
+    if (game.question.type === 'grid') game.beginDrawing();
+    else if (game.canVerify) verify();
   }
   render();
 }
 
 function teardown(event) {
   if (event.persisted) return;
+  nodes.tilt.removeEventListener('input', changeElevation);
+  guide.dispose();
+  story?.stop();
   app.removeEventListener('click', click);
   canvas.removeEventListener('pointerdown', pointDown);
   canvas.removeEventListener('pointermove', pointMove);
   canvas.removeEventListener('pointerup', pointUp);
   canvas.removeEventListener('pointercancel', cancelPointer);
   canvas.removeEventListener('webglcontextlost', contextLost);
-  nodes.views.removeEventListener('change', changeView);
-  nodes.tilt.removeEventListener('input', changeElevation);
   document.removeEventListener('visibilitychange', pauseEffects);
   world?.dispose();
   audio.dispose();
 }
 
+nodes.tilt.addEventListener('input', changeElevation);
 app.addEventListener('click', click);
 canvas.addEventListener('pointerdown', pointDown);
 canvas.addEventListener('pointermove', pointMove);
 canvas.addEventListener('pointerup', pointUp);
 canvas.addEventListener('pointercancel', cancelPointer);
 canvas.addEventListener('webglcontextlost', contextLost);
-nodes.views.addEventListener('change', changeView);
-nodes.tilt.addEventListener('input', changeElevation);
 document.addEventListener('visibilitychange', pauseEffects);
 window.addEventListener('pagehide', teardown);
 render();

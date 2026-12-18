@@ -1,4 +1,6 @@
 const paths = {
+  movie: '<rect x="2" y="4" width="20" height="16" rx="4"/><path d="M10 9v6l5-3Z" fill="currentColor"/>',
+  brush: '<path d="M9 16L20 3l1 1-9 14M9 16q-4-1-5 3l-2 2q9 2 10-3Z"/>',
   cube: '<path d="m12 2.8 8 4.5v9.4l-8 4.5-8-4.5V7.3l8-4.5Zm8 4.5-8 4.5-8-4.5m8 4.5v9.4"/>',
   sparkle: '<path d="M12 2.5c0 5.6-3.9 9.5-9.5 9.5 5.6 0 9.5 3.9 9.5 9.5 0-5.6 3.9-9.5 9.5-9.5-5.6 0-9.5-3.9-9.5-9.5Z" fill="currentColor"/>',
   play: '<path d="M9 5.9v12.2l9-6.1L9 5.9Z" fill="currentColor"/>',

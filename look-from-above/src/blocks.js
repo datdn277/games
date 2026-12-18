@@ -3,7 +3,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { getColumns } from './projection.js';
 
 export const CUBE_SIZE = .958;
-const COLORS = { WHITE: 0xfff1db, DARK: 0x4f5b86 };
+const COLORS = { WHITE: 0xffcb26, DARK: 0x8951ef, CORAL: 0xff494e, MINT: 0x02cf97, BLUE: 0x3191ff };
 const SIZE_HALF = CUBE_SIZE / 2;
 const centerY = (level) => level + .485;
 
@@ -37,7 +37,7 @@ function frontLabel() {
   surface.width = 320;
   surface.height = 84;
   const pen = surface.getContext('2d');
-  pen.fillStyle = '#547e7b';
+  pen.fillStyle = '#2263b6';
   pen.beginPath();
   pen.roundRect(7, 8, 306, 66, 26);
   pen.fill();
@@ -101,8 +101,8 @@ export function createBlocks() {
   const ghost = new THREE.MeshStandardMaterial({
     vertexColors: true, transparent: true, opacity: .32, depthWrite: false, roughness: .7,
   });
-  const boardMaterial = new THREE.MeshStandardMaterial({ color: 0xf2cc9d, roughness: .73 });
-  const boardTeaching = new THREE.MeshStandardMaterial({ color: 0xc1d7e3, roughness: .78 });
+  const boardMaterial = new THREE.MeshBasicMaterial({ color: 0x347dea, toneMapped: false });
+  const boardTeaching = new THREE.MeshBasicMaterial({ color: 0x91c8f5, toneMapped: false });
   const boardGeometry = new RoundedBoxGeometry(1, .205, 1, 1, .054);
   const board = new THREE.Mesh(boardGeometry, boardMaterial);
   group.add(board);
@@ -116,13 +116,13 @@ export function createBlocks() {
   marker.rotation.x = -Math.PI / 2;
   group.add(marker);
   const tileGeo = new THREE.PlaneGeometry(.966, .966);
-  const tileMaterial = new THREE.MeshStandardMaterial({ color: 0xcde2ed, roughness: .92 });
-  const tileOddMaterial = new THREE.MeshStandardMaterial({ color: 0xbed7e4, roughness: .92 });
+  const tileMaterial = new THREE.MeshBasicMaterial({ color: 0xf4fbff, toneMapped: false });
+  const tileOddMaterial = new THREE.MeshBasicMaterial({ color: 0xe2f2ff, toneMapped: false });
   const shadowGeo = new THREE.PlaneGeometry(1.34, 1.31);
   const shadowMaterial = new THREE.MeshBasicMaterial({ map: softShadow(), transparent: true, depthWrite: false });
   const glowGeometry = squareMarker();
-  const gold = new THREE.MeshBasicMaterial({ color: 0xffd55f, transparent: true, opacity: .97, toneMapped: false });
-  const turquoise = new THREE.MeshBasicMaterial({ color: 0x37bda3, transparent: true, opacity: .88, toneMapped: false });
+  const gold = new THREE.MeshBasicMaterial({ color: 0xff4b24, transparent: true, opacity: .97, toneMapped: false });
+  const turquoise = new THREE.MeshBasicMaterial({ color: 0x009f94, transparent: true, opacity: .88, toneMapped: false });
   const lilac = new THREE.MeshBasicMaterial({ color: 0xec9ff2, transparent: true, opacity: .99, toneMapped: false });
   const edgesGeo = new THREE.EdgesGeometry(new THREE.BoxGeometry(CUBE_SIZE + .013, CUBE_SIZE + .013, CUBE_SIZE + .013));
   const ghostEdgeMaterial = new THREE.LineBasicMaterial({ color: 0xb88eca, transparent: true, opacity: .84, depthWrite: false });
@@ -200,7 +200,8 @@ export function createBlocks() {
   }
 
   function setSelection() {
-    const active = records.get(highlighted.id);
+    const marked = columns.find(({ x, z }) => x === highlighted.cell?.x && z === highlighted.cell?.z);
+    const active = records.get(highlighted.id ?? marked?.visible.id);
     selection.visible = Boolean(active);
     if (active) {
       const face = highlighted.face ?? 'top';
@@ -225,9 +226,9 @@ export function createBlocks() {
         const transparent = inspect && cube !== bottom;
         record.mesh.material = transparent ? ghost : solid;
         record.ghostEdges.visible = transparent;
-        record.topOutline.visible = inspect && cube === bottom ||
+        record.topOutline.visible = Boolean(inspect && cube === bottom ||
           highlighted.visibleTops && cube === visible ||
-          highlighted.hidden && cube !== visible;
+          highlighted.hidden && cube !== visible);
         record.topOutline.material = inspect && cube === bottom || cube !== visible ? lilac : turquoise;
       }
     }
@@ -236,6 +237,9 @@ export function createBlocks() {
 
   return {
     group,
+    placeDemoBlock(id, x, y) {
+      records.get(id).mesh.position.set(x, centerY(y), 0);
+    },
     setBoard(cubes, nextBounds) {
       setBounds(nextBounds);
       const incoming = new Set(cubes.map(({ id }) => id));

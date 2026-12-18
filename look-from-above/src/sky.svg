@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d7f6ff"/></linearGradient>
+  <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#bceaff"/></linearGradient>
+  <path id="puff" d="M4 74Q-8 46 38 48C39 10 76 4 94 23C129 -24 194 6 191 43C220 23 249 47 248 60Q284 55 286 78Q282 91 152 92Q16 92 4 74Z" fill="url(#cloud)"/>
+ </defs>
+ <use href="#puff" transform="translate(-102 121) scale(1.15)" opacity=".82"/>
+ <use href="#puff" transform="translate(480 102) scale(.49)" opacity=".65"/>
+ <use href="#puff" transform="translate(1190 161) scale(1.3)" opacity=".88"/>
+ <use href="#puff" transform="translate(125 469) scale(.56)" opacity=".55"/>
+ <use href="#puff" transform="translate(663 336) scale(.65)" opacity=".53"/>
+ <use href="#puff" transform="translate(1293 458) scale(.74)" opacity=".67"/>
+ <path fill="url(#mist)" opacity=".75" d="M0 480Q95 475 116 583Q223 546 255 664Q383 627 402 738Q475 677 554 706Q630 584 744 680Q876 576 985 706Q1090 570 1190 640Q1226 531 1323 576Q1324 475 1440 491V900H0Z"/>
+ <path fill="url(#mist)" d="M0 622Q114 574 165 718Q274 657 349 776Q443 721 505 793Q565 742 633 762Q735 652 853 779Q990 693 1066 774Q1108 673 1215 703Q1267 604 1355 652Q1374 597 1440 603V900H0Z"/>
+ <path fill="url(#cloud)" d="M0 734Q78 696 136 771Q242 736 280 835Q352 794 401 845Q498 777 581 840Q678 771 763 861Q845 787 918 838Q990 759 1104 821Q1147 749 1221 783Q1298 676 1394 756Q1420 716 1440 721V900H0Z"/>
+ <path fill="white" opacity=".66" d="M0 855Q80 767 185 837Q264 799 328 891Q418 852 481 900H0M1100 900Q1210 807 1291 867Q1337 786 1440 817V900"/>
+</svg>

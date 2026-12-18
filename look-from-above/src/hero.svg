@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 600">
+ <defs>
+  <linearGradient id="base" x2="1" y2=".1"><stop stop-color="#5ac6fd"/><stop offset=".51" stop-color="#4692ef"/><stop offset=".54" stop-color="#256ace"/><stop offset="1" stop-color="#3084e6"/></linearGradient>
+  <linearGradient id="board" x2=".25" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#bde8ff"/></linearGradient>
+  <linearGradient id="light" x2="0" y2="1"><stop stop-color="white" stop-opacity=".36"/><stop offset=".55" stop-color="white" stop-opacity="0"/><stop offset="1" stop-color="#8c164e" stop-opacity=".16"/></linearGradient>
+  <path id="plate" d="M42 407Q27 396 51 383L267 281Q285 272 310 282L564 364Q592 374 568 390L356 527Q337 539 311 529Z"/>
+  <g id="cube" stroke-linejoin="round">
+   <path d="M0 9Q0 1 10 -4L72 -33Q80 -37 91 -33L165 -8Q175 -5 175 5V86Q175 96 166 101L102 138Q93 143 82 138L9 106Q0 102 0 92Z" fill="currentColor"/>
+   <path d="M0 10L91 43V140L7 105Q0 102 0 92Z" fill="white" opacity=".09"/>
+   <path d="M92 40L175 3V86Q175 96 166 101L100 139Q92 142 92 135Z" fill="#29135e" opacity=".25"/>
+   <path d="M0 9Q0 1 10 -4L72 -33Q80 -37 91 -33L165 -8Q175 -5 175 5V86Q175 96 166 101L102 138Q93 143 82 138L9 106Q0 102 0 92Z" fill="url(#light)"/>
+   <path d="M6 2L75 -32Q82 -35 91 -32L167 -7Q178 -3 166 4L101 36Q94 40 83 36L8 10Q-2 6 6 2Z" fill="inherit" stroke="white" stroke-opacity=".32" stroke-width="3"/>
+   <path d="M8 17L80 43Q89 46 89 55V128" fill="none" stroke="white" stroke-width="5" stroke-linecap="round" opacity=".38"/>
+   <path d="M18 1L67 -22" stroke="white" opacity=".65" stroke-linecap="round" stroke-width="6"/>
+   <path d="M7 25V51" stroke="white" stroke-width="6" opacity=".28" stroke-linecap="round"/>
+  </g>
+  <path id="spark" d="M0 -24Q4 -4 20 0Q4 4 0 24Q-4 4 -20 0Q-4 -4 0 -24" fill="#fff472" stroke="white" stroke-width="3"/>
+  <g id="star">
+   <path d="M0 -33Q6 -34 13 -14L31 -10Q40 -7 23 9L24 26Q24 35 1 23Q-23 36 -22 25L-21 8Q-42 -10 -28 -12L-11 -15Q-4 -34 0 -33" fill="#ffad14" stroke="#fff" stroke-width="5"/>
+   <path d="M1 -28L11 -11L30 -7L16 5L20 21L0 13L-17 21L-15 3L-28 -8L-8 -12Z" fill="#ffe53b"/>
+   <path d="M-4 -12L0 -20" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  </g>
+ </defs>
+ <path d="M127 314C-26 283 41 103 110 174C157 228 -27 242 38 123Q58 91 125 79M475 301C615 266 601 161 525 157" stroke="white" stroke-width="4" stroke-linecap="round" stroke-dasharray="9 13" fill="none"/>
+ <use href="#star" transform="translate(88 187) rotate(-18) scale(.78)"/>
+ <use href="#star" transform="translate(533 155) rotate(15)"/>
+ <use href="#spark" transform="translate(182 72) scale(.74)"/>
+ <use href="#spark" transform="translate(579 291) scale(.8)"/>
+ <use href="#spark" transform="translate(22 362) scale(.66)"/>
+ <use href="#plate" fill="#245cb9" y="33"/>
+ <path d="M36 397V432L118 455V395M577 377V415L528 447V375" fill="url(#base)"/>
+ <use href="#plate" fill="url(#base)" y="26"/>
+ <use href="#plate" fill="url(#board)" stroke="#fff" stroke-width="9"/>
+ <path d="M130 348L408 477M204 311L486 428M116 432L379 304M211 481L477 337" stroke="#90d0f5" stroke-width="5"/>
+ <path d="M91 391L293 294L529 373L333 503Z" fill="#446bb8" opacity=".26"/>
+ <use href="#cube" x="219" y="302" color="#00b59a" fill="#5ff7cf"/>
+ <use href="#cube" x="322" y="337" color="#f74954" fill="#ff9180"/>
+ <use href="#cube" x="141" y="341" color="#ffae00" fill="#ffe449"/>
+ <use href="#cube" x="242" y="380" color="#8451ec" fill="#c7a3ff"/>
+ <use href="#cube" x="221" y="193" color="#2986f5" fill="#79e1ff"/>
+ <ellipse cx="308" cy="197" rx="56" ry="14" opacity=".34" fill="#3775c7"/>
+ <use href="#spark" transform="translate(479 466) scale(.96)"/>
+ <use href="#spark" transform="translate(110 505) scale(.6)"/>
+</svg>

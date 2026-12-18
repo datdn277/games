@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 345" fill="none">
+ <defs>
+  <radialGradient id="body" cx=".39" cy=".31" r=".71"><stop stop-color="#ffcd51"/><stop offset=".6" stop-color="#ff912d"/><stop offset="1" stop-color="#d74616"/></radialGradient>
+  <linearGradient id="wing" x2="0" y2="1"><stop stop-color="#ffab30"/><stop offset=".6" stop-color="#f56923"/><stop offset="1" stop-color="#bc341b"/></linearGradient>
+  <linearGradient id="belly" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset=".74" stop-color="#fff3ce"/><stop offset="1" stop-color="#ffc467"/></linearGradient>
+  <linearGradient id="scarf" x2=".2" y2="1"><stop stop-color="#62fbe2"/><stop offset=".3" stop-color="#0dd7c3"/><stop offset="1" stop-color="#008591"/></linearGradient>
+  <linearGradient id="glass" x2=".3" y2="1"><stop stop-color="#98f7ff"/><stop offset=".42" stop-color="#40c4fc"/><stop offset="1" stop-color="#2370c3"/></linearGradient>
+  <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#fffde8"/><stop offset=".48" stop-color="#ffd970"/><stop offset="1" stop-color="#e68425"/></linearGradient>
+  <radialGradient id="iris" cy=".23" r=".77"><stop stop-color="#151733"/><stop offset=".64" stop-color="#29203d"/><stop offset="1" stop-color="#87441c"/></radialGradient>
+  <g id="wingtip">
+    <path d="M154 200Q94 195 43 143C26 125 13 136 18 154Q20 167 44 191C18 181 15 211 59 232C37 235 46 266 103 264Q127 265 165 243" fill="url(#wing)" stroke="#b94620" stroke-width="4"/>
+    <path d="M26 146Q30 138 44 156Q72 184 105 193Q66 191 40 168Q24 154 26 146" fill="#ffcf58"/>
+    <path d="M45 192Q57 203 80 211M59 232L86 239" stroke="#bd4119" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="eye">
+    <ellipse rx="36" ry="41" fill="#fff"/>
+    <ellipse rx="28" ry="32" cy="3" fill="url(#iris)" stroke="#48213a" stroke-width="3"/>
+    <circle cx="-9" cy="-9" r="11" fill="white"/><circle cx="10" cy="7" r="5" fill="white"/>
+    <path d="M-16 21Q-3 33 12 24" stroke="#ffbb5f" stroke-opacity=".56" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g id="lens">
+    <ellipse rx="49" ry="42" fill="#56314a"/>
+    <ellipse rx="44" ry="37" cy="-2" fill="url(#rim)"/>
+    <ellipse rx="36" ry="29" cy="-2" fill="url(#glass)" stroke="#33385d" stroke-width="6"/>
+    <path d="M-27 -7Q-22 -25 4 -24L-22 5Z M14 -22L22 -18L-6 13L-15 10Z" fill="#fff" opacity=".8"/>
+  </g>
+  <g id="foot" stroke-width="3.4" stroke="#b14919" fill="url(#rim)">
+    <ellipse cx="-15" rx="10" ry="15"/><ellipse cx="15" rx="10" ry="15"/><ellipse cy="3" rx="11" ry="17"/>
+  </g>
+ </defs>
+ <path d="M260 229C333 270 357 195 429 230L406 241L424 263C355 241 350 312 267 259Z" fill="url(#scarf)" stroke="#087580" stroke-width="4"/>
+ <path d="M277 241Q320 297 381 282L364 300L377 314Q307 324 269 261Z" fill="url(#scarf)" stroke="#087580" stroke-width="4"/>
+ <use href="#wingtip"/><use href="#wingtip" transform="translate(420 -20) scale(-1 1)"/>
+ <ellipse cx="211" cy="235" rx="96" ry="92" fill="url(#body)" stroke="#b64320" stroke-width="4"/>
+ <ellipse cx="202" cy="267" rx="70" ry="56" fill="url(#belly)"/>
+ <path d="M166 275q10 18 20 0q-10 7-20 0m24 15q10 18 20 0q-10 7-20 0m24-15q10 18 20 0q-10 7-20 0" fill="#f6a336"/>
+ <path d="M118 222Q207 259 298 214Q319 221 300 244Q216 285 124 251Q107 244 118 222Z" fill="url(#scarf)" stroke="#03707c" stroke-width="4"/>
+ <g transform="rotate(-7 210 148)">
+  <path d="M98 116Q73 79 94 22Q131 29 150 54Q210 27 266 54Q292 26 326 23Q342 79 321 115Q356 227 224 240Q59 248 98 116Z" fill="url(#body)" stroke="#a94020" stroke-width="4"/>
+  <path d="M103 84L102 43Q125 53 131 69M288 70Q302 51 317 47L315 86" fill="#bd441d"/>
+  <path d="M207 122C114 46 55 215 185 229Q211 235 236 227C368 205 296 48 207 122Z" fill="url(#belly)"/>
+  <use href="#eye" x="161" y="159"/><use href="#eye" x="252" y="159"/>
+  <g fill="#ff8080"><ellipse cx="131" cy="194" rx="16" ry="8"/><ellipse cx="284" cy="194" rx="16" ry="8"/></g>
+  <path d="M187 183Q209 228 228 182" fill="#a43124" stroke="#9a381b" stroke-width="4"/>
+  <path d="M187 182Q206 154 228 182L208 195Z" fill="#ffb42a" stroke="#cd6012" stroke-width="3"/>
+  <path d="M91 84Q211 25 333 83L330 106Q219 60 90 108Z" fill="#673141" stroke="#48233c" stroke-width="4"/>
+  <use href="#lens" transform="translate(156 64) rotate(-10)"/><use href="#lens" transform="translate(263 64) rotate(10)"/>
+ </g>
+ <use href="#foot" x="161" y="320"/><use href="#foot" x="254" y="320"/>
+</svg>

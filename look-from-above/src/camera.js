@@ -37,7 +37,6 @@ export function createCameraRig(camera, { reducedMotion = false } = {}) {
   let width = 1;
   let height = 1;
   let extents = [];
-  let menu = false;
   let motion = null;
   let sliderHeading = isoAzimuth;
   let fromSlider = false;
@@ -75,8 +74,8 @@ export function createCameraRig(camera, { reducedMotion = false } = {}) {
     target.copy(right).multiplyScalar(centerU).addScaledVector(up, centerV);
     camera.position.copy(target).addScaledVector(back, 18);
     const aspect = width / height;
-    const frameWidth = Math.max(menu ? 7.17 : 4.75, extents.length ? maxU - minU + 1.04 : 0);
-    const frameHeight = Math.max(menu ? 4.84 : 3.55, extents.length ? maxV - minV + .94 : 0);
+    const frameWidth = Math.max(3.8, extents.length ? maxU - minU + .35 : 0);
+    const frameHeight = Math.max(3.55, extents.length ? maxV - minV + .34 : 0);
     const span = Math.max(frameHeight, frameWidth / aspect) / pose.zoom;
     camera.left = -span * aspect / 2;
     camera.right = span * aspect / 2;
@@ -87,9 +86,8 @@ export function createCameraRig(camera, { reducedMotion = false } = {}) {
   }
 
   return {
-    setLayout(nextExtents, isMenu) {
+    setLayout(nextExtents) {
       extents = nextExtents;
-      menu = isMenu;
       apply();
     },
     resize(nextWidth, nextHeight) {

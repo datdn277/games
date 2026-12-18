@@ -38,6 +38,8 @@ describe('lesson progression', () => {
     expect(game.faceStep).toBe(1);
     game.inspect(cube.id, 'right');
     expect(game.faceStep).toBe(2);
+    expect(game.startFlight()).toBeNull();
+    expect(game.predictFace(1)).toBe(true);
     expect(game.verify()).toBeNull();
     takeFlight(game);
     expect(game.verify()).toBe(true);
@@ -48,6 +50,29 @@ describe('lesson progression', () => {
     expect(game.roundIndex).toBe(1);
     expect(game.faceStep).toBe(0);
     expect(game.view).toBe(VIEW.ISOMETRIC);
+  });
+
+  it('asks for a new prediction after a miss, then counts columns instead of cubes', () => {
+    const game = enter(1);
+    for (const answer of [1, 0]) {
+      const cube = game.cubes[0];
+      expect(game.predictFace(answer)).toBe(false);
+      game.inspect(cube.id, 'top');
+      game.inspect(cube.id, 'side');
+      expect(game.predictFace(1 - answer)).toBe(true);
+      takeFlight(game);
+      expect(game.verify()).toBe(false);
+      expect(game.retry()).toBe(true);
+      expect(game.hasDiscovered).toBe(false);
+      expect(game.view).toBe(VIEW.ISOMETRIC);
+      expect(game.predictFace(answer)).toBe(true);
+      takeFlight(game);
+      const visible = game.projection.flat().filter(Boolean);
+      expect(game.question.quiz.answers[answer]).toBe(answer ? visible[0] : visible.length);
+      expect(game.verify()).toBe(true);
+      game.next();
+    }
+    expect(game.progress.stars).toBe(2);
   });
 
   it('compares a painting against the model, preserves wrong cells for review and accepts correction', () => {

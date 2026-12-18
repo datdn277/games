@@ -16,17 +16,33 @@ Mở địa chỉ Vite hiển thị trong terminal. Chạy `npm test` để ki�
 
 Để mở từ menu kho trò chơi, chạy `python3 -m http.server 8080` tại thư mục gốc của repo, truy cập `http://127.0.0.1:8080` rồi chọn **Đôi mắt thần kỳ**. Build lại sau khi sửa mã nguồn để cập nhật bản mà menu mở.
 
+## Hướng dẫn cho bé chưa biết đọc
+
+Lần đầu bấm **Chơi ngay**, Bobo làm mẫu trong khoảng 22 giây. Bé thấy hai khối đặt cạnh nhau, rồi khối đỏ được nhấc lên đặt trên khối xanh. Bobo đổi góc nhìn và làm trong suốt khối trên để bé thấy khối dưới vẫn còn. Nút tam giác cho phép bỏ qua. Nút hình phim **Xem mẫu** trên trang chính phát lại đoạn này rồi vào màn đầu.
+
+- Bàn tay chỉ nơi cần chạm. Ở câu dự đoán, tất cả phương án đều được làm nổi như nhau.
+- Bài tô đầu tiên có ô màu di chuyển từ mô hình sang lưới. Bài tiếp theo để bé tự thử trước. Khi bé dừng khoảng 10 giây ở một bước học, Bobo nhắc một lần nếu đã nói xong.
+- Chạm Bobo hoặc hình loa cạnh câu hỏi để nghe lại. Nút loa trên cùng bật hoặc tắt âm thanh chung. Tắt tiếng vẫn giữ hướng dẫn trực quan. Chế độ giảm chuyển động của thiết bị chuyển minh họa sang từng tư thế tĩnh.
+
 ## Cách chơi
 
-Quan sát công trình bằng các nút đổi góc hoặc thanh góc nhìn. Ở những bài dự đoán, bé chọn hoặc ghép hình trước khi bay lên cùng Bobo. Khi nhìn thẳng xuống, chỉ mặt trên cao nhất của mỗi cột xuất hiện trong hình chiếu. Chế độ nhìn xuyên khối giúp bé nhận ra những khối đang bị che và xem số tầng của cột.
+Chọn **Chơi ngay** để vào màn đầu tiên chưa hoàn thành, **Chọn màn** để chơi lại bất kỳ bài nào hoặc **Tự xây** để thử ý tưởng riêng. Bé có thể kéo mô hình để xoay và bấm **Nhìn nghiêng** để quay về hướng ban đầu. Sau khi bay lên, kéo thanh góc nhìn để quan sát các mặt bên khuất dần. Cạnh ghi **Phía trước** luôn ứng với hàng dưới cùng của hình trên lưới.
 
-| Cấp | Bài tập |
+| Màn | Bé khám phá gì? |
 | --- | --- |
-| 1 · Làm quen khối vuông | Tìm mặt trên và mặt bên, rồi bay lên để quan sát. |
-| 2 · Những ô màu kỳ diệu | Ghép các ô trống, sáng và tối theo công trình một tầng. |
-| 3 · Bay lên nhìn từ trên | Dự đoán hình chiếu rồi đổi góc để kiểm chứng. |
-| 4 · Bí mật khối bị che | Khám phá các tầng và so sánh với hình chiếu thật. |
-| 5 · Thám tử hình chiếu | Chọn một trong bốn hình cho các công trình nhiều tầng. |
-| 6 · Kiến trúc sư nhí | Tô màu, thêm, xóa, xếp chồng và lưu công trình tự xây. |
+| 1 · Mặt nào ở trên? | Chạm mặt trên và mặt bên, đoán màu rồi đếm ô. Ba khối xếp thành hai cột chỉ hiện hai ô khi nhìn thẳng xuống. |
+| 2 · Tô ô màu | Bay lên, chọn màu và tô các ô tương ứng. Ô trống trên bàn cũng để trống trên hình. Dùng **Trống** để xóa một ô. |
+| 3 · Bay lên nhìn từ trên | Chọn hình để bay lên và đối chiếu. Viền đỏ chỉ chỗ cần sửa. |
+| 4 · Bí mật khối bị che | Dự đoán rồi bật **Nhìn xuyên khối**. Chạm vào cột để so sánh từng tầng với ô màu duy nhất nhìn thấy từ trên. |
+| 5 · Thám tử nhí | Tìm đúng hình khi công trình có nhiều tầng, khoảng trống và các mặt khác màu. |
+| 6 · Kiến trúc sư nhí | Xây tự do trên bàn 5 × 5 bằng năm màu, tối đa ba tầng. Chạm mô hình hoặc lưới để xếp, bớt, đổi màu và chuyển khối. |
 
-Cảnh 3D cần WebGL 2. Giọng đọc cần giọng tiếng Việt do trình duyệt hoặc hệ điều hành cung cấp qua Web Speech API. Hướng dẫn bằng chữ vẫn hiển thị khi giọng đọc chưa khả dụng. Tiến độ, sao, công trình đã lưu và tùy chọn âm thanh dùng bộ nhớ cục bộ của trình duyệt.
+Trong **Tự xây**, bấm **Mẫu** để thử hình trái tim. Bấm **Đổi mẫu** để chuyển sang máy bay, bông hoa rồi quay về xây tự do. Các ô có dấu cộng cần thêm khối, ô viền đỏ cần để trống. Đổi mẫu giữ nguyên công trình. Bé tự chọn màu và chiều cao. Khi hình đã khớp, hãy thử thêm một khối lên cột có sẵn rồi chuyển nó sang ô trống và so sánh hai kết quả.
+
+Cảnh 3D cần WebGL 2. Lời hướng dẫn tiếng Việt đã có sẵn trong `public/voice/`. Nếu trình duyệt không phát được tệp M4A, game thử dùng giọng Việt của Web Speech API cho từng lời nhắc. Đoạn làm mẫu vẫn chạy theo thời gian khi không phát được tiếng.
+
+Trình duyệt lưu tiến độ, sao, âm thanh và công trình gần nhất trên thiết bị. Mỗi câu chỉ tặng sao một lần. **Dọn bàn** có thể được hoàn tác trong phiên chơi.
+
+## Chỉnh lời thoại
+
+Các câu nằm trong `src/lines.json`. Để tạo lại bản thu tổng hợp trên macOS có giọng Linh, chạy `python3 scripts/voices.py`, rồi `npm run build`. Kịch bản dùng `say` và `afconvert`, đồng thời ghi các mốc thời gian cho đoạn mẫu vào `src/story-times.json`. Chạy game không cần các công cụ này.

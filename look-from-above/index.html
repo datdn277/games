@@ -3,18 +3,24 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta name="theme-color" content="#f3f6fc">
+    <meta name="theme-color" content="#7cdaff">
     <meta name="description" content="Bay cùng Bobo, quan sát khối lập phương và khám phá hình nhìn từ trên trong trò chơi 3D cho bé 5–6 tuổi.">
+    <link rel="icon" href="/src/bobo.svg">
     <title>Đôi mắt thần kỳ · Look From Above!</title>
   </head>
   <body>
     <div class="shell" id="app">
       <header class="topbar">
-        <button class="brand" type="button" data-action="home" aria-label="Về trang chính của Đôi mắt thần kỳ">
-          <span class="brand-mark" data-icon="cube"></span><span>Xưởng khối vuông Bobo</span>
+        <button class="brand" type="button" data-action="home" aria-label="Trang chính của Đôi mắt thần kỳ">
+          <svg viewBox="0 0 56 54" width="52" height="50" aria-hidden="true">
+            <defs><g id="block"><path d="M1 6 13 0 25 6V19L13 25 1 19Z" fill="currentColor"/><path d="M1 6 13 0 25 6 13 12Z" fill="white" opacity=".42"/><path d="M13 12 25 6V19L13 25Z" fill="#291658" opacity=".28"/></g></defs>
+            <use href="#block" x="2" y="21" color="#ffad00"/><use href="#block" x="28" y="21" color="#8956f6"/><use href="#block" x="15" y="1" color="#ff664a"/>
+          </svg>
+          Xưởng khối vuông
         </button>
         <div class="top-tools">
-          <span class="progress-total" id="total" hidden></span>
+          <button class="icon-button" id="map" data-action="levels" type="button" aria-label="Chọn màn" data-icon="grid" hidden></button>
+          <button class="button story-link" aria-label="Xem Bobo làm mẫu" type="button" id="watch" data-action="watch"><span data-icon="movie"></span><span>Xem mẫu</span></button>
           <span class="stars" id="stars"></span>
           <button class="icon-button" id="pause" data-action="pause" type="button" hidden></button>
           <button class="icon-button" id="sound" data-action="sound" type="button"></button>
@@ -23,64 +29,63 @@
       <main>
         <section class="menu" id="menu" aria-labelledby="title">
           <div class="menu-copy">
-            <p class="kicker"><span data-icon="sparkle"></span> Thế giới Khối Vuông Kỳ Diệu</p>
-            <h1 id="title" tabindex="-1">Đôi mắt <em>thần kỳ</em></h1>
-            <p class="intro">Bay lên cùng Bobo và khám phá các khối vuông trông thế nào khi nhìn từ trên cao.</p>
+            <h1 id="title" tabindex="-1"><span>Đôi mắt</span> <span>thần kỳ</span></h1>
+            <p class="intro">Bay cùng cú Bobo, khám phá các khối vuông khi nhìn từ trên cao!</p>
             <div class="menu-actions">
-              <button class="button primary" type="button" data-action="start"><span data-icon="play"></span> Bắt đầu</button>
-              <button class="button secondary" type="button" data-action="levels"><span data-icon="layers"></span> Chọn cấp độ</button>
-            </div>
-            <a class="collection" id="collection" href="../../index.html" hidden><span data-icon="back"></span> Kho trò chơi</a>
-          </div>
-          <div class="menu-stage" id="menu-stage">
-            <div class="stage-frame" id="stage-frame">
-              <canvas id="studio" aria-hidden="true"></canvas>
-              <p class="webgl-note" id="webgl-note" hidden>Thiết bị này cần WebGL 2 để hiển thị mô hình 3D.</p>
-              <span class="view-tag" id="view-tag" hidden></span>
+              <button class="button primary" type="button" data-action="start"><span data-icon="play"></span> Chơi ngay</button>
+              <button class="button" type="button" data-action="levels"><span data-icon="grid"></span> Chọn màn</button>
+              <button class="button" type="button" data-action="level" data-level="6"><span data-icon="cube"></span> Tự xây</button>
             </div>
           </div>
+          <div class="hero" aria-hidden="true">
+            <img class="tower" src="/src/hero.svg" alt="">
+            <img class="owl" src="/src/bobo.svg" alt="">
+          </div>
+          <a class="collection" id="collection" href="../../index.html" hidden><span data-icon="back"></span> Kho trò chơi</a>
         </section>
         <section class="levels" id="levels" aria-labelledby="levels-title" hidden>
-          <button class="link-button" type="button" data-action="home"><span data-icon="back"></span> Quay lại</button>
-          <h1 id="levels-title" tabindex="-1">Chọn cấp độ</h1>
+          <button class="button" type="button" data-action="home"><span data-icon="back"></span> Quay lại</button>
+          <h1 id="levels-title" tabindex="-1">Chọn màn</h1>
           <div id="level-grid" class="level-grid"></div>
+        </section>
+        <section class="story" id="story" hidden aria-labelledby="caption">
+          <div class="question">
+            <img src="/src/bobo.svg" alt="Bobo">
+            <h1 id="caption" aria-live="polite"></h1>
+          </div>
+          <div id="theater">
+            <div class="story-result" aria-hidden="true">
+              <i class="swatch" data-color="CORAL"></i><i class="swatch" data-color="BLUE"></i>
+            </div>
+          </div>
+          <div class="dock">
+            <button class="icon-button" type="button" data-action="transport" id="transport"></button>
+            <button class="icon-button" type="button" data-action="watch" aria-label="Xem lại từ đầu" data-icon="reset"></button>
+            <div class="timeline"><div id="elapsed"></div></div>
+            <button class="button primary" type="button" data-action="skip"><span data-icon="play"></span> Vào chơi</button>
+          </div>
         </section>
         <section class="game" id="game" aria-labelledby="prompt" hidden>
           <div class="question">
-            <div class="question-icon" id="question-icon" aria-hidden="true"></div>
+            <button type="button" data-action="listen" class="bobo-listen" aria-label="Nghe Bobo hướng dẫn"><img src="/src/bobo.svg" alt=""></button>
             <div class="question-copy">
               <p class="question-level" id="question-level"></p>
               <h1 id="prompt" tabindex="-1"></h1>
             </div>
             <div class="round-progress" id="round-progress" role="img"></div>
+            <button class="icon-button" data-action="listen" aria-label="Nghe lại" data-icon="volume"></button>
           </div>
           <div class="workspace" id="workspace">
             <div class="model-card" id="model-card">
-              <div class="game-stage" id="game-stage"></div>
-              <div class="camera-tools" id="camera-tools" hidden>
-                <div class="camera-actions">
-                  <button class="button control" type="button" data-action="rotate"><span data-icon="rotate"></span> Xoay hình</button>
-                  <label class="view-picker">
-                    <span class="sr-only">Chọn góc nhìn</span>
-                    <select id="views">
-                      <option value="ISOMETRIC">Nhìn nghiêng</option>
-                      <option value="FRONT">Nhìn từ trước</option>
-                      <option value="LEFT">Nhìn từ trái</option>
-                      <option value="RIGHT">Nhìn từ phải</option>
-                      <option value="FREE_ORBIT">Xoay tự do</option>
-                      <option value="TOP">Nhìn từ trên</option>
-                    </select>
-                  </label>
-                  <div class="zoom-actions">
-                    <button class="button control square" type="button" data-action="zoom-out" aria-label="Thu nhỏ" title="Thu nhỏ"><span data-icon="minus"></span></button>
-                    <button class="button control square" type="button" data-action="zoom-in" aria-label="Phóng to" title="Phóng to"><span data-icon="plus"></span></button>
-                  </div>
-                </div>
-                <label class="angle-control">
-                  <span>Nhìn nghiêng</span>
-                  <input id="tilt" type="range" min="0" max="100" value="0" aria-label="Thay đổi góc nhìn từ nghiêng lên trên">
-                  <span>Từ trên</span>
-                </label>
+              <div class="stage-frame" id="stage-frame">
+                <canvas id="studio" aria-hidden="true"></canvas>
+                <p class="webgl-note" id="webgl-note" hidden>Thiết bị này cần WebGL 2 để hiển thị mô hình 3D.</p>
+              </div>
+              <div class="camera-tools" id="camera-tools">
+                <button class="button control" type="button" data-action="incline"><span data-icon="cube"></span> Nhìn nghiêng</button>
+                <button class="button control" type="button" data-action="rotate"><span data-icon="rotate"></span> Xoay</button>
+                <input id="tilt" aria-label="Kéo để bay lên hoặc hạ xuống" type="range" min="0" max="100" value="0">
+                <button class="button control" type="button" data-action="fly"><span data-icon="up"></span> Từ trên</button>
               </div>
             </div>
             <aside class="activity" id="activity" hidden>
@@ -88,9 +93,13 @@
             </aside>
           </div>
           <div class="dock">
+            <svg class="face-key" viewBox="0 0 72 68" aria-hidden="true">
+              <path class="roof" d="M36 3L68 19 36 35 4 19Z"/>
+              <path class="wall" d="M36 35L68 19V49L36 65Z"/>
+              <path class="wall" d="M4 19L36 35V65L4 49Z"/>
+            </svg>
             <div class="instructions" id="instructions"></div>
             <div class="tools" id="tools" hidden>
-              <button class="button control" type="button" data-action="listen"><span data-icon="volume"></span> Nghe lại</button>
               <button class="button control" type="button" data-action="hint"><span data-icon="bulb"></span> Gợi ý</button>
               <button class="button control" type="button" data-action="reset"><span data-icon="reset"></span> Làm lại</button>
             </div>
@@ -98,6 +107,13 @@
           <div class="sr-only" id="announcement" role="status" aria-live="polite" aria-atomic="true"></div>
         </section>
       </main>
+    </div>
+    <div id="beacon" hidden aria-hidden="true"></div>
+    <div id="finger" aria-hidden="true" hidden>
+      <svg viewBox="0 0 62 76" width="62" height="76">
+        <path d="M16 45V9a6 6 0 0 1 12 0v19c0-8 11-8 11 0v3c1-7 11-6 11 1v4c2-6 10-4 10 2v10c0 10-8 13-8 19H24c-1-7-10-10-19-22-5-7 2-13 8-7Z" fill="#fff" stroke="#174483" stroke-width="3.5" stroke-linejoin="round"/>
+        <rect x="20" y="62" width="35" height="11" rx="5" fill="#ffb128" stroke="#174483" stroke-width="3.5"/>
+      </svg>
     </div>
     <script type="module" src="/src/main.js"></script>
   </body>

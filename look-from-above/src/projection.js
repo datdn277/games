@@ -1,5 +1,5 @@
-export const COLORS = Object.freeze({ WHITE: 'WHITE', DARK: 'DARK' });
-export const COLOR_LABELS = Object.freeze({ WHITE: 'Kem', DARK: 'Tím', empty: 'Trống' });
+export const COLORS = Object.freeze({ WHITE: 'WHITE', DARK: 'DARK', CORAL: 'CORAL', MINT: 'MINT', BLUE: 'BLUE' });
+export const COLOR_LABELS = Object.freeze({ WHITE: 'Vàng', DARK: 'Tím', CORAL: 'Đỏ', MINT: 'Lục', BLUE: 'Lam', empty: 'Trống' });
 
 const palette = Object.values(COLORS);
 const at = (x, z) => `${x}:${z}`;

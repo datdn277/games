@@ -1,3 +1,5 @@
+import lines from './lines.json';
+
 const cues = {
   click: [[460, 505, 0, .1, .035]],
   select: [[580, 740, 0, .14, .055]],
@@ -9,23 +11,69 @@ const cues = {
   level: [[523, 523, 0, .21, .065], [659, 659, .12, .26, .06], [784, 784, .25, .34, .055], [1047, 1047, .38, .42, .045]],
 };
 
-export function createAudio(initiallyEnabled) {
+export function createAudio(initiallyEnabled, onSpeaking = () => {}) {
   const Audio = window.AudioContext ?? window.webkitAudioContext;
   const synth = window.speechSynthesis;
   const Utterance = window.SpeechSynthesisUtterance;
   let context;
   let master;
+  const player = new window.Audio();
   let speech;
   let enabled = initiallyEnabled;
   let paused = false;
   let unlocked = false;
+  let generation = 0;
+  let running = false;
+  let resumeTrack = false;
+  let pendingTime = null;
   synth?.getVoices();
 
   function stopSpeech() {
-    if (!speech) return;
-    speech = null;
-    synth.cancel();
-    if (synth.paused) synth.resume();
+    generation++;
+    running = resumeTrack = false;
+    pendingTime = null;
+    player.onended = player.onerror = null;
+    player.pause();
+    if (speech) {
+      speech = null;
+      synth.cancel();
+      if (synth.paused) synth.resume();
+    }
+    onSpeaking(false);
+  }
+
+  // A new action supersedes both the current clip and its remaining instructions.
+  function speak(...keys) {
+    stopSpeech();
+    if (!enabled || !unlocked || paused) return;
+    const token = generation;
+    function advance() {
+      if (token !== generation) return;
+      const key = keys.shift();
+      running = Boolean(key);
+      onSpeaking(running);
+      if (!key) return;
+      let failed = false;
+      function fallback() {
+        if (failed || token !== generation) return;
+        failed = true;
+        player.onended = player.onerror = null;
+        const voice = synth?.getVoices().find(({lang}) => /^vi(?:[-_]|$)/i.test(lang));
+        // The timed example keeps its own silent clock if audio is unavailable.
+        if (!voice || !Utterance || key === 'story') return advance();
+        speech = new Utterance(lines[key]);
+        speech.lang = voice.lang;
+        speech.voice = voice;
+        speech.rate = .9;
+        speech.onend = speech.onerror = advance;
+        try { synth.speak(speech); } catch { advance(); }
+      }
+      player.onended = advance;
+      player.onerror = fallback;
+      player.src = import.meta.env.BASE_URL + 'voice/' + key + '.m4a';
+      player.play().catch(fallback);
+    }
+    advance();
   }
 
   function resumeAudio() {
@@ -73,37 +121,36 @@ export function createAudio(initiallyEnabled) {
         oscillator.stop(time + duration);
       }
     },
-    speak(text) {
-      if (!enabled || !unlocked || paused || !text || !synth || !Utterance) return false;
-      const voices = synth.getVoices().filter(({lang}) => /^vi(?:[-_]|$)/i.test(lang));
-      const voice = voices.find(({localService}) => localService) ?? voices[0];
-      if (!voice) return false;
-      stopSpeech();
-      const line = new Utterance(text);
-      line.voice = voice;
-      line.lang = voice.lang;
-      line.rate = .91;
-      line.pitch = 1.1;
-      line.onend = line.onerror = () => { if (speech === line) speech = null; };
-      speech = line;
-      try {
-        synth.speak(line);
-        return true;
-      } catch {
-        speech = null;
-        return false;
+    speak,
+    narrateFrom(time) {
+      if (paused) {
+        pendingTime = time;
+        return;
       }
+      speak('story');
+      player.currentTime = time;
     },
+    get speaking() { return running; },
+    get playbackTime() { return running && !player.paused && player.readyState >= 2 ? player.currentTime : null; },
     stopSpeech,
     setPaused(value) {
       if (paused === value) return;
       paused = value;
       if (paused) {
         context?.suspend().catch(() => {});
+        resumeTrack = running && !player.paused;
+        player.pause();
         if (speech) synth.pause();
+        onSpeaking(false);
       } else {
         resumeAudio();
+        if (pendingTime !== null) this.narrateFrom(pendingTime);
+        else if (resumeTrack && enabled) {
+          const token = generation;
+          player.play().catch(() => { if (token === generation) stopSpeech(); });
+        }
         if (speech && enabled) synth.resume();
+        onSpeaking(running);
       }
     },
     dispose() {

@@ -1,3 +1,4 @@
+import { patterns, matchesPattern } from '../src/patterns.js';
 import { describe, expect, it } from 'vitest';
 import { COLORS, LEVELS, compareGrids, getAnswerOptions, getColumns, getTopView } from '../src/game.js';
 
@@ -88,5 +89,21 @@ describe('multiple choices', () => {
       [null, null, WHITE],
       [null, null, null],
     ]).correct)).toBe(true);
+  });
+});
+
+describe('creative building', () => {
+  it('allows different colors and heights but respects every gap in the silhouette', () => {
+    for (const pattern of patterns) {
+      const layout = pattern.rows.map((row) => [...row].map((mark) => mark === '#' ? COLORS.MINT : null));
+      expect(matchesPattern(layout, pattern)).toBe(true);
+      layout[2][2] = COLORS.BLUE;
+      expect(matchesPattern(layout, pattern)).toBe(true);
+      layout[0][0] = COLORS.CORAL;
+      expect(matchesPattern(layout, pattern)).toBe(false);
+      layout[0][0] = null;
+      layout[2][2] = null;
+      expect(matchesPattern(layout, pattern)).toBe(false);
+    }
   });
 });

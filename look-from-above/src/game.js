@@ -133,8 +133,7 @@ export class Game {
 
   get prompt() {
     if (this.question?.type === 'faces') {
-      return ['Bé hãy chạm vào mặt trên của một khối.', 'Thử chạm vào một mặt đứng của khối nào!',
-        'Bay cùng Bobo để xem mặt nào còn nhìn thấy nhé!'][this.faceStep];
+      return ['Chạm vào mặt trên của khối nhé!', 'Bây giờ, chạm vào một mặt bên nhé!', this.question.prompt][this.faceStep];
     }
     return this.question?.prompt ?? '';
   }
@@ -145,7 +144,7 @@ export class Game {
 
   get canFly() {
     if (!this.canInspect || this.view === VIEW.TOP) return false;
-    if (this.question.type === 'faces') return this.faceStep === 2;
+    if (this.question.type === 'faces') return this.faceStep === 2 && this.predictionIndex !== null;
     if (this.question.options) {
       const assistedPreview = this.question.id === 'terrace' && this.support !== SUPPORT.INDEPENDENT && this.#hintCount > 0;
       return this.predictionIndex !== null || assistedPreview;
@@ -154,13 +153,13 @@ export class Game {
   }
 
   get canXRay() {
-    return this.canInspect && (this.question.type === 'sandbox' ||
+    return this.canInspect && ![PHASE.CORRECT_FEEDBACK, PHASE.INCORRECT_FEEDBACK].includes(this.phase) && (this.question.type === 'sandbox' ||
       (this.question.type === 'xray' && this.hasDiscovered));
   }
 
   get canVerify() {
     if (!gradingPhases.includes(this.phase) || !this.hasDiscovered) return false;
-    if (this.question.type === 'faces') return this.faceStep === 2;
+    if (this.question.type === 'faces') return this.faceStep === 2 && this.predictionIndex !== null;
     if (this.question.type === 'grid') return this.phase === PHASE.BUILDING_2D;
     if (this.question.type === 'xray' && !this.foundHidden) return false;
     return this.predictionIndex !== null;
@@ -237,6 +236,14 @@ export class Game {
     return true;
   }
 
+  predictFace(index) {
+    if (this.phase !== PHASE.OBSERVING || this.faceStep !== 2 ||
+      !Number.isInteger(index) || this.question.quiz?.answers[index] === undefined) return false;
+    this.predictionIndex = index;
+    this.phase = PHASE.CHOOSING_ANSWER;
+    return true;
+  }
+
   choose(index) {
     const selectable = selections.includes(this.phase) || this.phase === PHASE.INCORRECT_FEEDBACK;
     if (!selectable || !this.question.options || !Number.isInteger(index) || !this.question.options[index]) return false;
@@ -262,8 +269,7 @@ export class Game {
     this.view = VIEW.TOP;
     this.hasDiscovered = true;
     this.hint = '';
-    if (previous === PHASE.OBSERVING ||
-      (previous === PHASE.CHOOSING_ANSWER && this.question.options)) {
+    if (previous === PHASE.OBSERVING || previous === PHASE.CHOOSING_ANSWER) {
       this.phase = PHASE.TOP_VIEW_EXPLORATION;
       this.feedback = this.question.type === 'xray'
         ? 'Con thấy các mặt trên rồi! Hãy bật Nhìn xuyên khối và chạm vào một chồng khối.'
@@ -287,6 +293,7 @@ export class Game {
   toggleXRay() {
     if (!this.canXRay) return false;
     this.xray = !this.xray;
+    this.hint = '';
     if (this.question.type === 'xray') {
       const exploration = [PHASE.TOP_VIEW_EXPLORATION, PHASE.X_RAY_EXPLORATION].includes(this.phase);
       if (exploration) this.phase = this.xray ? PHASE.X_RAY_EXPLORATION : PHASE.TOP_VIEW_EXPLORATION;
@@ -317,18 +324,19 @@ export class Game {
       if (matches) {
         this.faceStep += 1;
         this.hint = '';
-        this.feedback = this.faceStep === 1 ? 'Đúng rồi, đó là mặt trên!' : 'Đúng rồi, đó là mặt đứng!';
+        this.feedback = this.faceStep === 1 ? 'Đúng rồi, đó là mặt trên!' : 'Đúng rồi, đó là mặt bên!';
       } else {
         this.progress.wrong += 1;
         this.#recordFriction();
         this.feedback = this.faceStep === 0 ? 'Hãy thử chạm mặt nằm ngang ở trên cùng.' : 'Hãy thử chạm mặt dựng đứng ở phía trước hoặc bên cạnh.';
       }
     } else if (this.xray) {
+      this.hint = '';
       if (hidden.length > 0) this.foundHidden = true;
       this.feedback = hidden.length > 0
         ? `Chồng này có ${column.length} tầng. Khối trên cùng che ${hidden.length} khối bên dưới khi nhìn từ trên.`
         : 'Ô này chỉ có một tầng. Hãy thử tìm chồng cao hơn.';
-    } else if (this.phase !== PHASE.CORRECT_FEEDBACK && this.phase !== PHASE.LEVEL_COMPLETE) {
+    } else if (![PHASE.CORRECT_FEEDBACK, PHASE.INCORRECT_FEEDBACK, PHASE.LEVEL_COMPLETE].includes(this.phase)) {
       this.feedback = face === 'top' ? 'Bé vừa chạm mặt trên của khối.' : 'Bé vừa chạm một mặt dựng đứng.';
     }
     return true;
@@ -347,6 +355,7 @@ export class Game {
     if (this.drawing[row][col] === color) return false;
     this.drawing = this.drawing.map((line, index) => index === row
       ? line.map((item, index) => index === col ? color : item) : line);
+    this.hint = '';
     this.errors = this.errors.filter((item) => item.row !== row || item.col !== col);
     return true;
   }
@@ -384,8 +393,10 @@ export class Game {
     if (!this.canVerify) return null;
     this.phase = PHASE.VERIFYING;
     const type = this.question.type;
-    const actual = type === 'faces' ? this.projection : type === 'grid' ? this.drawing : this.prediction;
-    const result = compareGrids(this.projection, actual);
+    const actual = type === 'grid' ? this.drawing : this.prediction;
+    const result = type === 'faces'
+      ? { correct: this.predictionIndex === this.question.quiz.correct, errors: [] }
+      : compareGrids(this.projection, actual);
     this.errors = result.errors;
     this.hint = '';
     this.xray = false;
@@ -400,12 +411,12 @@ export class Game {
         position: 'Có ô màu đang nằm lệch chỗ.',
       };
       const details = [...new Set(this.errors.map(({ type }) => messages[type]))];
-      this.feedback = `${details.join(' ')} Bé quan sát và thử lại nhé!`;
+      this.feedback = type === 'faces' ? this.question.quiz.why : `${details.join(' ')} Bé xem ô viền đỏ nhé!`;
       return false;
     }
     this.phase = PHASE.CORRECT_FEEDBACK;
     this.feedback = {
-      faces: 'Khi nhìn thẳng xuống, mình chỉ thấy các mặt trên.',
+      faces: this.question.quiz?.why,
       grid: 'Mỗi mặt trên bé nhìn thấy ứng với đúng một ô trên lưới.',
       choice: 'Bé đã giữ đúng hướng và chọn được hình của các mặt trên!',
       xray: 'Mỗi chồng chỉ hiện màu của khối cao nhất. Những khối khác vẫn ở bên dưới.',
@@ -417,6 +428,14 @@ export class Game {
   retry() {
     if (this.phase !== PHASE.INCORRECT_FEEDBACK) return false;
     this.progress.retries += 1;
+    if (this.question.type === 'faces') {
+      this.predictionIndex = null;
+      this.view = VIEW.ISOMETRIC;
+      this.phase = PHASE.OBSERVING;
+      this.hasDiscovered = false;
+      this.feedback = '';
+      return true;
+    }
     this.phase = this.question.type === 'grid' ? PHASE.BUILDING_2D : PHASE.CHOOSING_ANSWER;
     return true;
   }
@@ -442,8 +461,8 @@ export class Game {
     this.#recordFriction();
     if (this.question.type === 'faces') this.hint = [
       'Mặt trên giống mái nhà của khối vuông. Bé nhìn phía cao nhất nhé!',
-      'Mặt đứng giống bức tường. Bé chạm phía trước hoặc bên cạnh nhé!',
-      'Bé bấm Bay lên cùng Bobo để nhìn thẳng xuống.',
+      'Mặt bên giống bức tường. Bé chạm phía trước hoặc bên cạnh nhé!',
+      this.roundIndex === 0 ? 'Bé xem màu của mặt nằm ngang trên cùng nhé!' : 'Hai khối chồng lên nhau chỉ cho một ô.',
     ][this.faceStep];
     else if (this.question.type === 'sandbox') this.hint = first
       ? 'Chạm ô trống để đặt khối. Chạm tiếp để xếp thêm một tầng.'
@@ -475,6 +494,7 @@ export class Game {
     this.selectedCube = null;
     this.inspection = null;
     this.feedback = '';
+    this.hint = '';
     this.#refreshProjection();
   }
 

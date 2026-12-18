@@ -1,18 +1,8 @@
 import * as THREE from 'three';
 import { createBlocks, CUBE_SIZE } from './blocks.js';
-import { createBobo } from './bobo.js';
 import { createCameraRig } from './camera.js';
-import { createClassroom } from './classroom.js';
 
-const MENU_BOUNDS = { minX: -1, maxX: 1, minZ: -1, maxZ: 1 };
-const DEFAULT_BOUNDS = { ...MENU_BOUNDS };
-const MENU_BOARD = [
-  [-1, 0, -1, 'WHITE'], [0, 0, -1, 'DARK'], [1, 0, -1, 'WHITE'],
-  [-1, 0, 0, 'DARK'], [0, 0, 0, 'WHITE'], [1, 0, 0, 'DARK'],
-  [-1, 0, 1, 'WHITE'], [0, 0, 1, 'DARK'],
-  [-1, 1, -1, 'DARK'], [0, 1, -1, 'WHITE'], [1, 1, -1, 'DARK'],
-  [-1, 2, -1, 'WHITE'], [1, 2, -1, 'WHITE'], [0, 1, 0, 'DARK'],
-].map(([x, y, z, paint], index) => ({ id: `intro-${index}`, x, y, z, topColor: paint, sideColor: paint }));
+const DEFAULT_BOUNDS = { minX: -1, maxX: 1, minZ: -1, maxZ: 1 };
 
 function boundsFor(cubes) {
   if (!cubes.length) return DEFAULT_BOUNDS;
@@ -97,13 +87,11 @@ function makeSparkles(scene, reducedMotion) {
 }
 
 export function createWorld(canvas, { reducedMotion = false } = {}) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'low-power' });
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'low-power' });
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.toneMappingExposure = 1.0;
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0xdce9eb);
-
   scene.add(new THREE.HemisphereLight(0xfffffd, 0xb8a2b5, 1.55));
   const key = new THREE.DirectionalLight(0xffedca, 1.98);
   key.position.set(-3.6, 7.5, 5);
@@ -113,26 +101,11 @@ export function createWorld(canvas, { reducedMotion = false } = {}) {
   scene.add(fill);
   const camera = new THREE.OrthographicCamera(-3, 3, 3, -3, .1, 86);
   const rig = createCameraRig(camera, { reducedMotion });
-  const studio = createClassroom({ reducedMotion });
-  const bobo = createBobo({ reducedMotion });
   const blocks = createBlocks();
   const sparkles = makeSparkles(scene, reducedMotion);
-  scene.add(studio.group, blocks.group, bobo.group);
-
-  const shadeGeometry = new THREE.CircleGeometry(1, 32);
-  const shadeMaterial = new THREE.ShaderMaterial({
-    transparent: true, depthWrite: false,
-    uniforms: { opacity: { value: .22 } },
-    vertexShader: 'varying vec2 point; void main() {point = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);}',
-    fragmentShader: 'varying vec2 point; uniform float opacity; void main() {float fade = pow(max(0.0, 1.0 - length(point)), 1.48); gl_FragColor = vec4(0.34, 0.24, 0.21, fade * opacity);}',
-  });
-  const owlShadow = new THREE.Mesh(shadeGeometry, shadeMaterial);
-  owlShadow.rotation.x = -Math.PI / 2;
-  scene.add(owlShadow);
-  const actor = { x: 0, z: 0, scale: 1 };
+  scene.add(blocks.group);
   let width = 0;
   let height = 0;
-  let currentMode = '';
   let extent = null;
   let bounds = DEFAULT_BOUNDS;
   let paused = false;
@@ -143,43 +116,15 @@ export function createWorld(canvas, { reducedMotion = false } = {}) {
   let mood = null;
   let dirty = true;
 
-  function positionActor(elevation) {
-    const animating = mood && time < mood.until;
-    const flying = Boolean(animating && mood.kind === 'flying');
-    const happy = Boolean(animating && mood.kind === 'happy');
-    let bounce = 0;
-    if (!reducedMotion && flying) bounce = .91 * Math.sin(Math.PI * Math.min(1, (time - mood.start) / .99));
-    else if (!reducedMotion && happy) bounce = .16 * Math.abs(Math.sin((time - mood.start) * 8));
-    bobo.group.position.set(actor.x, -.143 + bounce, actor.z);
-    bobo.group.rotation.y = -.29;
-    bobo.group.scale.setScalar(actor.scale);
-    owlShadow.position.set(actor.x, -.143, actor.z);
-    owlShadow.scale.set(1.02 * actor.scale, .68 * actor.scale, 1);
-    shadeMaterial.uniforms.opacity.value = .24 / (1 + bounce);
-    const expression = animating ? mood.kind
-      : currentMode === 'menu' && time % 5.5 < 1.80 ? 'wave' : 'idle';
-    bobo.animate(time, expression);
-    studio.setTop(elevation);
-  }
-
   function updateLayout() {
     const { minX, maxX, minZ, maxZ } = bounds;
-    const menu = currentMode === 'menu';
-    actor.x = maxX + (menu ? 1.58 : 1.05);
-    actor.z = (minZ + maxZ) / 2 + (menu ? .68 : .25);
-    actor.scale = menu ? 1.16 : .80;
     const pieces = [{
       minX: minX - .68, maxX: maxX + .68,
       minY: -.29, maxY: .01,
       minZ: minZ - .74, maxZ: maxZ + .96,
-    }, {
-      minX: actor.x - .63 * actor.scale, maxX: actor.x + .67 * actor.scale,
-      minY: -.14, maxY: actor.scale * 2.08 - .14,
-      minZ: actor.z - .44 * actor.scale, maxZ: actor.z + .54 * actor.scale,
     }];
     if (extent) pieces.push(extent);
-    rig.setLayout(pieces, menu);
-    positionActor(rig.elevation());
+    rig.setLayout(pieces);
     dirty = true;
   }
 
@@ -198,34 +143,17 @@ export function createWorld(canvas, { reducedMotion = false } = {}) {
   const observer = new ResizeObserver(resize);
   observer.observe(canvas);
 
-  function setBoard(cubes, { bounds: nextBounds } = {}) {
+  function setBoard(cubes, { bounds: nextBounds, minHeight = 0 } = {}) {
     bounds = nextBounds ?? boundsFor(cubes);
     extent = blockExtent(cubes);
+    if (extent) extent.maxY = Math.max(minHeight, extent.maxY);
     blocks.setBoard(cubes, bounds);
     updateLayout();
   }
 
-  function setMode(nextMode) {
-    if (currentMode === nextMode) return;
-    currentMode = nextMode;
-    rig.cancelTransition();
-    rig.resetZoom();
-    rig.setView('isometric', { immediate: true });
-    mood = null;
-    sparkles.clear();
-    blocks.group.rotation.y = 0;
-    blocks.setGrid(true);
-    blocks.setHighlights({});
-    blocks.setXRay(false, null);
-    studio.setMode(nextMode);
-    setBoard(nextMode === 'menu' ? MENU_BOARD : [], { bounds: MENU_BOUNDS });
-    resize();
-  }
-
-  function react(kind) {
-    const motion = kind === 'fly' ? 'flying' : kind === 'think' ? 'thinking' : kind;
-    mood = { kind: motion, start: time, until: time + (motion === 'flying' ? 1.00 : 2.06) };
+  function react(motion) {
     if (motion === 'happy') {
+      mood = { until: time + 1.7 };
       const { minX, maxX, minZ, maxZ } = bounds;
       const peak = extent?.maxY || .25;
       const top = rig.elevation() > .9;
@@ -242,10 +170,7 @@ export function createWorld(canvas, { reducedMotion = false } = {}) {
       time += delta;
       rig.step(delta);
       if (disposed) return;
-      if (dirty || !reducedMotion || movingCamera || mood && time < mood.until) {
-        positionActor(rig.elevation());
-        if (currentMode === 'menu') blocks.group.rotation.y = reducedMotion ? 0 : Math.sin(time * .26) * .14;
-        studio.update(time);
+      if (dirty || movingCamera || mood && time < mood.until) {
         sparkles.update(time, camera);
         renderer.render(scene, camera);
         dirty = false;
@@ -254,13 +179,29 @@ export function createWorld(canvas, { reducedMotion = false } = {}) {
     raf = requestAnimationFrame(tick);
   }
 
-  setMode('menu');
+  resize();
   raf = requestAnimationFrame(tick);
 
   return {
-    setMode,
     setBoard,
+    placeDemoBlock(id, x, y) {
+      blocks.placeDemoBlock(id, x, y);
+      dirty = true;
+    },
+    // Locate the actual visible face, even after the child rotates the board.
+    guidePoint(cube, side) {
+      const { azimuth } = rig.getPose();
+      const dx = Math.sin(azimuth), dz = Math.cos(azimuth);
+      const point = new THREE.Vector3(cube.x, cube.y + .485, cube.z);
+      if (!side) point.y += CUBE_SIZE / 2;
+      else if (Math.abs(dx) > Math.abs(dz)) point.x += Math.sign(dx) * CUBE_SIZE / 2;
+      else point.z += Math.sign(dz) * CUBE_SIZE / 2;
+      point.project(camera);
+      const rect = canvas.getBoundingClientRect();
+      return { x: rect.left + rect.width * (1 + point.x) / 2, y: rect.top + rect.height * (1 - point.y) / 2 };
+    },
     setView(mode, options) {
+      if (mode === 'ISOMETRIC' && options?.immediate) sparkles.clear();
       dirty = true;
       return rig.setView(mode, options);
     },
@@ -288,11 +229,7 @@ export function createWorld(canvas, { reducedMotion = false } = {}) {
       observer.disconnect();
       rig.cancelTransition();
       blocks.dispose();
-      studio.dispose();
-      bobo.dispose();
       sparkles.dispose();
-      shadeGeometry.dispose();
-      shadeMaterial.dispose();
       renderer.dispose();
     },
   };
