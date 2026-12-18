@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 188">
+  <defs>
+    <radialGradient id="pearl" cx=".35" cy=".22" r=".82">
+      <stop stop-color="white"/><stop offset=".53" stop-color="#faffff"/><stop offset=".82" stop-color="#d9eaff"/><stop offset="1" stop-color="#8d9bfa"/>
+    </radialGradient>
+    <linearGradient id="blue" x2=".1" y2="1">
+      <stop stop-color="#57eeff"/><stop offset=".55" stop-color="#2791ff"/><stop offset="1" stop-color="#4141d5"/>
+    </linearGradient>
+    <linearGradient id="face" x2=".25" y2="1">
+      <stop stop-color="#313e7e"/><stop offset=".36" stop-color="#182350"/><stop offset="1" stop-color="#121443"/>
+    </linearGradient>
+    <linearGradient id="jet" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".48" stop-color="#63ffff"/><stop offset="1" stop-color="#00efff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="light" cx=".23" cy=".2" r=".9">
+      <stop stop-color="#fffcd4"/><stop offset=".46" stop-color="#ffe63d"/><stop offset="1" stop-color="#ff8d18"/>
+    </radialGradient>
+  </defs>
+  <g stroke="#202163" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M65 151Q65 171 79 185Q94 165 93 151" fill="url(#jet)" stroke="none"/>
+    <rect x="61" y="138" width="36" height="17" rx="8" fill="url(#blue)"/>
+    <g transform="rotate(8 80 103)">
+      <path d="M49 105 Q39 151 83 148 Q111 145 111 105" fill="url(#pearl)"/>
+      <path d="M48 106Q48 123 102 120L106 103" fill="#9eaef9" stroke="none"/>
+      <circle cx="86" cy="130" r="9" fill="url(#blue)" stroke-width="2.5"/>
+      <path d="M81 130 85 134 92 126" fill="none" stroke="white" stroke-width="3"/>
+      <path d="M45 110Q23 106 16 129C12 154 40 139 46 115Z" fill="url(#pearl)"/>
+      <path d="M125 101Q146 108 149 91" stroke-width="12" fill="none"/>
+      <path d="M125 101Q146 108 149 91" stroke="#5a78dc" stroke-width="5" fill="none"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 148 96;12 148 96;0 148 96;12 148 96;0 148 96;0 148 96" keyTimes="0;.08;.16;.24;.32;1" dur="4s" repeatCount="indefinite"/>
+        <path d="M143 98C129 90 138 67 147 76 C151 52 166 55 164 71 C177 80 165 105 143 98Z" fill="url(#pearl)"/>
+      </g>
+    </g>
+    <g transform="rotate(-6 79 69)">
+      <path d="M77 38 73 15" stroke-width="7"/>
+      <circle cx="72" cy="14" r="10" fill="url(#light)" stroke-width="3"/>
+      <circle cx="69" cy="11" r="3" fill="white" stroke="none"/>
+      <rect x="10" y="56" width="139" height="38" rx="15" fill="url(#blue)"/>
+      <path d="M21 76Q21 29 78 29 Q134 29 136 76 Q138 114 78 114 Q21 114 21 76Z" fill="url(#pearl)"/>
+      <path d="M32 62Q38 44 65 40" stroke="#fff" stroke-width="6" fill="none"/>
+      <path d="M40 76 C40 53 55 51 85 51 Q126 51 126 77 Q126 101 83 101 C55 101 40 97 40 76Z" stroke="#707cca" stroke-width="3.5" fill="url(#face)"/>
+      <path d="M48 72Q47 55 83 56Q56 60 48 72" fill="#6676b0" stroke="none"/>
+      <g fill="#76ffff" stroke="none">
+        <rect x="63" y="66" width="10" height="19" rx="5"/>
+        <rect x="103" y="66" width="10" height="19" rx="5"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 70;0 0;0 0" keyTimes="0;.52;.54;.56;1" dur="4.5s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="scale" additive="sum" values="1 1;1 1;1 .08;1 1;1 1" keyTimes="0;.52;.54;.56;1" dur="4.5s" repeatCount="indefinite"/>
+      </g>
+      <path d="M81 83Q88 93 95 83" fill="none" stroke="#77faff" stroke-width="3.5"/>
+      <g fill="#ff7caa" stroke="none"><ellipse cx="58" cy="86" rx="6" ry="3.5"/><ellipse cx="114" cy="86" rx="6" ry="3.5"/></g>
+    </g>
+  </g>
+</svg>

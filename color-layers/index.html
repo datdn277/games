@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#292476" />
+    <title>Lớp màu kỳ diệu</title>
+    <link rel="stylesheet" href="game.css" />
+    <script defer src="layers.js"></script>
+    <script defer src="intro.js"></script>
+    <script defer src="game.js"></script>
+  </head>
+  <body>
+    <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gold" x2="0" y2="1">
+          <stop stop-color="#fff997" />
+          <stop offset=".47" stop-color="#ffdd36" />
+          <stop offset="1" stop-color="#ff9905" />
+        </linearGradient>
+        <symbol id="star" viewBox="0 0 48 48">
+          <path
+            d="M20 6Q24-1 28 6L33 15 43 17Q50 18 45 24L37 32 38 42Q38 48 32 45L24 41 15 45Q8 48 9 41L10 32 3 24Q-1 18 6 17L15 15Z"
+            fill="url(#gold)"
+            stroke="#fb9318"
+            stroke-width="2"
+          />
+          <path d="M9 21 18 19 23 10" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none" />
+        </symbol>
+        <symbol id="spark" viewBox="0 0 40 48">
+          <path
+            d="M20 2Q23 21 38 24Q23 27 20 46Q17 27 2 24Q17 21 20 2Z"
+            fill="url(#gold)"
+            stroke="#fff4ba"
+            stroke-width="3"
+            stroke-linejoin="round"
+          />
+        </symbol>
+        <symbol id="stack" viewBox="0 0 36 36">
+          <path
+            d="M3 11 18 3 33 11 18 19ZM3 18 18 26 33 18M3 25 18 33 33 25"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3.5"
+            stroke-linejoin="round"
+            stroke-linecap="round"
+          />
+        </symbol>
+        <symbol id="bulb" viewBox="0 0 40 42">
+          <g fill="none" stroke-linecap="round">
+            <path d="M20 2v3M7 7l2 2M2 20h3M33 7l-2 2M38 20h-3" stroke="#ffcd37" stroke-width="3.5" />
+            <path
+              d="M15 31C15 26 9 26 9 19a11 11 0 0 1 22 0c0 7-6 7-6 12Z"
+              fill="url(#gold)"
+              stroke="#ffb319"
+              stroke-width="2"
+            />
+            <path d="M14 19q.5-4 5-6M16 34h8m-6 4h4" stroke="white" stroke-width="3" />
+          </g>
+        </symbol>
+        <symbol id="repeat" viewBox="0 0 32 32">
+          <path
+            d="M5 14a12 12 0 1 1 2 10M5 5v10h10"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="4"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <div class="sky" aria-hidden="true">
+        <div id="stars"></div>
+        <img src="planet.svg" class="planet" alt="" />
+        <div class="moon"></div>
+        <div class="ground"></div>
+      </div>
+      <header>
+        <nav aria-label="Trò chơi">
+          <a class="round" aria-label="Kho trò chơi" title="Kho trò chơi" href="../index.html">
+            <svg viewBox="0 0 36 36">
+              <path
+                fill="currentColor"
+                d="M2 16 15 4Q18 1 21 4L34 16Q37 20 31 20V29Q31 33 27 33H22V24Q22 22 20 22H16Q14 22 14 24V33H9Q5 33 5 29V20Q-1 20 2 16"
+              />
+            </svg>
+          </a>
+          <button id="choose" aria-haspopup="dialog" title="Chọn màn">
+            <svg viewBox="0 0 32 32" fill="currentColor">
+              <rect x="2" y="2" width="12" height="12" rx="4" />
+              <rect x="18" y="2" width="12" height="12" rx="4" />
+              <rect x="2" y="18" width="12" height="12" rx="4" />
+              <rect x="18" y="18" width="12" height="12" rx="4" />
+            </svg>
+            <span id="level"></span>
+          </button>
+        </nav>
+        <div class="title">
+          <h1>
+            <svg><use href="#spark" /></svg>Lớp màu <span>kỳ diệu</span><svg><use href="#spark" /></svg>
+          </h1>
+          <div id="progress" role="img"></div>
+          <div id="timeline" aria-hidden="true"><div></div></div>
+        </div>
+        <nav aria-label="Cài đặt và hướng dẫn">
+          <button id="sound" class="round" aria-label="Âm thanh" aria-pressed="true" title="Âm thanh">
+            <svg viewBox="0 0 36 36">
+              <path fill="currentColor" d="M4 11H9L16 5Q19 3 19 7V29Q19 33 16 31L9 25H4Q1 25 1 22V14Q1 11 4 11" />
+              <g fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
+                <path class="on" d="M24 12Q30 18 24 24M29 6Q40 18 29 30" />
+                <path class="off" d="M24 14l9 9m0-9-9 9" />
+              </g>
+            </svg>
+          </button>
+          <button id="help" class="round" aria-label="Cách chơi" title="Cách chơi" aria-haspopup="dialog">?</button>
+          <button id="rewind" class="round" aria-label="Xem lại từ đầu" title="Xem lại từ đầu">
+            <svg><use href="#repeat" /></svg>
+          </button>
+        </nav>
+      </header>
+      <div class="game">
+        <section class="model" aria-label="Các tấm màu">
+          <svg id="scene" viewBox="-205 0 410 550" aria-label="Chạm vào một lỗ để soi màu" role="group">
+            <defs>
+              <linearGradient id="beam" x2="0" y2="1">
+                <stop stop-color="#adffff" stop-opacity=".65" />
+                <stop offset="1" stop-color="#4ef7ff" stop-opacity="0" />
+              </linearGradient>
+              <radialGradient id="pool">
+                <stop stop-color="#7cf7ff" stop-opacity=".65" />
+                <stop offset="1" stop-color="#44c3ff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <g id="base">
+              <ellipse cy="503" rx="202" ry="44" fill="url(#pool)" />
+              <g fill="none" stroke="#a3feff" stroke-width="2">
+                <ellipse cy="503" rx="181" ry="34" opacity=".5" />
+                <ellipse cy="503" rx="155" ry="26" opacity=".9" />
+              </g>
+            </g>
+            <g
+              id="guides"
+              stroke="#c4edff"
+              stroke-dasharray="6 9"
+              stroke-width="3"
+              stroke-linecap="round"
+              opacity=".8"
+            ></g>
+            <g id="plates"></g>
+            <g id="known" pointer-events="none"></g>
+            <g id="eye" pointer-events="none">
+              <path d="M-13 15 -50 97H50L13 15" fill="url(#beam)" opacity=".55" />
+              <path
+                d="M-30 17Q0-17 30 17Q0 51-30 17"
+                stroke="#222070"
+                stroke-width="5"
+                stroke-linejoin="round"
+                fill="#fff"
+              />
+              <circle cy="17" r="12" fill="#54daff" />
+              <circle cy="17" r="8" fill="#232469" />
+              <circle cx="-3" cy="14" r="3" fill="white" />
+              <path
+                class="arrows"
+                d="M-11 44 0 51 11 44M-11 59 0 66 11 59"
+                fill="none"
+                stroke="#90ffff"
+                stroke-width="6"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </g>
+            <g id="ray" pointer-events="none"></g>
+          </svg>
+        </section>
+        <section class="play">
+          <div class="coach">
+            <button id="robot" aria-label="Nghe lại lời rô-bốt" title="Nghe lại" disabled>
+              <img src="robot.svg" alt="" draggable="false" />
+              <svg aria-hidden="true" viewBox="0 0 36 36">
+                <path fill="currentColor" d="M4 11H9L16 5Q19 3 19 7V29Q19 33 16 31L9 25H4Q1 25 1 22V14Q1 11 4 11" />
+                <path
+                  d="M24 12Q30 18 24 24M29 6Q40 18 29 30"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+            <audio id="feedback" lang="vi"></audio>
+            <p id="message" role="status"></p>
+          </div>
+          <div id="tutorial" hidden>
+            <audio id="narration" src="intro-vi.wav" preload="auto" lang="vi"></audio>
+            <div id="discoveries" aria-hidden="true"></div>
+            <div class="actions">
+              <button class="pill" id="pause">
+                <svg viewBox="0 0 32 32" fill="currentColor">
+                  <path class="pause" d="M6 5h7v22H6zm13 0h7v22h-7z" />
+                  <path class="resume" d="M7 3 29 16 7 29Z" />
+                </svg>
+                <span>Tạm dừng</span>
+              </button>
+              <button class="pill" id="skip">Bỏ qua</button>
+            </div>
+          </div>
+          <div id="answers" role="group" aria-label="Chọn đáp án"></div>
+          <div class="actions" id="controls">
+            <button id="hint" class="pill">
+              <svg><use href="#bulb" /></svg>Gợi ý
+            </button>
+            <button id="combine" class="pill">
+              <svg><use href="#stack" /></svg><span>Xếp chồng</span>
+            </button>
+            <button id="again" class="round" aria-label="Chơi lại màn này" title="Chơi lại màn này" hidden>
+              <svg><use href="#repeat" /></svg>
+            </button>
+            <button id="next" class="pill" hidden>
+              <span>Màn tiếp</span
+              ><svg viewBox="0 0 32 32">
+                <path
+                  d="M4 16H28M18 6 28 16 18 26"
+                  stroke="currentColor"
+                  fill="none"
+                  stroke-width="5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </section>
+      </div>
+      <div id="effects" aria-hidden="true"></div>
+    </main>
+    <dialog id="menu" aria-labelledby="menuTitle">
+      <button class="close round" aria-label="Đóng">×</button>
+      <h2 id="menuTitle">Chọn màn</h2>
+      <div id="levels"></div>
+      <p id="score"></p>
+    </dialog>
+    <dialog id="lesson" aria-labelledby="lessonTitle">
+      <button class="close round" aria-label="Đóng">×</button>
+      <h2 id="lessonTitle">Cách chơi</h2>
+      <p>Nhìn thẳng từ trên xuống. Qua mỗi lỗ, bé thấy <b>màu đầu tiên</b> chắn đường nhìn.</p>
+      <p>Chạm vào một lỗ để soi thử. Nếu vẫn gặp lỗ, hãy nhìn tiếp xuống tấm bên dưới.</p>
+      <p>Kéo tấm vàng xuống chậm hoặc bấm <b>Xếp chồng</b> để xem các tấm khớp vào nhau. Kéo lên để tách ra.</p>
+      <p>Chọn hình A, B hoặc C giống với hình bé nhìn thấy nhé!</p>
+      <button class="pill" id="demo">Xem lại hướng dẫn</button>
+    </dialog>
+  </body>
+</html>
