@@ -3,15 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "MVP game giáo dục Máy Lắp Tiếng Việt.",
+  "description": "Game giáo dục Máy Lắp Tiếng Việt.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build --base=./",
     "preview": "vite preview",
     "test": "node --test"
-  },
-  "dependencies": {
-    "three": "^0.178.0"
   },
   "devDependencies": {
     "vite": "^7.0.4"

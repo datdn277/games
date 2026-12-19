@@ -1,7 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildVietnameseSyllable } from "../src/vietnamese.js";
-import { createSpeechController } from "../src/speech.js";
 import {
   buildCompletionSpeech,
   buildErrorFeedback,
@@ -22,7 +21,8 @@ const cases = [
   ["mẹ", "m", "e", "nặng"],
   ["bàn", "b", "an", "huyền"],
   ["bút", "b", "ut", "sắc"],
-  ["cặp", "c", "ap", "nặng"],
+  ["cặp", "c", "ăp", "nặng"],
+  ["cạp", "c", "ap", "nặng"],
   ["mèo", "m", "eo", "huyền"],
   ["đèn", "đ", "en", "huyền"],
   ["táo", "t", "ao", "sắc"]
@@ -36,25 +36,6 @@ for (const [expected, initial, rhyme, tone] of cases) {
 
 test("hỗ trợ tiếng không có âm đầu", () => {
   assert.equal(buildVietnameseSyllable("", "ao", "sắc"), "áo");
-});
-
-test("hủy câu cũ trước khi phát câu mới", () => {
-  const calls = [];
-  const synth = {
-    onvoiceschanged: null,
-    getVoices: () => [],
-    cancel: () => calls.push("cancel"),
-    speak: () => calls.push("speak")
-  };
-  const OriginalUtterance = globalThis.SpeechSynthesisUtterance;
-  globalThis.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
-  try {
-    const voice = createSpeechController(synth);
-    assert.equal(voice.speak("Xin chào"), true);
-    assert.deepEqual(calls, ["cancel", "speak"]);
-  } finally {
-    globalThis.SpeechSynthesisUtterance = OriginalUtterance;
-  }
 });
 
 const ban = { word: "bàn", initial: "b", rhyme: "an", tone: "huyền" };

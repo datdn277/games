@@ -27,7 +27,6 @@ const SHAPED_VOWELS = new Set(["ă", "â", "ê", "ô", "ơ"]);
 
 /**
  * Dựng một tiếng từ âm đầu, vần không mang thanh và tên thanh.
- * Mô hình MVP dùng quy ước dạy học `ap` -> `ăp` để tạo “cặp”.
  */
 export function buildVietnameseSyllable(initial, rhyme, tone = "ngang") {
   if (!(tone in TONE_INDEX)) {
@@ -35,11 +34,7 @@ export function buildVietnameseSyllable(initial, rhyme, tone = "ngang") {
   }
 
   const normalizedInitial = initial === "∅" ? "" : initial;
-  let normalizedRhyme = stripTone(rhyme.toLowerCase());
-
-  if (normalizedRhyme === "ap") {
-    normalizedRhyme = "ăp";
-  }
+  const normalizedRhyme = stripTone(rhyme.toLowerCase());
 
   if (tone === "ngang") {
     return `${normalizedInitial}${normalizedRhyme}`;
@@ -61,7 +56,7 @@ export function buildVietnameseSyllable(initial, rhyme, tone = "ngang") {
 }
 
 export function stripTone(text) {
-  let result = text;
+  let result = text.normalize("NFC");
   for (const forms of Object.values(TONE_FORMS)) {
     for (const form of forms.slice(1)) {
       result = result.replaceAll(form, forms[0]);

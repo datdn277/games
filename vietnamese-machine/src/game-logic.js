@@ -3,7 +3,10 @@ import { TONE_TEXT_SYMBOLS } from "./tone-icons.js";
 export const PART_TYPES = ["initial", "rhyme", "tone"];
 
 export function getRequiredParts(item) {
-  return item.tone === "ngang" ? ["initial", "rhyme"] : PART_TYPES;
+  const parts = ["rhyme"];
+  if (item.initial) parts.unshift("initial");
+  if (item.tone !== "ngang") parts.push("tone");
+  return parts;
 }
 
 export function createEmptySelection() {

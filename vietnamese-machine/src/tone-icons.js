@@ -44,27 +44,3 @@ export function toneIconMarkup(tone) {
     .join("");
   return `<svg class="tone-icon" viewBox="0 0 40 40" aria-hidden="true" focusable="false">${paths}${circles}</svg>`;
 }
-
-export function drawToneIcon(context, tone, options = {}) {
-  const icon = ICONS[tone] ?? ICONS.ngang;
-  const size = options.size ?? 176;
-  const centerX = options.x ?? 256;
-  const centerY = options.y ?? 160;
-  const scale = size / 40;
-
-  context.save();
-  context.translate(centerX - size / 2, centerY - size / 2);
-  context.scale(scale, scale);
-  context.strokeStyle = options.color ?? "#ffffff";
-  context.fillStyle = options.color ?? "#ffffff";
-  context.lineWidth = 4;
-  context.lineCap = "round";
-  context.lineJoin = "round";
-  icon.paths.forEach((path) => context.stroke(new Path2D(path)));
-  icon.circles.forEach(({ cx, cy, r }) => {
-    context.beginPath();
-    context.arc(cx, cy, r, 0, Math.PI * 2);
-    context.fill();
-  });
-  context.restore();
-}
