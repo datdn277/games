@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="none">
+<defs>
+<g id="cloud" fill="white"><path d="M0 80Q-5 41 41 43C49 -11 130 -20 149 40Q202 25 214 80Z"/></g>
+<g id="bush"><path fill="#4abb80" d="M0 0V-236Q65-252 80-167Q157-205 168-100Q256-127 287 0Z"/><path fill="#259f74" d="M0 0V-155Q78-161 85-90Q164-122 210 0Z"/><path d="M24-85q-8-50 30-39Q66-99 24-85M107-42Q123-92 146-67Q156-47 107-42" fill="#82d45e"/></g>
+<g id="flower"><path d="M0 0Q4 26 -6 45" stroke="#388d59" stroke-width="6" fill="none"/><path fill="#fffdf1" d="M-9-9C-15-37 15-37 9-9C37-15 37 15 9 9C15 37-15 37-9 9C-37 15-37-15-9-9"/><circle r="10" fill="#ffc333"/></g>
+</defs>
+<g opacity=".85"><use href="#cloud" transform="translate(-52 138) scale(1.5)"/><use href="#cloud" x="1110" y="66"/><use href="#cloud" transform="translate(300 46) scale(.55)"/><use href="#cloud" x="1320" y="294"/></g>
+<path fill="#92dc97" d="M0 471Q290 459 620 722Q1120 424 1440 439V900H0"/>
+<path fill="#b9e961" d="M0 537Q495 813 1440 510V900H0"/>
+<path fill="#95d957" d="M0 750Q570 555 1440 730V900H0"/>
+<use href="#bush" y="900"/><use href="#bush" transform="translate(1440 900) scale(-1.15 1.2)"/>
+<use href="#flower" transform="translate(65 805) rotate(-18)"/><use href="#flower" transform="translate(182 849) scale(.7)"/><use href="#flower" transform="translate(1330 777) rotate(18)"/><use href="#flower" transform="translate(1380 851) scale(.65)"/>
+</svg>

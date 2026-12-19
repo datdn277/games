@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vườn số diệu kỳ</title>
+<link rel="stylesheet" href="game.css">
+<header>
+<a href="../index.html" aria-label="Trang chủ"><svg viewBox="0 0 24 24"><path d="M2 11L12 2L22 11M5 9V21H10V15H14V21H19V9"/></svg></a>
+<h1>Vườn số diệu kỳ</h1>
+<button id="sound" aria-label="Âm thanh"><svg viewBox="0 0 24 24"><path d="M3 9H7L12 4V20L7 15H3Z"/><path id="waves" d="M16 8Q20 12 16 16M19 4Q27 12 19 20"/></svg></button>
+<button id="help" aria-label="Hướng dẫn">?</button>
+</header>
+<nav>
+<button><svg viewBox="0 0 24 24"><path d="M12 6V11L5 17M12 11L19 17"/><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/></svg>Cây số</button>
+<button><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M12 3V21M3 12H21"/></svg>Ô bí mật</button>
+<button><svg viewBox="0 0 24 24"><path d="M12 22V14Q2 15 2 6Q12 6 12 14Q11 2 22 2Q22 12 12 12"/></svg>Tự khám phá</button>
+</nav>
+<main>
+<section><div id="progress"></div><div id="board"></div></section>
+<aside><img src="fox.svg" alt="Cáo Nhỏ"><article aria-live="polite"></article></aside>
+</main>
+<footer></footer>
+<dialog><h2>Cùng chơi với Cáo Nhỏ</h2><p></p><form method="dialog"><button class="action">Đã hiểu!</button></form></dialog>
+<script src="game.js"></script>
+</html>
