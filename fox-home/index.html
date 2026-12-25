@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Cáo nhỏ tìm nhà</title>
+  <meta name="theme-color" content="#82ddff">
+  <link rel="icon" href="art/fox.svg">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="town.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="home" viewBox="0 0 40 40">
+      <path fill="currentColor" d="M3 17L17 5Q20 2 23 5L37 17Q41 22 35 23H33V33Q33 36 29 36H24V26Q24 22 20 22T16 26V36H10Q7 36 7 33V23H5Q-1 22 3 17"/>
+    </symbol>
+    <symbol id="sound" viewBox="0 0 40 40">
+      <path fill="currentColor" d="M4 13H11L19 6Q23 3 23 9V31Q23 37 19 34L11 27H4Q2 27 2 24V16Q2 13 4 13"/>
+      <path d="M28 14Q33 20 28 26M33 9Q42 20 33 31" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+    </symbol>
+    <symbol id="silent" viewBox="0 0 40 40">
+      <path fill="currentColor" d="M4 13H11L19 6Q23 3 23 9V31Q23 37 19 34L11 27H4Q2 27 2 24V16Q2 13 4 13"/>
+      <path d="M28 16L37 25M37 16L28 25" stroke="currentColor" stroke-width="3.8" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 44 44">
+      <path d="M18 6Q22-1 26 6L30 13L39 15Q45 16 40 22L34 28L35 37Q36 43 29 40L22 36L15 40Q8 43 9 36L10 28L4 22Q-1 16 5 15L14 13Z" fill="#ffca20" stroke="#ec860d" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M8 18L17 16L22 7" stroke="#fff69e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </symbol>
+    <symbol id="grid" viewBox="0 0 40 40" fill="currentColor">
+      <rect x="3" y="3" width="15" height="15" rx="4"/><rect x="22" y="3" width="15" height="15" rx="4"/>
+      <rect x="3" y="22" width="15" height="15" rx="4"/><rect x="22" y="22" width="15" height="15" rx="4"/>
+    </symbol>
+    <symbol id="bulb" viewBox="0 0 46 50" stroke-linecap="round" stroke-width="3">
+      <path d="M23 2v4M6 10l4 3M40 10l-4 3M2 26h4M40 26h4" stroke="#ac5409"/>
+      <path d="M16 37C16 32 9 31 9 23A14 14 0 0 1 37 23C37 31 30 32 30 37Z" fill="#fff68c" stroke="#b3610d"/>
+      <path d="M15 23Q15 17 21 16" stroke="white" stroke-width="4" fill="none"/>
+      <path d="M23 36V27L19 23M23 27L27 23" fill="none" stroke="#fc9816"/>
+      <path d="M17 38H29V43Q23 51 17 43Z" stroke="#7a461b" fill="#89ccde"/>
+    </symbol>
+    <symbol id="map" viewBox="0 0 52 46" stroke-linejoin="round">
+      <path d="M4 10L18 4L33 10L47 4L49 35L34 42L18 35L3 42Z" fill="#ffec99" stroke="#9e5b24" stroke-width="3"/>
+      <path d="M18 6L18 34L34 40L33 11Z" fill="#ffc752"/>
+      <path d="M5 30L17 20L18 34L5 39M35 12L46 7L47 21L35 27" fill="#8cd870"/>
+      <path d="M10 24Q16 10 24 25T40 19" stroke="#aa6229" fill="none" stroke-width="3" stroke-dasharray="4 3"/>
+      <path d="M22 11C22-2 40-2 40 11Q40 17 31 25Q22 17 22 11" fill="#ff5c3e" stroke="#b0321d" stroke-width="2"/>
+      <circle cx="31" cy="10" r="4" fill="#fff"/>
+    </symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <a class="round" href="../index.html" aria-label="Về kho game"><svg><use href="#home"/></svg></a>
+    <h1>Cáo nhỏ <span>tìm nhà</span></h1>
+    <button id="levels" aria-label="Chọn màn"><svg><use href="#grid"/></svg>Màn <b id="number">1</b></button>
+    <div id="score" aria-label="Số sao"><svg><use href="#star"/></svg><span id="count">0</span></div>
+    <button class="round" id="audio" aria-label="Tắt âm thanh"><svg><use href="#sound"/></svg></button>
+    <button class="round" id="help" aria-label="Cách chơi">?</button>
+  </header>
+  <section class="game">
+    <div class="guide">
+      <div class="friend">
+        <img src="art/fox.svg" alt="Cáo nhỏ">
+        <p id="message" role="status"></p>
+      </div>
+      <section class="paper">
+        <h2><svg><use href="#map"/></svg>Sơ đồ đường đi</h2>
+        <div id="palette" role="group" aria-label="Tô màu mái nhà" hidden></div>
+        <svg id="diagram" viewBox="-23 -21 326 336" role="img"></svg>
+        <button class="action" id="action"><svg><use href="#bulb"/></svg><span>Gợi ý</span></button>
+      </section>
+    </div>
+    <div class="frame">
+      <div class="roads">
+        <div class="town" role="group" aria-label="Chọn ngôi nhà">
+          <div id="lots"></div>
+          <svg id="trail" aria-hidden="true" viewBox="0 0 280 280"></svg>
+          <div id="start" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M5 18L20 3L35 18H27V36H13V18Z" fill="#1385ff" stroke="white" stroke-width="4" stroke-linejoin="round"/></svg></div>
+          <div id="fox" aria-hidden="true"><img src="art/fox.svg" alt=""></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <button id="close" class="round" aria-label="Đóng">×</button>
+  <h2 id="heading"></h2>
+  <div id="instructions">
+    <p><b>1</b> Tìm Cáo ở cuối sơ đồ và trên đường làng.</p>
+    <p><b>2</b> Đi theo nét xanh. Mỗi đoạn giữa hai chấm là một ô.</p>
+    <p><b>3</b> Chạm vào ngôi nhà mà mũi tên chéo chỉ tới.</p>
+    <p><svg><use href="#bulb"/></svg>Bấm “Gợi ý” để cùng Cáo đi từng bước.</p>
+  </div>
+  <div id="choices"></div>
+  <p id="result"></p>
+  <button class="action" id="ok">Đã hiểu</button>
+</dialog>
+</body>
+</html>
