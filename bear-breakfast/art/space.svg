@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+ <defs><pattern id="stars" width="311" height="207" patternUnits="userSpaceOnUse"><g fill="#fff"><circle cx="51" cy="115" r="6"/><circle cx="238" cy="59" r="3"/><circle cx="131" cy="166" r="2"/><circle cx="219" cy="125" r="4"/><path d="M73 19Q74 38 92 39Q74 41 73 60Q71 41 55 39Q71 37 73 19Z"/></g></pattern></defs>
+ <path d="M0 0H1600V1000H0" fill="url(#stars)" opacity=".88"/>
+ <path d="M0 922Q650 729 1600 919V1000H0" fill="#ada0f6" stroke="#c3bdff" stroke-width="22"/><g fill="#867cd9" stroke="#cfc6ff" stroke-width="5"><ellipse cx="308" cy="968" rx="83" ry="16"/><ellipse cx="873" cy="960" rx="43" ry="11"/><ellipse cx="1270" cy="956" rx="66" ry="20"/></g>
+ <circle cx="22" cy="408" r="101" fill="#ff9988"/><path d="M0 349L90 389M0 407L111 453" stroke="#ffbc83" stroke-width="32"/>
+ <path d="M408 30L254 119M1571 159L1416 238" stroke-width="12" stroke="#fffffc" stroke-linecap="round" opacity=".55"/>
+</svg>

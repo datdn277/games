@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="y" x2=".22" y2="1"><stop stop-color="#ffffad"/><stop offset=".52" stop-color="#ffdb3d"/><stop offset="1" stop-color="#fda109"/></linearGradient></defs>
+<g transform="rotate(45 50 50)"><rect x="34" y="1" width="32" height="98" rx="4" fill="url(#y)" stroke="#b56112" stroke-width="3"/>
+<path d="M65 10h-16" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 18h-9" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 26h-16" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 34h-9" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 42h-16" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 50h-9" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 58h-16" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 66h-9" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 74h-16" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 82h-9" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M65 90h-16" fill="none" stroke="#743423" stroke-width="2.5"/>
+<path d="M40 10V88" fill="none" stroke="#fffeae" stroke-width="4"/>
+</g></svg>

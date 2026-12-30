@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#54c6ca"/><stop offset=".35" stop-color="#8ee7db"/><stop offset="1" stop-color="#f5ffda"/></linearGradient>
+  <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffdf9c"/><stop offset=".7" stop-color="#ffb363"/><stop offset="1" stop-color="#ee8d41"/></linearGradient>
+  <linearGradient id="sky" x2=".1" y2="1"><stop stop-color="#77d5fb"/><stop offset=".6" stop-color="#c6f9ff"/><stop offset="1" stop-color="#edffff"/></linearGradient>
+  <linearGradient id="coral" x2="0" y2="1"><stop stop-color="#ffaf89"/><stop offset=".65" stop-color="#ff7a64"/><stop offset="1" stop-color="#ef5148"/></linearGradient>
+  <linearGradient id="leaf" x2=".6" y2="1"><stop stop-color="#d3ee51"/><stop offset="1" stop-color="#4aba55"/></linearGradient>
+  <radialGradient id="sun" cx=".43" cy=".46" r=".58"><stop stop-color="#fffac1" stop-opacity=".86"/><stop offset="1" stop-color="#fff3c2" stop-opacity="0"/></radialGradient>
+  <linearGradient id="light" x1="0" y1=".1" x2=".8" y2=".45"><stop stop-color="#fffede" stop-opacity=".68"/><stop offset="1" stop-color="#faffdf" stop-opacity="0"/></linearGradient>
+  <linearGradient id="berry" x2=".24" y2=".9"><stop stop-color="#ffac8d"/><stop offset=".42" stop-color="#ff514e"/><stop offset=".86" stop-color="#ed253e"/><stop offset="1" stop-color="#c82038"/></linearGradient>
+  <g id="strawberry" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-51-19C-52-71 52-74 52-19C52 11 24 62 0 62Q-37 56-51-19" fill="url(#berry)" stroke="#9f2628" stroke-width="4"/>
+    <path d="M-41-17Q-43-34-29-36M-38-5l1 4" stroke="#ffd5ac" stroke-width="8" fill="none"/>
+    <path d="M-18-14v3M0 0v3M19-17l-1 3M32 1l-1 3M-20 15l1 3M13 23l-1 3M-3 36v4" stroke="#ffe791" stroke-width="5" />
+    <path d="M-6-46Q-30-37-44-57Q-31-64-13-57L0-77L11-58Q38-70 45-57Q38-45 17-44L31-28L6-35L-8-21L-13-40L-30-34Z" stroke="#387d3b" stroke-width="4" fill="url(#leaf)"/>
+    <path d="M-3-59L0-50L17-55" stroke="#e0fd67" stroke-width="4" fill="none"/>
+  </g>
+  <g id="blueberry">
+   <circle r="25" stroke="#49378d" stroke-width="3" fill="#5864d4"/>
+   <path d="M-20-3Q-17-23 4-20Q22-17 22 2Q1-5-20-3" fill="#8399fd"/>
+   <path d="M-9-4L-6-10L-13-17L-4-16L0-21L4-14L12-13L5-8L4-1L-3-6Z" fill="#403085"/>
+   <ellipse cx="-15" rx="4" ry="7" fill="#eaeaff"/>
+  </g>
+  <g id="flower">
+    <path d="M0-7C-27-39-41-2-10 2C-42 24-10 42 0 12C23 42 40 7 10 2C43-17 14-39 0-7" fill="#fff9df"/>
+    <circle r="9" fill="#ffb712"/><circle cy="-2" r="6" fill="#ffdf47"/>
+  </g>
+  <path id="glint" d="M0-20Q2-3 17 0Q2 4 0 19Q-3 4-15 0Q-2-3 0-20" fill="white"/>
+  <pattern id="tiles" width="108" height="108" patternUnits="userSpaceOnUse">
+    <rect x="2" y="2" width="104" height="104" rx="9" fill="none" stroke="#fff" stroke-width="4" opacity=".46"/>
+    <path d="M13 32V19Q13 13 19 13H57" stroke="#fff" stroke-width="5" fill="none" opacity=".47" stroke-linecap="round"/>
+  </pattern>
+  <pattern id="cloth" width="86" height="84" patternUnits="userSpaceOnUse"><rect width="86" height="84" fill="#fff5d8"/><path d="M0 21H86M21 0V84" stroke="#ff7861" stroke-width="43" opacity=".45"/></pattern>
+  <pattern id="awning" width="200" height="90" patternUnits="userSpaceOnUse">
+    <path d="M0 0H200V35Q150 103 100 39Q50 103 0 35" fill="#30978e" opacity=".3"/>
+    <path d="M0 0H100V26Q97 57 50 57Q3 57 0 26Z" fill="url(#coral)"/>
+    <path d="M100 0H200V26Q197 57 150 57Q103 57 100 26Z" fill="#fff4d6"/>
+    <path d="M43 37Q57 49 75 33M141 38Q161 48 175 30" stroke="#fff" stroke-width="8" fill="none" opacity=".23"/>
+    <path d="M0 16H200" stroke="white" stroke-width="8" opacity=".38"/>
+    <path d="M10 30Q21 49 51 47M110 30Q121 49 151 47" stroke="white" stroke-width="6" fill="none" opacity=".46" stroke-linecap="round"/>
+  </pattern>
+  <g id="jar">
+    <path d="M-42-15V-84Q-42-95-28-102V-119H28V-102Q42-95 42-84V-15Q42-2 29-2H-29Q-42-2-42-15" fill="#eefdf9" stroke="#75bfbc" stroke-width="4"/>
+    <path d="M-35-70Q-23-80 0-70T35-70V-17Q35-9 27-9H-27Q-35-9-35-17" fill="currentColor"/>
+    <rect x="-37" y="-123" width="74" height="24" rx="8" fill="url(#coral)"/>
+    <path d="M-28-112H-7M-30-81V-43" stroke="#fffff7" stroke-width="7" stroke-linecap="round" opacity=".78"/>
+    <ellipse cy="-46" rx="23" ry="18" fill="#fff7d9"/>
+    <path d="M0-49C-14-66-21-45 0-36C21-45 14-66 0-49" fill="#fc9981"/>
+  </g>
+  <g id="plant">
+    <path d="M-8-52Q-16-131-49-150M0-52Q28-140 64-139M4-66Q-10-150 5-173" stroke="#64af50" stroke-width="9" fill="none"/>
+    <path d="M-5-100C-49-112-32-171 9-193C40-171 46-109-5-100M-22-77Q-85-70-93-156Q-32-168-22-77M18-79Q19-149 92-151Q85-78 18-79" fill="url(#leaf)"/>
+    <path d="M-12-94Q-2-130 8-151M22-84L63-124M-21-85L-64-132" stroke="#599f44" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M-59-76H59L45-10Q42 0 30 0H-30Q-42 0-45-10" fill="url(#coral)"/>
+    <path d="M-46-54H46" stroke="#df554c" stroke-width="7" stroke-linecap="round"/>
+    <rect x="-67" y="-85" width="134" height="29" rx="12" fill="#ff996e"/>
+    <path d="M-51-75H-19" stroke="#ffd8a4" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g id="shelf">
+    <rect y="8" width="400" height="41" rx="15" fill="#55b6a3" opacity=".4"/>
+    <rect width="400" height="34" rx="10" fill="#d98b44"/>
+    <rect width="400" height="23" rx="10" fill="url(#wood)"/>
+  </g>
+ </defs>
+ <path d="M0 0H1600V1000H0" fill="url(#wall)"/>
+ <path d="M0 0H1600V850H0" fill="url(#tiles)" opacity=".44"/>
+ <path d="M0 0H1600V820H0" fill="url(#sun)" opacity=".64"/>
+ <g opacity=".94">
+  <rect x="-65" y="217" width="425" height="425" rx="48" fill="url(#sky)" stroke="#fff3c9" stroke-width="32"/>
+  <path d="M-22 381Q2 328 51 349C63 281 157 292 151 354Q196 338 209 383" fill="#fffef6"/>
+  <path d="M0 578Q136 449 303 563V629H0" fill="#bdeb6c"/>
+  <path d="M0 550Q148 558 222 625H0" fill="#8dd469"/>
+  <path d="M-20 427H352M121 215V631" stroke="#fffbe3" stroke-width="22"/>
+  <path d="M0 230L470 604H358L0 336M0 398L297 625H246L0 447Z" fill="url(#light)"/>
+  <use href="#shelf" y="628" x="-12"/>
+  <use href="#plant" transform="translate(59 628) scale(.8)"/>
+  <use href="#shelf" x="1242" y="387"/>
+  <use href="#jar" transform="translate(1541 387) scale(.98)" color="#dd8b52"/>
+  <use href="#jar" transform="translate(1433 387) scale(1.2)" color="#ffd66e"/>
+  <use href="#shelf" x="1288" y="623"/>
+  <use href="#plant" transform="translate(1520 623) scale(.88)"/>
+  <g transform="translate(1400 621) scale(.8)" color="#ffbb52"><use href="#jar"/></g>
+  <use href="#flower" transform="translate(1553 521) scale(.8)"/><use href="#flower" transform="translate(1496 543) scale(.64)"/>
+  <use href="#flower" transform="translate(35 530) scale(.72)"/><use href="#flower" transform="translate(92 551) scale(.6)"/>
+  <use href="#glint" x="46" y="273"/><use href="#glint" x="193" y="463"/>
+  <use href="#glint" transform="translate(1469 251) scale(.65)"/>
+  <use href="#glint" transform="translate(1302 103) scale(.66)"/>
+  <use href="#glint" transform="translate(261 152) scale(.63)"/>
+ </g>
+ <path d="M0 799H1600V1000H0" fill="url(#wood)"/>
+ <path d="M0 805H1600M0 880H1600" stroke="#fff0b9" stroke-width="10"/>
+ <path d="M0 889H1600" stroke="#e9a057" stroke-width="6"/>
+ <path d="M49 823H147M16 838H84M1491 915H1600M1418 826H1504" stroke="#f09e4d" stroke-width="9" stroke-linecap="round" opacity=".64"/>
+ <path d="M-10 906L350 862L1598 960L1625 1092H-10" fill="url(#cloth)"/>
+ <g transform="translate(1532 832)">
+  <path d="M-48-73L-82-156" stroke="#dd8240" stroke-width="15" stroke-linecap="round"/>
+  <ellipse cx="-89" cy="-166" rx="22" ry="34" transform="rotate(-23 -89 -166)" fill="#f8a757" stroke="#d17c33" stroke-width="4"/>
+  <path d="M9-75L18-124L-4-151L2-204L65-197L57-144L34-121L24-63" fill="#ff8461" stroke="#e25742" stroke-width="4"/>
+  <path d="M17-189L12-159M33-188L28-158M48-185L43-155" stroke="#ffdfae" stroke-width="7" stroke-linecap="round"/>
+  <path d="M-70-106Q0-120 68-106L51-10Q0 8-51-10Z" fill="#57c6ce" stroke="#319c9f" stroke-width="4"/>
+  <path d="M-64-97Q0-86 62-97M-47-75L-40-37" stroke="#c4f6e9" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <circle cy="-54" r="21" fill="#fffbdf"/><path d="M0-58C-18-77-22-51 0-41C22-51 18-77 0-58" fill="#ff8566"/>
+ </g>
+ <g transform="translate(62 832)" stroke="#b97735" stroke-width="4">
+  <path d="M-105-71H83Q78-19 43-8H-62Q-99-23-105-71Z" fill="#fff5dc"/>
+  <circle cx="-32" cy="-88" r="36" fill="#ffac22"/><circle cx="39" cy="-91" r="32" fill="#ff7657"/>
+  <path d="M36-117Q49-149 79-134Q76-111 36-117" fill="#83cf55" stroke="none"/>
+  <circle cx="2" cy="-81" r="32" fill="#addc4f"/>
+  <rect x="-106" y="-77" width="194" height="23" rx="10" fill="#ffe4aa"/>
+ </g>
+ <path d="M0 0H1600V82H0" fill="#03887a" opacity=".08"/>
+ <g transform="translate(0 984)">
+   <ellipse cx="90" cy="-1" rx="153" ry="26" fill="#a8452a" opacity=".22"/>
+   <path d="M63-25Q-35-73 4-123Q64-92 63-25M32-32Q63-118 123-111Q123-56 32-32" stroke="#51a441" stroke-width="4" fill="url(#leaf)"/>
+   <use href="#strawberry" transform="translate(51 -36) rotate(-29) scale(1.09)"/>
+   <use href="#strawberry" transform="translate(139 -15) rotate(40) scale(.8)"/>
+   <use href="#blueberry" transform="translate(81 -10) rotate(-7)"/>
+   <use href="#blueberry" transform="translate(213 -12) scale(.72)"/>
+   <use href="#glint" x="175" y="-70"/>
+ </g>
+ <g transform="translate(1472 925) rotate(-21)" stroke-linejoin="round" stroke-linecap="round">
+   <ellipse rx="184" ry="31" cy="27" fill="#bd6429" opacity=".23"/>
+   <path d="M-215-12H188V18H-215Q-231 0-215-12" stroke="#aa4825" stroke-width="4" fill="url(#coral)"/>
+   <rect x="-137" y="-43" width="277" height="86" rx="21" stroke="#b45920" stroke-width="5" fill="url(#wood)"/>
+   <path d="M-112-38V36M114-38V36" stroke="#e18536" stroke-width="8"/>
+   <path d="M-88-26H23M44-26h13" stroke="#fff2b3" stroke-width="8"/>
+   <ellipse cx="-20" cy="11" rx="37" ry="6" fill="#ee9c42"/>
+ </g>
+ <use href="#blueberry" transform="translate(1562 954) scale(1.22)"/>
+ <use href="#strawberry" transform="translate(1492 976) rotate(-17) scale(.76)"/>
+ <use href="#glint" transform="translate(1445 952) scale(.74)"/>
+ <path d="M0 0H1600V82H0" fill="url(#awning)"/>
+</svg>

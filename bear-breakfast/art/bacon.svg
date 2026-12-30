@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148">
+  <defs>
+    <linearGradient id="pink" x2="0" y2="1"><stop stop-color="#ffaaa0"/><stop offset=".5" stop-color="#f95346"/><stop offset="1" stop-color="#c93023"/></linearGradient>
+    <g id="strip" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 13Q26-2 53 9T99 10Q124-1 144 9L140 43Q122 34 99 45T54 44Q29 34 9 49Z" fill="url(#pink)" stroke="#8c3020" stroke-width="4.3"/>
+      <path d="M8 19Q28 7 53 17T99 18Q122 7 140 14L139 22Q119 15 99 26T53 26Q27 15 9 28Z" fill="#ffedba"/>
+      <path d="M13 40Q33 28 57 38T102 38Q120 29 136 34" fill="none" stroke="#ffa77c" stroke-width="5"/>
+      <path d="M25 11L34 10M61 20L66 21M113 11L126 9" stroke="#fffbd2" stroke-width="3.6"/>
+    </g>
+  </defs>
+  <ellipse cx="79" cy="130" rx="54" ry="8" fill="#ad4016" opacity=".14"/>
+  <use href="#strip" transform="translate(-8 80) rotate(-38)"/>
+  <use href="#strip" transform="translate(19 93) rotate(-22)"/>
+</svg>

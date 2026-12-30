@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="y" x2=".22" y2="1"><stop stop-color="#ffffad"/><stop offset=".52" stop-color="#ffdb3d"/><stop offset="1" stop-color="#fda109"/></linearGradient><linearGradient id="g" x2=".22" y2="1"><stop stop-color="#e6ff81"/><stop offset=".52" stop-color="#92db38"/><stop offset="1" stop-color="#3aad3d"/></linearGradient></defs>
+<g transform="rotate(25 50 50)"><ellipse cx="50" cy="47" rx="26" ry="42" fill="url(#y)" stroke="#b56112" stroke-width="3"/>
+<path d="M42 9Q34 45 41 73M57 9Q66 41 59 77M29 24H71M25 37H75M25 51H75M29 64H71" fill="none" stroke="#e38a10" stroke-width="2"/>
+<path d="M48 92Q15 83 11 37Q40 46 48 77Q62 43 90 34Q80 86 48 92Z" fill="url(#g)" stroke="#297531" stroke-width="3"/>
+<path d="M51 85L76 55M42 80L24 56" fill="none" stroke="#dafe8a" stroke-width="3"/>
+</g></svg>

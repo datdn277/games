@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148">
+  <defs>
+    <linearGradient id="red" x2="0" y2="1"><stop stop-color="#ff9863"/><stop offset=".46" stop-color="#ff6645"/><stop offset=".8" stop-color="#db3327"/><stop offset="1" stop-color="#9f281e"/></linearGradient>
+    <g id="link" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 7L4-2L1 14Z M139 6L153-1L154 16Z" fill="#e84927" stroke="#842c1a" stroke-width="4"/>
+      <path d="M41-8Q72 1 113-9C146-20 161 21 130 32Q83 51 25 32C-8 22 8-23 41-8Z" fill="url(#red)" stroke="#8b2a19" stroke-width="4"/>
+      <path d="M17 8Q22-6 39-1M121-2Q129-3 134 3" stroke="#ffdca6" stroke-width="5" fill="none"/>
+      <path d="M50-4L44 9M65-1L59 11M80 0L74 12" stroke="#b5311f" stroke-width="5"/>
+    </g>
+  </defs>
+  <ellipse cx="85" cy="129" rx="53" ry="8" fill="#923e1d" opacity=".16"/>
+  <g transform="translate(78 74) rotate(-32) translate(-77 -41)">
+    <use href="#link"/><use href="#link" x="2" y="45"/>
+    <path d="M26 54Q37 35 46 56T67 60T89 63T110 57T131 52" stroke="#ae4612" stroke-width="13" fill="none" stroke-linecap="round"/>
+    <path d="M26 52Q37 33 46 54T67 58T89 61T110 55T131 50" stroke="#ffdc26" stroke-width="10" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

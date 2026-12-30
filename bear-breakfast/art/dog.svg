@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="a" x2=".22" y2="1"><stop stop-color="#ffeda8"/><stop offset=".52" stop-color="#e8a35e"/><stop offset="1" stop-color="#ac5432"/></linearGradient><linearGradient id="w" x2=".22" y2="1"><stop stop-color="#ffffff"/><stop offset=".52" stop-color="#fffef3"/><stop offset="1" stop-color="#cce1f6"/></linearGradient><linearGradient id="p" x2=".22" y2="1"><stop stop-color="#ffcee3"/><stop offset=".52" stop-color="#ff79ab"/><stop offset="1" stop-color="#e83980"/></linearGradient><linearGradient id="d" x2=".22" y2="1"><stop stop-color="#827593"/><stop offset=".52" stop-color="#494160"/><stop offset="1" stop-color="#231d37"/></linearGradient></defs>
+<ellipse cx="50" cy="57" rx="40" ry="32" fill="url(#a)" stroke="#743423" stroke-width="3"/>
+<path d="M46 28Q50 24 54 28L60 53Q79 58 69 76Q49 96 31 76Q20 58 40 53Z" fill="url(#w)" stroke="none" stroke-width="3"/>
+<path d="M33 27Q2 8 5 63Q16 82 33 27Z" fill="url(#a)" stroke="#743423" stroke-width="3"/>
+<path d="M12 46q2-12 7-14" fill="none" stroke="#ffdc90" stroke-width="4"/>
+<g transform="translate(100) scale(-1 1)"><path d="M33 27Q2 8 5 63Q16 82 33 27Z" fill="url(#a)" stroke="#743423" stroke-width="3"/>
+<path d="M12 46q2-12 7-14" fill="none" stroke="#ffdc90" stroke-width="4"/>
+</g><rect x="45" y="67" width="10" height="13" rx="5" fill="url(#p)" stroke="#a02b5a" stroke-width="3"/>
+<ellipse cx="32" cy="54" rx="4.2" ry="5.3" fill="#352037" stroke="none" stroke-width="3"/>
+<ellipse cx="31" cy="52.2" rx="1.55" ry="1.55" fill="white" stroke="none" stroke-width="3"/>
+<ellipse cx="24" cy="65" rx="6" ry="3" fill="#ff9698" stroke="none" stroke-width="3"/>
+<g transform="translate(100) scale(-1 1)"><ellipse cx="32" cy="54" rx="4.2" ry="5.3" fill="#352037" stroke="none" stroke-width="3"/>
+<ellipse cx="31" cy="52.2" rx="1.55" ry="1.55" fill="white" stroke="none" stroke-width="3"/>
+<ellipse cx="24" cy="65" rx="6" ry="3" fill="#ff9698" stroke="none" stroke-width="3"/>
+</g><path d="M45 60Q50 57 55 60Q55 65 50 66Q45 65 45 60Z" fill="url(#d)" stroke="#271c36" stroke-width="3"/>
+<path d="M50 66q-3 7-10 2M50 66q3 7 10 2" fill="none" stroke="#271c36" stroke-width="2.5"/>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+ <defs>
+  <g id="b"><circle r="29" fill="#e3fdff" fill-opacity=".22" stroke="#c6ffff" stroke-width="4"/><path d="M-17-6Q-16-16-6-18" stroke="white" stroke-width="7" stroke-linecap="round" fill="none"/></g>
+  <g id="reef"><path d="M1 972Q143 695 53 397Q157 514 116 731Q149 578 237 565Q149 703 144 950Z" fill="#02b990"/><path d="M35 931V689M36 809Q104 800 83 735M92 929L151 781M127 846Q89 845 88 802" fill="none" stroke="#ff8b83" stroke-width="30" stroke-linecap="round"/><use href="#b" x="64" y="307"/><use href="#b" transform="translate(116 247) scale(.6)"/><use href="#b" x="280" y="62"/><use href="#b" x="382" y="875"/></g>
+ </defs>
+ <path d="M240 0H503L36 855H0V565ZM735 0H816L552 815H432ZM1040 0H1243L871 889H665ZM1508 0H1600L1422 678H1236Z" fill="#fff" opacity=".18"/>
+ <path d="M0 12Q50 76 165 40T372 37T582 37T795 37T1034 37T1240 37T1444 37T1600 38" fill="none" stroke="#dff" stroke-width="27" opacity=".55"/>
+ <use href="#reef"/><use href="#reef" transform="translate(1600 -14) scale(-1 1)"/>
+ <path d="M0 867Q297 932 741 875Q1069 826 1600 902V1000H0" fill="#ffd98d" stroke="#ffeaae" stroke-width="24"/>
+</svg>

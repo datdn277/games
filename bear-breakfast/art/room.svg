@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+ <defs>
+  <pattern id="dots" width="90" height="90" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="9" fill="white"/><circle cx="70" cy="70" r="9" fill="white"/></pattern>
+  <pattern id="banners" width="400" height="130" patternUnits="userSpaceOnUse">
+   <path d="M0 0Q200 46 400 0" fill="none" stroke="#fff8d3" stroke-width="10"/>
+   <g stroke-linejoin="round" stroke-width="5" stroke="#fffcdf">
+    <path d="M10 3L92 17L41 85Z" fill="#ff686a"/><path d="M108 18L192 23L144 103Z" fill="#ffdb42"/>
+    <path d="M208 23L292 18L257 103Z" fill="#4dddcd"/><path d="M308 17L390 3L360 85Z" fill="#9674ee"/>
+   </g>
+  </pattern>
+  <pattern id="floor" width="250" height="80" patternUnits="userSpaceOnUse"><rect width="250" height="80" fill="#ffc17e"/><path d="M0 0H250M173 0V80" stroke="#dd814b" stroke-width="6"/><path d="M23 42H90M49 55H67M186 22H222" stroke="#ffeab3" stroke-width="9" stroke-linecap="round"/></pattern>
+ </defs>
+ <path d="M0 0H1600V830H0" fill="url(#dots)" opacity=".36"/>
+ <path d="M0 0H1600V118H0" fill="url(#banners)"/>
+ <path d="M0 806H1600V1000H0" fill="url(#floor)"/>
+ <path d="M0 800H1600" stroke="#ce8558" stroke-width="44"/><path d="M0 792H1600" stroke="#fff7d5" stroke-width="42"/>
+ <ellipse cx="800" cy="930" rx="659" ry="161" fill="#ff8a84" stroke="#fff6e3" stroke-width="18"/><ellipse cx="800" cy="930" rx="618" ry="132" fill="#ffd99e" stroke="#e36f68" stroke-width="10" stroke-dasharray="16 13"/>
+</svg>

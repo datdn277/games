@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" stroke-linecap="round" stroke-linejoin="round">
+<defs><linearGradient id="g" x2=".22" y2="1"><stop stop-color="#e6ff81"/><stop offset=".52" stop-color="#92db38"/><stop offset="1" stop-color="#3aad3d"/></linearGradient><linearGradient id="v" x2=".22" y2="1"><stop stop-color="#e4cfff"/><stop offset=".52" stop-color="#b393ff"/><stop offset="1" stop-color="#8442d9"/></linearGradient></defs>
+<path d="M50 33Q51 18 42 9" fill="none" stroke="#743423" stroke-width="6"/>
+<path d="M48 20Q61-2 83 10Q74 31 48 20Z" fill="url(#g)" stroke="#297531" stroke-width="3"/>
+<path d="M54 18l13-5" fill="none" stroke="#effd85" stroke-width="2"/>
+<path d="M52 24Q25 0 9 18Q17 42 52 24Z" fill="url(#g)" stroke="#297531" stroke-width="3"/>
+<ellipse cx="48" cy="78" rx="14" ry="14" fill="url(#v)" stroke="#552799" stroke-width="3"/>
+<ellipse cx="44" cy="73" rx="3" ry="2" fill="white" stroke="none" stroke-width="3"/>
+<ellipse cx="34" cy="61" rx="14" ry="14" fill="url(#v)" stroke="#552799" stroke-width="3"/>
+<ellipse cx="30" cy="56" rx="3" ry="2" fill="white" stroke="none" stroke-width="3"/>
+<ellipse cx="63" cy="60" rx="14" ry="14" fill="url(#v)" stroke="#552799" stroke-width="3"/>
+<ellipse cx="59" cy="55" rx="3" ry="2" fill="white" stroke="none" stroke-width="3"/>
+<ellipse cx="21" cy="41" rx="14" ry="14" fill="url(#v)" stroke="#552799" stroke-width="3"/>
+<ellipse cx="17" cy="36" rx="3" ry="2" fill="white" stroke="none" stroke-width="3"/>
+<ellipse cx="75" cy="38" rx="14" ry="14" fill="url(#v)" stroke="#552799" stroke-width="3"/>
+<ellipse cx="71" cy="33" rx="3" ry="2" fill="white" stroke="none" stroke-width="3"/>
+<ellipse cx="47" cy="36" rx="14" ry="14" fill="url(#v)" stroke="#552799" stroke-width="3"/>
+<ellipse cx="43" cy="31" rx="3" ry="2" fill="white" stroke="none" stroke-width="3"/>
+<ellipse cx="49" cy="56" rx="14" ry="14" fill="url(#v)" stroke="#552799" stroke-width="3"/>
+<ellipse cx="45" cy="51" rx="3" ry="2" fill="white" stroke="none" stroke-width="3"/>
+</svg>

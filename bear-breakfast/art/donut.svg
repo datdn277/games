@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148">
+  <defs>
+    <linearGradient id="dough" x2=".25" y2="1"><stop stop-color="#be5420"/><stop offset=".5" stop-color="#ffcf59"/><stop offset=".8" stop-color="#f99833"/><stop offset="1" stop-color="#ce5923"/></linearGradient>
+    <linearGradient id="icing" x2=".18" y2="1"><stop stop-color="#ffb2ce"/><stop offset=".56" stop-color="#ff81ae"/><stop offset="1" stop-color="#eb4484"/></linearGradient>
+  </defs>
+  <ellipse cx="80" cy="131" rx="55" ry="8" fill="#9e451d" opacity=".16"/>
+  <g stroke-linecap="round" stroke-linejoin="round" transform="rotate(-9 80 74)">
+    <path fill-rule="evenodd" d="M10 76C10-2 148-4 149 76C149 155 11 155 10 76ZM62 71a18 14 0 1 0 36 0a18 14 0 1 0-36 0" fill="url(#dough)" stroke="#9c401c" stroke-width="4.5"/>
+    <path fill-rule="evenodd" d="M10 69C12-10 148-10 150 67Q149 85 134 83Q125 83 122 97Q119 109 104 104Q94 100 89 111Q76 128 65 107Q61 101 50 108Q39 112 33 94Q32 86 23 86Q9 85 10 69ZM59 63C59 86 101 88 101 63C101 40 59 39 59 63Z" fill="url(#icing)" stroke="#b53960" stroke-width="4"/>
+    <path d="M23 54Q29 34 54 26M64 23L70 22M41 94Q44 101 50 99" stroke="#ffe5e2" fill="none" stroke-width="5"/>
+    <g stroke-width="6">
+      <path d="M41 57l-1-10M83 95l8-5M118 48l10-3" stroke="#ffed50"/>
+      <path d="M29 71l9 5M98 35l5-7M110 78l10 4" stroke="#45ecfd"/>
+      <path d="M58 39l10-7M54 86l5 5M133 62l4 8" stroke="#fff8dd"/>
+      <path d="M82 26l1 8M51 65l-4 8M111 57l6 6M72 101l-3-7" stroke="#8f3c52"/>
+    </g>
+  </g>
+</svg>

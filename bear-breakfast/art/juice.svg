@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 148">
+  <defs>
+    <linearGradient id="glass"><stop stop-color="#a4e7ee"/><stop offset=".3" stop-color="#f4ffff"/><stop offset=".78" stop-color="#edfcff"/><stop offset="1" stop-color="#82cddc"/></linearGradient>
+    <linearGradient id="juice" x2="0" y2="1"><stop stop-color="#ffed44"/><stop offset=".52" stop-color="#ffb400"/><stop offset="1" stop-color="#ff7408"/></linearGradient>
+    <radialGradient id="fruit" cx=".32" cy=".23" r=".78"><stop stop-color="#fff374"/><stop offset=".47" stop-color="#ffc01b"/><stop offset=".87" stop-color="#ff8916"/><stop offset="1" stop-color="#e9580d"/></radialGradient>
+  </defs>
+  <g stroke-linejoin="round" stroke-linecap="round">
+    <ellipse cx="79" cy="132" rx="64" ry="8" fill="#a64d17" opacity=".16"/>
+    <path d="M15 34L24 120Q25 134 80 126L89 34Z" fill="url(#glass)" stroke="#3a838b" stroke-width="4"/>
+    <path d="M22 52L29 117Q51 124 78 117L83 52Z" fill="url(#juice)"/>
+    <ellipse cx="52.4" cy="52" rx="30.4" ry="6" fill="#ffde39" stroke="#fff28a" stroke-width="2"/>
+    <ellipse cx="52" cy="34" rx="37" ry="7" fill="#dbfaff" stroke="#3a838b" stroke-width="4"/>
+    <path d="M50 53L62 11L85 6" fill="none" stroke="#da3b43" stroke-width="10"/>
+    <path d="M50 51L61 11L84 6" fill="none" stroke="#ff777e" stroke-width="5"/>
+    <path d="M52 26L61 29M55 15L64 18M70 5L72 13" stroke="white" stroke-width="5"/>
+    <path d="M29 50L32 84M33 93L34 100" stroke="white" opacity=".88" stroke-width="6"/>
+    <circle cx="48" cy="70" r="3" fill="#fff9ae"/><circle cx="58" cy="79" r="2" fill="#fff9ae"/>
+    <path d="M62 96C62 70 86 52 104 60C127 53 149 69 149 96C149 121 130 136 106 136C81 136 62 120 62 96Z" fill="url(#fruit)" stroke="#af490f" stroke-width="4"/>
+    <path d="M76 87Q80 74 91 73M74 96v2" fill="none" stroke="#fff7a6" stroke-width="6"/>
+    <path d="M106 65Q106 50 98 47" fill="none" stroke="#7e451c" stroke-width="5"/>
+    <path d="M106 55Q111 27 145 37Q136 64 106 55Z" fill="#7bd541" stroke="#37803a" stroke-width="3.8"/>
+    <path d="M112 52L134 41" stroke="#dbf465" stroke-width="3.4"/>
+    <path d="M122 101h1M130 107h1M120 113h1" stroke="#eb750a" stroke-width="4"/>
+  </g>
+</svg>

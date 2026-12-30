@@ -196,6 +196,20 @@
       z-index: -1;
     }
 
+    .game-card.bear-breakfast::before {
+      background: radial-gradient(circle, #76ebce96, transparent);
+    }
+
+    .bear-breakfast .icon-wrap,
+    .bear-breakfast .badge {
+      color: #086e62;
+      background: #d2faf0;
+    }
+
+    .bear-breakfast .cta {
+      background: linear-gradient(#19bc94, #057e78);
+    }
+
     .game-card.fox-home::before,
     .game-card.mirror-draw::before {
       background: radial-gradient(circle, #ffbb7c99, transparent);
@@ -1010,6 +1024,22 @@
       </section>
 
       <section class="grid" aria-label="Danh sách trò chơi">
+        <a class="game-card bear-breakfast" href="./bear-breakfast/index.html" aria-label="Mở game Cùng Gấu khám phá">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true"><img src="./bear-breakfast/art/bear.svg" alt="" width="68" height="68"></div>
+            <div class="badge">Tư duy phương hướng</div>
+            <h2>Cùng Gấu khám phá</h2>
+            <p>Chạm từng ô trên bàn theo dãy mũi tên để đưa Gấu đến đúng hình rồi chọn số. Mỗi màn là một chủ đề mới.</p>
+          </div>
+          <div class="card-bottom">
+            <div class="pill-row" aria-hidden="true">
+              <span class="mini-pill">12 chủ đề</span>
+              <span class="mini-pill">48 câu đố</span>
+            </div>
+            <span class="cta">Vào game <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
         <a class="game-card fox-home" href="./fox-home/index.html" aria-label="Mở game Cáo nhỏ tìm nhà">
           <div class="card-top">
             <div class="icon-wrap" aria-hidden="true"><img src="./fox-home/art/fox.svg" alt="" width="70" height="64"></div>
