@@ -228,11 +228,14 @@
       background: linear-gradient(#ff983b, #e65e15);
     }
 
+    .game-card.river-fish::before,
     .game-card.school-paths::before,
     .game-card.rotate-shapes::before {
       background: radial-gradient(circle, #69e5ff99, transparent);
     }
 
+    .river-fish .icon-wrap,
+    .river-fish .badge,
     .school-paths .icon-wrap,
     .school-paths .badge,
     .rotate-shapes .icon-wrap,
@@ -241,6 +244,7 @@
       background: #def7ff;
     }
 
+    .river-fish .cta,
     .school-paths .cta,
     .rotate-shapes .cta {
       background: linear-gradient(#179eda, #0863bd);
@@ -1028,6 +1032,22 @@
       </section>
 
       <section class="grid" aria-label="Danh sách trò chơi">
+        <a class="game-card river-fish" href="./river-fish/index.html" aria-label="Mở game Cá bơi xuôi ngược">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true"><span style="width:76px;height:76px;background:url(./river-fish/art/fish.png) 0 0 / 300% auto"></span></div>
+            <div class="badge">Tư duy phương hướng</div>
+            <h2>Cá bơi xuôi ngược</h2>
+            <p>Theo lá trôi qua từng khúc sông để tìm cá bơi xuôi dòng, ngược dòng. Thử quay đầu cá hoặc đổi chiều nước xem điều gì xảy ra nhé!</p>
+          </div>
+          <div class="card-bottom">
+            <div class="pill-row" aria-hidden="true">
+              <span class="mini-pill">12 màn</span>
+              <span class="mini-pill">Tự khám phá</span>
+            </div>
+            <span class="cta">Vào game <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
         <a class="game-card school-paths" href="./school-paths/index.html" aria-label="Mở game Đường đến trường">
           <div class="card-top">
             <div class="icon-wrap" aria-hidden="true"><img src="./school-paths/art/an.svg" alt="" width="58" height="74"></div>
