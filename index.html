@@ -228,12 +228,15 @@
       background: linear-gradient(#ff983b, #e65e15);
     }
 
+    .game-card.color-flight::before,
     .game-card.river-fish::before,
     .game-card.school-paths::before,
     .game-card.rotate-shapes::before {
       background: radial-gradient(circle, #69e5ff99, transparent);
     }
 
+    .color-flight .icon-wrap,
+    .color-flight .badge,
     .river-fish .icon-wrap,
     .river-fish .badge,
     .school-paths .icon-wrap,
@@ -244,6 +247,7 @@
       background: #def7ff;
     }
 
+    .color-flight .cta,
     .river-fish .cta,
     .school-paths .cta,
     .rotate-shapes .cta {
@@ -1032,6 +1036,22 @@
       </section>
 
       <section class="grid" aria-label="Danh sách trò chơi">
+        <a class="game-card color-flight" href="./color-flight/index.html" aria-label="Mở game Ô màu phiêu lưu">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true"><img src="./color-flight/art/pup.png" alt="" width="74" height="74"></div>
+            <div class="badge">Tư duy không gian</div>
+            <h2>Ô màu phiêu lưu</h2>
+            <p>Cùng cún phi công đếm từng bước theo mũi tên rồi tô các ô màu vào vị trí mới. Bé còn có thể vẽ hình và tự tạo thử thách!</p>
+          </div>
+          <div class="card-bottom">
+            <div class="pill-row" aria-hidden="true">
+              <span class="mini-pill">12 màn</span>
+              <span class="mini-pill">Tự vẽ hình</span>
+            </div>
+            <span class="cta">Vào game <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
         <a class="game-card river-fish" href="./river-fish/index.html" aria-label="Mở game Cá bơi xuôi ngược">
           <div class="card-top">
             <div class="icon-wrap" aria-hidden="true"><span style="width:76px;height:76px;background:url(./river-fish/art/fish.png) 0 0 / 300% auto"></span></div>

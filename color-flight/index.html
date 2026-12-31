@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#008ef6">
+  <title>Ô màu phiêu lưu</title>
+  <link rel="icon" href="art/pup.png">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="levels.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <symbol id="house" viewBox="0 0 32 32">
+      <path fill="currentColor" d="M2 13 14 3Q16 1 18 3L30 13Q33 17 29 18H27V27Q27 30 24 30H19V21Q19 19 17 19H15Q13 19 13 21V30H8Q5 30 5 27V18H3Q-1 17 2 13"/>
+    </symbol>
+    <symbol id="squares" viewBox="0 0 32 32" fill="currentColor">
+      <rect x="2" y="2" width="12" height="12" rx="3"/><rect x="18" y="2" width="12" height="12" rx="3"/>
+      <rect x="2" y="18" width="12" height="12" rx="3"/><rect x="18" y="18" width="12" height="12" rx="3"/>
+    </symbol>
+    <symbol id="volume" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M4 10H9L15 4Q18 2 18 6V26Q18 30 15 28L9 22H4Q1 22 1 19V13Q1 10 4 10"/>
+      <path d="M22 11Q26 16 22 21M26 6Q34 16 26 26" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="mute" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M4 10H9L15 4Q18 2 18 6V26Q18 30 15 28L9 22H4Q1 22 1 19V13Q1 10 4 10"/>
+      <path d="M22 12L30 20M30 12L22 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="bulb" viewBox="0 0 44 48" stroke-linecap="round" stroke-width="2.7" stroke="#a74e08">
+      <path d="M22 2v3M7 9l3 3M37 9l-3 3M2 23h3M39 23h3"/>
+      <path fill="#fff994" d="M16 36C16 30 9 29 9 21A13 13 0 1 1 35 21C35 29 28 30 28 36Z"/>
+      <path stroke="white" fill="none" d="M14 20Q14 15 19 13"/>
+      <path stroke="#f08600" fill="none" d="M22 35V25L18 21M22 25L26 21"/>
+      <path fill="#acf4ff" d="M16 35H28V41Q22 49 16 41Z"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 50 50">
+      <path d="M21 6Q25 -1 29 6L34 15 45 17Q51 19 46 24L39 32 40 43Q41 49 34 46L25 41 15 46Q9 49 10 42L11 32 4 24Q-1 19 6 17L16 15Z" fill="currentColor"/>
+    </symbol>
+    <symbol id="tick" viewBox="0 0 32 32">
+      <path d="M5 17L12 24 27 8" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="brush" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M11 18Q27 -3 31 2Q34 6 18 23ZM9 19C2 20 6 27 0 29Q14 33 16 24Z"/>
+    </symbol>
+    <symbol id="eye" viewBox="0 0 32 32" fill="currentColor">
+      <path fill-rule="evenodd" d="M0 16Q16 -7 32 16Q16 39 0 16M9 16a7 7 0 1 0 14 0a7 7 0 1 0-14 0"/>
+      <circle cx="16" cy="16" r="4"/>
+    </symbol>
+    <symbol id="wand" viewBox="0 0 36 36" stroke-linejoin="round">
+      <path d="M4 30 21 13" stroke="#572197" stroke-width="7" stroke-linecap="round"/>
+      <path d="M4 29 21 12" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      <path fill="#ffe141" stroke="#ffad19" stroke-width="1.5" d="M23 2 26 8 33 9 28 14 29 21 23 17 16 21 17 14 12 9 20 8Z"/>
+      <path fill="white" d="m6 5 1.5 4L11 10 7.5 11.5 6 16 4.5 11.5 1 10 4.5 9ZM25 23l1.6 4 4 1-4 1.5L25 34l-1.5-4.5L19 28l4.5-1Z"/>
+    </symbol>
+    <symbol id="undoIcon" viewBox="0 0 32 32" fill="currentColor">
+      <path d="M12 9C30 7 36 24 20 30Q30 16 12 16V21Q12 24 9 22L1 14Q-1 12 1 10L9 2Q12 0 12 3Z"/>
+    </symbol>
+    <symbol id="rubber" viewBox="0 0 36 36" stroke="#37558a" stroke-width="2.3" stroke-linejoin="round">
+      <path fill="#fc97be" d="M3 20 19 4Q21 2 23 4L33 14Q35 16 33 18L19 32H12L3 24Q1 22 3 20Z"/>
+      <path fill="#c1e5ff" d="m11 12 14 14-6 6H12L3 24Q1 22 3 20Z"/>
+      <path stroke="white" stroke-linecap="round" d="m17 11 4-4M6 21l4-4"/>
+    </symbol>
+    <symbol id="up" viewBox="0 0 100 100">
+      <path id="shaft" d="M43 9 Q50 2 57 9 L93 45 Q100 54 89 56 H69 V86 Q69 94 61 94 H39 Q31 94 31 86 V56 H11 Q0 54 7 45Z"/>
+    </symbol>
+    <linearGradient id="sunny" x2="0" y2="1"><stop stop-color="#fff57e"/><stop offset=".52" stop-color="#ffdc23"/><stop offset="1" stop-color="#ffb006"/></linearGradient>
+    <symbol id="pointer" viewBox="-5 -5 110 115" stroke-linejoin="round">
+      <use href="#shaft" y="3" stroke="#1467ae" stroke-width="13"/>
+      <use href="#shaft" stroke="white" stroke-width="10"/>
+      <use href="#shaft" stroke="#f48c02" stroke-width="4" fill="url(#sunny)"/>
+      <path d="M22 40 48 14Q50 12 53 15L59 21M37 62V75" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+    <symbol id="mark-r" viewBox="0 0 32 32"><path d="M16 9C7 -3 -6 12 7 22L16 30 25 22C38 12 25 -3 16 9Z"/></symbol>
+    <symbol id="mark-p" viewBox="0 0 32 32"><path fill-rule="evenodd" d="M11 8C10 -2 22 -2 21 8C30 2 36 14 26 16C36 19 29 30 21 24C22 34 10 34 11 24C2 30 -4 19 6 16C-4 14 2 2 11 8M12 16a4 4 0 1 0 8 0a4 4 0 1 0-8 0"/></symbol>
+    <symbol id="mark-b" viewBox="0 0 32 32"><path d="M16 1C15 3 5 13 5 20A11 11 0 0 0 27 20C27 13 17 3 16 1Z"/></symbol>
+    <symbol id="mark-g" viewBox="0 0 32 32"><path d="M6 24Q-2 7 29 3Q29 32 9 26L22 11Z"/></symbol>
+    <symbol id="mark-y" viewBox="0 0 50 50"><use href="#star"/></symbol>
+  </defs>
+</svg>
+<main>
+  <header>
+    <nav>
+      <a class="circle" href="../index.html" aria-label="Về kho game"><svg><use href="#house"/></svg></a>
+      <button id="levels" aria-label="Chọn màn"><svg><use href="#squares"/></svg><span id="level"></span></button>
+    </nav>
+    <h1><i></i><span>Ô màu</span> phiêu lưu<i></i></h1>
+    <nav>
+      <button id="create" class="purple" aria-label="Sáng tạo"><svg><use href="#wand"/></svg><span>Sáng tạo</span></button>
+      <button class="circle" id="sound" aria-label="Tắt âm thanh"><svg><use href="#volume"/></svg></button>
+      <button class="circle" id="help" aria-label="Cách chơi">?</button>
+    </nav>
+  </header>
+  <section id="prompt">
+    <img src="art/pup.png" alt="" draggable="false">
+    <div id="message" role="status"></div>
+  </section>
+  <section id="play">
+    <div class="board">
+      <h2><svg><use href="#eye"/></svg><span id="sourceTitle">Hình mẫu</span></h2>
+      <div class="grid" id="source" role="group" aria-labelledby="sourceTitle"></div>
+    </div>
+    <div id="middle">
+      <div id="moves"></div>
+      <button id="hint" class="gold"><svg><use href="#bulb"/></svg>Gợi ý</button>
+      <div id="pad" hidden></div>
+      <button id="origin" hidden>Về gốc</button>
+    </div>
+    <div class="board target">
+      <h2><svg><use href="#brush"/></svg><span id="targetTitle">Bé tô màu</span></h2>
+      <div class="grid" id="target" role="group" aria-labelledby="targetTitle"></div>
+    </div>
+  </section>
+  <footer>
+    <div id="tray" role="group" aria-label="Bảng màu">
+      <div id="palette"></div>
+      <button id="erase" aria-label="Tẩy" title="Tẩy"><svg><use href="#rubber"/></svg></button>
+      <button id="undo" aria-label="Hoàn tác" title="Hoàn tác"><svg><use href="#undoIcon"/></svg></button>
+    </div>
+    <button id="replay" hidden><svg><use href="#undoIcon"/></svg>Xem lại</button>
+    <button id="action" class="green"></button>
+  </footer>
+</main>
+<dialog aria-labelledby="heading">
+  <button id="close" class="circle" aria-label="Đóng">×</button>
+  <h2 id="heading"></h2>
+  <div id="details"></div>
+</dialog>
+</body>
+</html>
