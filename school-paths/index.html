@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#75dcff">
+  <title>Đường đến trường</title>
+  <link rel="icon" href="art/an.svg">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="levels.js"></script>
+  <script defer src="art/town.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <symbol id="home" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M3 13L14 3Q16 1 18 3L29 13Q33 17 29 19H27V27Q27 30 24 30H19V21Q19 19 17 19H15Q13 19 13 21V30H8Q5 30 5 27V19H3Q-1 17 3 13"/>
+  </symbol>
+  <symbol id="grid" viewBox="0 0 32 32" fill="currentColor">
+   <rect x="2" y="2" width="12" height="12" rx="3"/><rect x="18" y="2" width="12" height="12" rx="3"/>
+   <rect x="2" y="18" width="12" height="12" rx="3"/><rect x="18" y="18" width="12" height="12" rx="3"/>
+  </symbol>
+  <symbol id="sound" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M4 10H9L15 4Q18 2 18 6V26Q18 30 15 28L9 22H4Q1 22 1 19V13Q1 10 4 10"/>
+   <path d="M22 11Q26 16 22 21M26 6Q34 16 26 26" stroke="currentColor" fill="none" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="mute" viewBox="0 0 32 32">
+   <path fill="currentColor" d="M4 10H9L15 4Q18 2 18 6V26Q18 30 15 28L9 22H4Q1 22 1 19V13Q1 10 4 10"/>
+   <path d="M23 12L30 20M30 12L23 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="back" viewBox="0 0 32 32">
+   <path d="M12 5L4 13L12 21M5 13H21A7 7 0 0 1 21 27H16" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="check" viewBox="0 0 32 32">
+   <path d="M5 17L13 25L28 7" fill="none" stroke="currentColor" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="bulb" viewBox="0 0 42 46" stroke-linecap="round" stroke-width="2.6" stroke="#924408">
+   <path d="M21 2v3M6 9l3 3M36 9l-3 3M2 23h3M37 23h3"/>
+   <path fill="#fff772" d="M15 34C15 29 9 28 9 21A12 12 0 1 1 33 21C33 28 27 29 27 34Z"/>
+   <path stroke="white" fill="none" d="M14 20Q14 16 19 14"/>
+   <path stroke="#ee890c" fill="none" d="M21 33V24L17 21M21 24L25 21"/>
+   <path fill="#abecff" d="M15 34H27V39Q21 48 15 39Z"/>
+  </symbol>
+  <symbol id="notebook" viewBox="0 0 54 54" stroke-linejoin="round" stroke-linecap="round">
+   <g transform="rotate(-10 27 27)" stroke="#264e89" stroke-width="2.6">
+    <rect x="9" y="7" width="38" height="43" rx="6" fill="#2876ce"/>
+    <rect x="9" y="4" width="38" height="43" rx="6" fill="#fffadd"/>
+    <rect x="9" y="3" width="38" height="40" rx="5" fill="#55c5ff"/>
+    <path d="M6 12H14M6 22H14M6 32H14" stroke-width="4"/>
+    <path d="M30 11L33 18L41 20L35 26L36 34L29 30L21 34L23 26L17 20L25 18Z" fill="#ffdc36" stroke="#bc6616" stroke-width="2"/>
+   </g>
+  </symbol>
+  <symbol id="spark" viewBox="0 0 40 44">
+   <path d="M20 3Q23 18 37 22Q23 25 20 41Q17 25 3 22Q17 18 20 3" stroke="white" stroke-width="4" fill="#ffcf14"/>
+  </symbol>
+ </defs>
+</svg>
+<main>
+  <header>
+    <nav>
+      <a class="round" href="../index.html" aria-label="Về kho game"><svg><use href="#home"/></svg></a>
+      <button id="choose" aria-label="Chọn màn"><svg><use href="#grid"/></svg><span id="number">Màn 1</span></button>
+    </nav>
+    <div class="intro">
+      <h1><svg><use href="#spark"/></svg><span data-title="Đường đến">Đường đến</span> <b data-title="trường">trường</b><svg><use href="#spark"/></svg></h1>
+      <p id="question">An có mấy đường đi từ nhà đến trường?</p>
+    </div>
+    <nav>
+      <button class="round" id="audio" aria-label="Tắt âm thanh"><svg><use href="#sound"/></svg></button>
+      <button class="round" id="help" aria-label="Cách chơi">?</button>
+    </nav>
+  </header>
+  <div id="field">
+    <svg id="map" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Bản đồ đường đến trường"></svg>
+  </div>
+  <section class="bar" aria-label="Điều khiển">
+    <button id="log" aria-label="Sổ hành trình"><svg><use href="#notebook"/></svg><span>Sổ hành trình</span><strong id="count">0</strong></button>
+    <p id="message" role="status"></p>
+    <div class="controls">
+      <button class="round" id="undo" aria-label="Lùi một bước"><svg><use href="#back"/></svg></button>
+      <button class="gold" id="hint"><svg><use href="#bulb"/></svg>Gợi ý</button>
+      <button class="primary" id="answer"><svg><use href="#check"/></svg><span>Trả lời</span></button>
+    </div>
+  </section>
+</main>
+<dialog id="dialog" aria-labelledby="heading">
+  <button class="round" id="close" aria-label="Đóng">×</button>
+  <h2 id="heading"></h2>
+  <div id="content"></div>
+</dialog>
+</body>
+</html>

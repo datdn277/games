@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 430" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6ad8ff"/><stop offset=".5" stop-color="#cff8ff"/></linearGradient>
+  <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#c9ef76"/><stop offset="1" stop-color="#b9e96c"/></linearGradient>
+  <g id="cloud" fill="#fff"><path d="M0 54C-5 36 15 30 27 33C30 0 69 -8 87 18C102 15 118 21 119 38C142 32 154 49 145 55Q73 62 0 54"/></g>
+  <g id="trees">
+   <path fill="#69cd7d" d="M0 0V-31Q7 -46 23 -41C26 -77 70 -74 70 -43Q89 -46 96 -21Q119 -71 150 -35C181 -61 197 -35 207 -21V0Z"/>
+   <path fill="#96df62" d="M0 0V-22Q13 -38 39 -23Q61 -50 80 -21Q101 -26 114 -14C122 -47 173 -35 170 -13Q199 -31 209 -17V0Z"/>
+  </g>
+  <g id="house">
+   <rect x="4" y="0" width="50" height="41" rx="3" fill="#fff3bd"/><path d="M-4 6L11 -17H46L61 6Z" fill="currentColor"/>
+   <path d="M13 15h10v11H13ZM35 15h10v11H35Z" fill="#72caea"/>
+  </g>
+ </defs>
+ <path fill="url(#sky)" d="M0 0H1440V430H0Z"/>
+ <use href="#cloud" transform="translate(-77 20) scale(1.9)"/><use href="#cloud" transform="translate(246 42) scale(1.08)"/>
+ <use href="#cloud" transform="translate(1054 23) scale(.86)" opacity=".76"/><use href="#cloud" transform="translate(1232 18) scale(2)"/>
+ <use href="#cloud" transform="translate(840 98) scale(1.9)" opacity=".54"/><use href="#cloud" transform="translate(341 100) scale(1.7)" opacity=".6"/>
+ <path d="M0 150Q111 60 280 164Q430 111 571 190Q681 150 864 186Q1142 62 1261 160Q1379 114 1440 128V330H0Z" fill="#77d9c2"/>
+ <path d="M0 175Q145 104 331 185T746 197Q1115 212 1275 147Q1385 100 1440 160V380H0Z" fill="#98e295"/>
+ <g opacity=".87">
+  <use href="#house" color="#ff9470" transform="translate(290 158) scale(.95)"/>
+  <use href="#house" color="#55bbdc" transform="translate(233 164) scale(1.1)"/>
+  <use href="#house" color="#ffac54" transform="translate(1112 172)"/>
+  <use href="#house" color="#fa8e72" transform="translate(1163 158) scale(1.2)"/>
+ </g>
+ <use href="#trees" transform="translate(-20 220) scale(1.4)"/><use href="#trees" x="189" y="234"/>
+ <use href="#trees" x="370" y="243"/><use href="#trees" x="558" y="249"/><use href="#trees" x="734" y="252"/>
+ <use href="#trees" x="930" y="244"/><use href="#trees" x="1124" y="232"/><use href="#trees" transform="translate(1260 215) scale(1.5)"/>
+ <path d="M0 192Q291 167 556 205T1010 206Q1180 167 1440 191V430H0Z" fill="url(#meadow)"/>
+ <path d="M0 194Q205 165 468 197Q162 186 0 221M1440 191Q1259 166 1080 195Q1280 179 1440 223" fill="#dafa89"/>
+</svg>

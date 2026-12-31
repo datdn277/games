@@ -228,16 +228,20 @@
       background: linear-gradient(#ff983b, #e65e15);
     }
 
+    .game-card.school-paths::before,
     .game-card.rotate-shapes::before {
       background: radial-gradient(circle, #69e5ff99, transparent);
     }
 
+    .school-paths .icon-wrap,
+    .school-paths .badge,
     .rotate-shapes .icon-wrap,
     .rotate-shapes .badge {
       color: #0769a9;
       background: #def7ff;
     }
 
+    .school-paths .cta,
     .rotate-shapes .cta {
       background: linear-gradient(#179eda, #0863bd);
     }
@@ -1024,6 +1028,22 @@
       </section>
 
       <section class="grid" aria-label="Danh sách trò chơi">
+        <a class="game-card school-paths" href="./school-paths/index.html" aria-label="Mở game Đường đến trường">
+          <div class="card-top">
+            <div class="icon-wrap" aria-hidden="true"><img src="./school-paths/art/an.svg" alt="" width="58" height="74"></div>
+            <div class="badge">Toán và định hướng</div>
+            <h2>Đường đến trường</h2>
+            <p>Cùng An đi theo mũi tên, tìm và đếm các đường khác nhau từ nhà đến trường. Thử nối thêm đường để tạo bản đồ của riêng bé!</p>
+          </div>
+          <div class="card-bottom">
+            <div class="pill-row" aria-hidden="true">
+              <span class="mini-pill">6 màn</span>
+              <span class="mini-pill">Tự tạo bản đồ</span>
+            </div>
+            <span class="cta">Vào game <span class="arrow" aria-hidden="true">→</span></span>
+          </div>
+        </a>
+
         <a class="game-card bear-breakfast" href="./bear-breakfast/index.html" aria-label="Mở game Cùng Gấu khám phá">
           <div class="card-top">
             <div class="icon-wrap" aria-hidden="true"><img src="./bear-breakfast/art/bear.svg" alt="" width="68" height="68"></div>
