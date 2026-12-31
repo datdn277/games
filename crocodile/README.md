@@ -1,43 +1,33 @@
-# Cá Sấu So Sánh Số
+# Cá sấu so sánh số
 
-MVP game giáo dục bằng Three.js giúp trẻ học so sánh hai số thông qua số lượng đồ vật.
+Bé đếm cá rồi chạm vào đàn đông hơn, kéo cá sấu về phía đó hoặc chọn dấu. Miệng cá sấu mở về số lớn hơn. Khi hai đàn bằng nhau, bé chọn dấu `=` để cá sấu khép miệng. Có thể dùng phím mũi tên trái, phải hoặc các phím `>`, `<`, `=`.
 
-## Cách chơi
+- Mỗi màn có hai câu lớn hơn, hai câu bé hơn và một câu bằng nhau. Ba màn lần lượt dùng các số từ 1 đến 5, 7 và 10.
+- Khi bé chọn sai, từng cặp cá ở hai bên mờ dần, những con còn dư được làm nổi bật. Bé có thể thử lại và vẫn nhận sao.
+- Khi bé chọn đúng đàn đông hơn, cá sấu bơi đến đàn cá, há miệng rồi đớp một con. Nước bắn lên ở vị trí đớp cá và gợn sóng lan ra. Khi cá sấu trở về giữa, đàn cá lại hiện đủ số ban đầu để bé kiểm tra kết quả. Nếu hai bên bằng nhau, cá sấu ở giữa và khép miệng. Nét sáng theo hai hàm giúp bé nhận ra dấu tương ứng.
+- Nút Màn cho phép chọn lại khoảng số. Nút loa bật hoặc tắt hiệu ứng âm thanh. Nút dấu hỏi mở ví dụ.
 
-- Nhìn hai nhóm đồ vật bên trái và bên phải.
-- Cá sấu luôn đứng ở giữa.
-- Kéo sang trái/phải để xoay miệng cá sấu về phía có nhiều đồ vật hơn.
-- Nếu hai bên bằng nhau, để cá sấu nhìn thẳng ở giữa.
-- Khi đúng, game sẽ ghép cặp các đồ vật để trẻ thấy bên nào còn dư, rồi mới hiện ký hiệu `>`, `<`, hoặc `=`.
+## Chạy trò chơi
 
-## Cách chạy local
+Mở trực tiếp `crocodile/index.html` hoặc chọn trò chơi từ trang chủ Games. Không cần kết nối mạng. Để chạy bản phát triển, từ thư mục Games dùng `python3 -m http.server 5183 --bind 127.0.0.1` rồi truy cập [trang game](http://127.0.0.1:5183/crocodile/).
 
-```bash
-python3 -m http.server 5173
+## Mô hình và tài nguyên
+
+- `crocodile.js` dựng cá sấu hoạt hình toàn thân bằng Three.js. Thân và đuôi uốn theo 41 khớp. Bốn chân, đầu, mắt và hai hàm chuyển động độc lập. `splash.js` vẽ tia nước, giọt nước và vòng sóng khi hai hàm khép lại.
+- Mô hình cũ `assets/crocodile.glb` của [jeremy](https://poly.pizza/m/fnUp2MrGjmr) (CC BY 3.0) được giữ lại và không được tải khi chơi.
+- Bản HTTP nhập trực tiếp mã nguồn. Bản mở từ tệp dùng `vendor/crocodile.bundle.js` để tránh giới hạn nhập mô-đun của trình duyệt. Sau khi sửa mô hình, chạy lệnh bên dưới trong thư mục `crocodile` để đồng bộ bản mở trực tiếp.
+- Trình duyệt thiếu WebGL 2 dùng bốn ảnh kết xuất của cùng nhân vật trong `assets` gồm `front.png`, `glide.png`, `side.png` và `closed.png`. Khi thiết bị bật chế độ giảm chuyển động, trò chơi chuyển thẳng đến tư thế so sánh. Dấu so sánh và cách chơi vẫn giữ nguyên.
+- [Phông Baloo 2](fonts/Baloo-LICENSE.txt) hỗ trợ tiếng Việt. [Cảnh đầm nước](assets/lagoon.jpg) và [cá vàng](assets/fish.png) được tạo bằng ImageGen tích hợp. Xem [mô tả tạo ảnh](ART.md).
+
+```sh
+bun tools/build-offline.mjs
 ```
 
-Sau đó mở:
+## Kiểm thử
 
-```text
-http://localhost:5173
+Cần Node.js, Playwright và Chromium để chạy kiểm thử. Từ thư mục Games, chạy một trong hai lệnh sau. Lệnh thứ hai cần máy chủ cục bộ đang chạy. Bài kiểm thử chơi đủ 15 câu, kiểm tra số cá, chuyển động bơi và đớp cá trên màn hình ngang và dọc, thời điểm nước bắn, hướng mở miệng, dấu, gợi ý khi sai, tổng sao và chuyển màn.
+
+```sh
+node crocodile/tests/play.cjs
+node crocodile/tests/play.cjs http://127.0.0.1:5183/crocodile/
 ```
-
-Không nên double-click trực tiếp `index.html` vì trình duyệt có thể chặn ES module/CDN.
-
-## Nội dung học tập
-
-Game dạy trẻ theo thứ tự:
-
-1. Nhìn vật thật.
-2. So sánh số lượng.
-3. Ghép cặp 1-1 để biết bên nào còn dư.
-4. Kết luận số nào lớn hơn/nhỏ hơn/bằng nhau.
-5. Hiện ký hiệu `>`, `<`, `=`.
-
-## Gợi ý nâng cấp
-
-- Thêm giọng đọc tiếng Việt.
-- Thêm âm thanh cá sấu, pop, success.
-- Thêm chế độ chọn ký hiệu `>`, `<`, `=` sau khi trẻ quen.
-- Thêm nhiều chủ đề: táo, cá, hoa, khối gỗ.
-- Thêm bảng phụ huynh để chọn phạm vi số 1–5, 1–10, 1–20.
